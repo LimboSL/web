@@ -24,10 +24,10 @@ const CONFIG = {
    Cuando un capítulo esté en YouTube, pon su código en "youtube".
    Ejemplo: para https://www.youtube.com/watch?v=AbC123xyz el código es "AbC123xyz". */
 const EPISODIOS = [
-  { n: 1, titulo: "Lunes 25", duracion: "2 min", youtube: "", resumen: "Anselmo ha oído algo que nadie más oye. Cuanto más intenta demostrarlo, peor pinta todo. Hay una puerta, hay luz al otro lado… y hay un motivo por el que nadie la cruza." },
-  { n: 2, titulo: "El perro final", duracion: "2 min", youtube: "", resumen: "Hay un perro en la oficina. Aquí nunca ha entrado un animal. Eladio cree que una vez tuvo uno, Encarna cree que sobra. Y alguien, en un sillón que gira, ya ha decidido qué hacer con él." },
-  { n: 3, titulo: "El viaje a Villacándida", duracion: "2 min", youtube: "", resumen: "Nadie quiere ir a Villacándida. Nadie, hasta que le cuentan a Jonay que allí hay mujeres. Es mentira. Lo que sí hay allí es bastante más raro." },
-  { n: 4, titulo: "El sándwich maldito", duracion: "2 min", youtube: "", resumen: "En la nevera de Villacándida hay un sándwich con una etiqueta: «No tocar». Nadie lo ha tocado nunca. Jonay tiene hambre y algo que demostrar. Mala combinación." }
+  { n: 1, titulo: "Lunes 25", duracion: "2 min", youtube: "", resumen: "Un pitido. Un lunes. Una oficina de la que nadie se va. Y Anselmo empieza a sospechar." },
+  { n: 2, titulo: "El perro final", duracion: "2 min", youtube: "", resumen: "Ha entrado un perro. Aquí nunca entra nadie nuevo. Quédate hasta el final." },
+  { n: 3, titulo: "El viaje a Villacándida", duracion: "2 min", youtube: "", resumen: "Un pedido, un viaje y una mentira que Jonay se cree enterita." },
+  { n: 4, titulo: "El sándwich maldito", duracion: "2 min", youtube: "", resumen: "Hay normas que nunca se rompen. Jonay está a punto de romper una." }
 ];
 
 /* PLANTILLA
