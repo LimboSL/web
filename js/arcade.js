@@ -207,9 +207,8 @@
     capitulos: ["Yo salgo en el episodio 1. Espiando, claro.", "¿Has visto la cinta del perro? Yo sí."],
     plantilla: ["Jefe, jefe: hay uno que no ha fichado.", "Tengo una ficha de cada uno. Y de ti."],
     visitanos: ["En la sede central llueve. Trae paraguas.", "En Villacándida hay aperitivo. Siempre."],
-    empleo: ["Si entras en la empresa, yo te vigilo.", "Rellena la ficha. Yo la leo primero."],
     tienda: ["Lo que pidas, Josemi te lo fía.", "La B5 está buenísima. Bueno, se ve."],
-    boletin: ["Yo leo el boletín antes que nadie.", "En el Diario se cuentan los secretos. Me encanta.", "Ese post-it del tablón no lo he puesto yo."],
+    boletin: ["Si entras en la empresa, yo te vigilo.", "Rellena la ficha. Yo la leo primero.", "Yo leo el boletín antes que nadie.", "En el Diario se cuentan los secretos. Me encanta.", "Ese post-it del tablón no lo he puesto yo."],
     colaboraciones: ["¿Una marca? Yo la investigo.", "Psst… cuéntanos tu idea."],
     direccion: ["Shhh, que está Dirección.", "La nube de Dirección no se cansa nunca."],
     contacto: ["Lo que escribas lo leo yo primero.", "¿Tienes una teoría sobre Miguel?"]
@@ -300,7 +299,6 @@
     capitulos: { eco: "LUNES", textura: "puntos", escondido: "avion" },
     plantilla: { eco: "FICHAS", textura: "rayas", escondido: "taza" },
     visitanos: { eco: "LLUEVE", textura: "olas", escondido: "furgoneta" },
-    empleo: { eco: "PRÁCTICAS", textura: "cuadricula", escondido: "grapadora" },
     tienda: { eco: "SUMINISTROS", textura: "puntos", escondido: "tornillo" },
     boletin: { eco: "SECRETO", textura: "rayas", escondido: "sobre" },
     colaboraciones: { eco: "PROPUESTAS", textura: "cuadricula", escondido: "avion" },

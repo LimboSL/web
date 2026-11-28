@@ -932,10 +932,14 @@ h2.vivo.explota .letra { animation: explota .9s cubic-bezier(.3,1.5,.5,1) both; 
   #form-contacto textarea { min-height: 96px; height: 96px; }
 }
 
-/* Nivel 05 · Recursos Inhumanos: más compacto y enlazado con el pase */
-#empleo { padding-block: clamp(48px, 6vw, 72px); }
-#empleo .dos { align-items: center; row-gap: 18px; }
-#empleo .cartel-nivel { margin-bottom: 0; }
-#empleo h2 { font-size: clamp(34px, 4.6vw, 60px); }
-.empleo-pase { margin-top: 18px; padding: 16px 18px; background: #fff; border: 3px solid var(--tinta); border-radius: 12px; box-shadow: 5px 5px 0 var(--tinta); display: grid; gap: 12px; justify-items: start; transform: rotate(-.6deg); }
-.empleo-pase p { margin: 0; }
+/* Recursos Inhumanos: alta en la serie + pase de empleado + tablón */
+@media (min-width: 960px) { .boletin .suscripcion { grid-template-columns: 1fr 1fr; gap: 40px; } }
+.alta { background: #fff; border: 3px solid var(--tinta); border-radius: 22px; box-shadow: 8px 10px 0 var(--tinta); overflow: hidden; transform: rotate(1deg); }
+.alta img { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-bottom: 3px solid var(--tinta); }
+.alta-cuerpo { padding: 20px 24px 24px; display: grid; gap: 10px; justify-items: start; }
+.alta-cuerpo p { margin: 0; }
+.alta-tit { font: 800 clamp(22px, 2.6vw, 28px) var(--display); }
+.alta-nota { font-size: 13px; color: var(--gris); }
+.boletin .tablon { margin-top: 40px; }
+.boletin h2 { font-size: clamp(40px, 6.4vw, 92px); }
+.boletin .esc-sobre { top: calc(44% + var(--p) * 10%); }
