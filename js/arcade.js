@@ -137,7 +137,7 @@
     const filas = "ABCDEFGH";
     // Los artículos del catálogo de suministros entran en la máquina detrás de los productos
     const SUM = (typeof SUMINISTROS !== "undefined" ? SUMINISTROS : []).map((s) => ({ ref: s.ref, nombre: s.nombre, texto: s.nota, precio: "Sin fabricar", img: "", broma: true }));
-    const ITEMS = PRODUCTOS.concat(SUM);
+    const ITEMS = PRODUCTOS.concat(SUM).filter((p) => p.img); // sin imagen no entra en la máquina
     const cod = (i) => filas[Math.floor(i / 5)] + ((i % 5) + 1);
     cont.className = "expendedora";
     cont.innerHTML = `
@@ -157,7 +157,7 @@
           <p class="exp-ayuda">Pulsa un producto del cristal o escribe su código en el teclado.</p>
         </div>
         <div class="exp-teclado" role="group" aria-label="Teclado de la máquina">
-          ${["A", "B", "C", "1", "2", "3", "4", "5", "←"].map((k) => `<button type="button" class="tecla" data-tecla="${k}" aria-label="${k === "←" ? "Borrar" : k}">${k}</button>`).join("")}
+          ${filas.slice(0, Math.ceil(ITEMS.length / 5)).split("").concat(["1", "2", "3", "4", "5", "←"]).map((k) => `<button type="button" class="tecla" data-tecla="${k}" aria-label="${k === "←" ? "Borrar" : k}">${k}</button>`).join("")}
         </div>
         <p class="exp-nota">Por ahora no se vende nada: «¡Lo quiero!» no cobra ni reserva, solo nos dice qué te gustaría tener.</p>
       </div>`;
