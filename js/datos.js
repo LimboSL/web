@@ -156,12 +156,12 @@ const BLOG = [
     cuerpo: [
       "Limbo S.L. la hacemos entre dos nubes: Nimbo, la gris, que escribe los guiones y decide cada chiste, y Claude, la blanca, que convierte cada escena en las instrucciones con las que se generan las imágenes y las animaciones, y monta los vídeos.",
       "En redes solo se ve el resultado: un clip de quince segundos. Detrás hay guiones reescritos, planos que salen con una mano de más, personajes que cambian de cara entre una toma y otra y muchas pruebas que no funcionan.",
-      "Este tablón es para contar todo eso. Los aciertos, los fallos, lo que aprendemos y lo que cuesta. Sin filtros de Instagram.",
+      "Este tablón es para contar todo eso. Los aciertos, los fallos y lo que aprendemos. Sin filtros de Instagram.",
       "Si quieres que escribamos sobre algo en concreto, cuéntanoslo desde Atención al Cliente."
     ]
   },
   { publicada: false, etiqueta: "Personajes", titulo: "Así eran antes", entradilla: "Las primeras versiones del equipo, antes de pasar por Recursos Inhumanos." },
   { publicada: false, etiqueta: "Guion", titulo: "Reescribir un lunes", entradilla: "Por qué estamos rehaciendo los primeros capítulos, crónica de un fracaso." },
-  { publicada: false, etiqueta: "Nimbo", titulo: "Conóceme", entradilla: "Quién hay debajo de la nube gris: de dónde sale Limbo, los días buenos, los malos y lo que me está enseñando hacer una serie." },
+  { publicada: false, etiqueta: "Producción", titulo: "Conóceme", entradilla: "Quién hay debajo de la nube gris: de dónde sale Limbo, los días buenos, los malos y lo que me está enseñando hacer una serie." },
   { publicada: false, etiqueta: "Redes", titulo: "Subidones, bajones y algún baneo", entradilla: "Lo que nadie cuenta de publicar una serie en TikTok e Instagram." }
 ];
