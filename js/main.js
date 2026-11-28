@@ -267,7 +267,7 @@
   $("#entradas").innerHTML = BLOG.map((b, i) => {
     const cerrada = b.publicada && !b.gratis;
     return `<article class="entrada${b.publicada ? "" : " pronto-entrada"}${cerrada ? " cerrada" : ""}">
-      <span class="entrada-tag">${esc(b.etiqueta)}${b.gratis ? " · Gratis" : ""}</span>
+      <span class="entrada-tag">${esc(b.etiqueta)}</span>
       <h3>${esc(b.titulo)}</h3>
       <p class="entrada-fecha">${b.publicada ? esc(fechaBonita(b.fecha)) + " · " + esc(b.autoria) : "Próximamente"}</p>
       <p>${esc(b.entradilla)}</p>
