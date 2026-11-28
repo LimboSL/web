@@ -24,10 +24,10 @@ const CONFIG = {
    Cuando un capítulo esté en YouTube, pon su código en "youtube".
    Ejemplo: para https://www.youtube.com/watch?v=AbC123xyz el código es "AbC123xyz". */
 const EPISODIOS = [
-  { n: 1, titulo: "Lunes 25", duracion: "2 min", youtube: "", resumen: "Un lunes cualquiera en Suministros Limbo. Inma presume, Anselmo oye cosas, Cayetano llega de una reunión, Kiko espía y Encarna mira el reloj. Todo normal. Demasiado normal." },
-  { n: 2, titulo: "El perro final", duracion: "2 min", youtube: "", resumen: "Aparece un cachorro en la oficina y siembra el caos. Lo raro no es el caos: es que nadie recuerda haber visto nunca un animal por allí." },
-  { n: 3, titulo: "El viaje a Villacándida", duracion: "2 min", youtube: "", resumen: "Hay que llevar un pedido a la sucursal y nadie quiere ir. Nadie, hasta que a Jonay le cuentan lo que le espera allí. Sus compañeros nunca le habían visto tan motivado." },
-  { n: 4, titulo: "El sándwich maldito", duracion: "2 min", youtube: "", resumen: "Bienvenido a Villacándida: sol, merengue y una nevera con una norma que allí nadie se salta. Jonay viene con ganas de demostrar lo valiente que es." }
+  { n: 1, titulo: "Lunes 25", duracion: "2 min", youtube: "", resumen: "Anselmo se despierta de un susto con un pitido en el pecho y nadie le hace caso. Dentro hace tres grados, fuera hay gente en bañador, a Wilson le crece la nariz y el peluquín de Cayetano le saca la lengua. Anselmo sale corriendo por la puerta… y aparece en el almacén." },
+  { n: 2, titulo: "El perro final", duracion: "2 min", youtube: "", resumen: "Un cachorro entra en la oficina con el pañuelo de Don Evaristo en la boca y lo pone todo patas arriba. Encarna lo despacha sin pestañear, pero Eladio jura que una vez tuvo uno que le esperaba en casa. No consigue acordarse. Quédate después de los créditos." },
+  { n: 3, titulo: "El viaje a Villacándida", duracion: "2 min", youtube: "", resumen: "Hay que llevar un pedido a la sucursal de Villacándida y nadie quiere ir. Jonay se ofrece en cuanto le cuentan que allí hay mujeres. Sus compañeros asienten muy serios. Nunca le habían visto tan motivado." },
+  { n: 4, titulo: "El sándwich maldito", duracion: "2 min", youtube: "", resumen: "Jonay llega a Villacándida: sol, merengue y ni una mujer. En la nevera hay un sándwich que nadie toca porque está maldito. Jonay se lo come para hacerse el valiente, y ahora solo puede decir la verdad." }
 ];
 
 /* PLANTILLA
