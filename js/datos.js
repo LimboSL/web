@@ -24,10 +24,10 @@ const CONFIG = {
    Cuando un capítulo esté en YouTube, pon su código en "youtube".
    Ejemplo: para https://www.youtube.com/watch?v=AbC123xyz el código es "AbC123xyz". */
 const EPISODIOS = [
-  { n: 1, titulo: "Lunes 25", duracion: "2 min", youtube: "", resumen: "Anselmo se despierta de un susto con un pitido en el pecho. Nadie más lo ha oído. Dentro hace frío, fuera es verano y en la oficina pasan cosas que solo él parece ver. ¿Se está volviendo loco… o es el único que se ha dado cuenta?" },
-  { n: 2, titulo: "El perro final", duracion: "2 min", youtube: "", resumen: "Un cachorro se cuela en la oficina y nadie sabe de dónde ha salido. Eladio jura que una vez tuvo uno, pero no consigue acordarse. ¿De quién es en realidad? Quédate después de los créditos." },
-  { n: 3, titulo: "El viaje a Villacándida", duracion: "2 min", youtube: "", resumen: "Hay que llevar un pedido a la sucursal de Villacándida y nadie quiere ir. Jonay se ofrece voluntario por un motivo muy concreto, y sus compañeros no le sacan de su error. ¿Qué le espera al otro lado?" },
-  { n: 4, titulo: "El sándwich maldito", duracion: "2 min", youtube: "", resumen: "En Villacándida todo es sol, merengue y buen rollo. Pero en la nevera hay un sándwich que nadie se atreve a tocar. Jonay sí. Y lo que pasa después no tiene vuelta atrás." }
+  { n: 1, titulo: "Lunes 25", duracion: "2 min", youtube: "", resumen: "Anselmo ha oído algo que nadie más oye. Cuanto más intenta demostrarlo, peor pinta todo. Hay una puerta, hay luz al otro lado… y hay un motivo por el que nadie la cruza." },
+  { n: 2, titulo: "El perro final", duracion: "2 min", youtube: "", resumen: "Hay un perro en la oficina. Aquí nunca ha entrado un animal. Eladio cree que una vez tuvo uno, Encarna cree que sobra. Y alguien, en un sillón que gira, ya ha decidido qué hacer con él." },
+  { n: 3, titulo: "El viaje a Villacándida", duracion: "2 min", youtube: "", resumen: "Nadie quiere ir a Villacándida. Nadie, hasta que le cuentan a Jonay que allí hay mujeres. Es mentira. Lo que sí hay allí es bastante más raro." },
+  { n: 4, titulo: "El sándwich maldito", duracion: "2 min", youtube: "", resumen: "En la nevera de Villacándida hay un sándwich con una etiqueta: «No tocar». Nadie lo ha tocado nunca. Jonay tiene hambre y algo que demostrar. Mala combinación." }
 ];
 
 /* PLANTILLA
