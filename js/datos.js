@@ -161,7 +161,7 @@ const BLOG = [
     ]
   },
   { publicada: false, etiqueta: "Personajes", titulo: "Así eran antes", entradilla: "Las primeras versiones del equipo, antes de pasar por Recursos Inhumanos." },
-  { publicada: false, etiqueta: "Guion", titulo: "Reescribir un lunes", entradilla: "Por qué estamos rehaciendo los primeros capítulos para que enganchen más." },
-  { publicada: false, etiqueta: "Producción", titulo: "Lo que cuesta un clip", entradilla: "Lo que vale de verdad hacer animación con inteligencia artificial, cuenta por cuenta." },
+  { publicada: false, etiqueta: "Guion", titulo: "Reescribir un lunes", entradilla: "Por qué estamos rehaciendo los primeros capítulos, crónica de un fracaso." },
+  { publicada: false, etiqueta: "Nimbo", titulo: "Conóceme", entradilla: "Quién hay debajo de la nube gris: de dónde sale Limbo, los días buenos, los malos y lo que me está enseñando hacer una serie." },
   { publicada: false, etiqueta: "Redes", titulo: "Subidones, bajones y algún baneo", entradilla: "Lo que nadie cuenta de publicar una serie en TikTok e Instagram." }
 ];
