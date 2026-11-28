@@ -24,10 +24,10 @@ const CONFIG = {
    Cuando un capítulo esté en YouTube, pon su código en "youtube".
    Ejemplo: para https://www.youtube.com/watch?v=AbC123xyz el código es "AbC123xyz". */
 const EPISODIOS = [
-  { n: 1, titulo: "Lunes 25", duracion: "2 min", youtube: "", resumen: "Anselmo se despierta de un susto con un pitido en el pecho y nadie le hace caso. Dentro hace tres grados, fuera hay gente en bañador, a Wilson le crece la nariz y el peluquín de Cayetano le saca la lengua. Anselmo sale corriendo por la puerta… y aparece en el almacén." },
-  { n: 2, titulo: "El perro final", duracion: "2 min", youtube: "", resumen: "Un cachorro entra en la oficina con el pañuelo de Don Evaristo en la boca y lo pone todo patas arriba. Encarna lo despacha sin pestañear, pero Eladio jura que una vez tuvo uno que le esperaba en casa. No consigue acordarse. Quédate después de los créditos." },
-  { n: 3, titulo: "El viaje a Villacándida", duracion: "2 min", youtube: "", resumen: "Hay que llevar un pedido a la sucursal de Villacándida y nadie quiere ir. Jonay se ofrece en cuanto le cuentan que allí hay mujeres. Sus compañeros asienten muy serios. Nunca le habían visto tan motivado." },
-  { n: 4, titulo: "El sándwich maldito", duracion: "2 min", youtube: "", resumen: "Jonay llega a Villacándida: sol, merengue y ni una mujer. En la nevera hay un sándwich que nadie toca porque está maldito. Jonay se lo come para hacerse el valiente, y ahora solo puede decir la verdad." }
+  { n: 1, titulo: "Lunes 25", duracion: "2 min", youtube: "", resumen: "Anselmo se despierta de un susto con un pitido en el pecho. Nadie más lo ha oído. Dentro hace frío, fuera es verano y en la oficina pasan cosas que solo él parece ver. ¿Se está volviendo loco… o es el único que se ha dado cuenta?" },
+  { n: 2, titulo: "El perro final", duracion: "2 min", youtube: "", resumen: "Un cachorro se cuela en la oficina y nadie sabe de dónde ha salido. Eladio jura que una vez tuvo uno, pero no consigue acordarse. ¿De quién es en realidad? Quédate después de los créditos." },
+  { n: 3, titulo: "El viaje a Villacándida", duracion: "2 min", youtube: "", resumen: "Hay que llevar un pedido a la sucursal de Villacándida y nadie quiere ir. Jonay se ofrece voluntario por un motivo muy concreto, y sus compañeros no le sacan de su error. ¿Qué le espera al otro lado?" },
+  { n: 4, titulo: "El sándwich maldito", duracion: "2 min", youtube: "", resumen: "En Villacándida todo es sol, merengue y buen rollo. Pero en la nevera hay un sándwich que nadie se atreve a tocar. Jonay sí. Y lo que pasa después no tiene vuelta atrás." }
 ];
 
 /* PLANTILLA

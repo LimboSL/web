@@ -920,3 +920,22 @@ h2.vivo.explota .letra { animation: explota .9s cubic-bezier(.3,1.5,.5,1) both; 
 .hud-fichar { font: 800 18px var(--display); cursor: pointer; background: var(--neon) !important; color: #fff !important; padding: 4px 12px !important; justify-content: center; }
 .hud-fichar:hover { background: var(--mostaza) !important; color: var(--tinta) !important; }
 .hud-fichar:active { transform: scale(.9); }
+
+/* Nivel 10 · La salida: sin espacio muerto */
+#contacto { padding-block: clamp(48px, 6vw, 72px) clamp(56px, 7vw, 88px); }
+#contacto .dos { align-items: start; row-gap: 18px; }
+#contacto .cartel-nivel { margin-bottom: 0; }
+#contacto .estado:empty { min-height: 0; margin-top: -14px; }
+@media (min-width: 860px) {
+  #form-contacto { grid-template-columns: 1fr 1fr; column-gap: 14px; }
+  #form-contacto > :not(label[for="a-nombre"]):not(label[for="a-motivo"]) { grid-column: 1 / -1; }
+  #form-contacto textarea { min-height: 96px; height: 96px; }
+}
+
+/* Nivel 05 · Recursos Inhumanos: más compacto y enlazado con el pase */
+#empleo { padding-block: clamp(48px, 6vw, 72px); }
+#empleo .dos { align-items: center; row-gap: 18px; }
+#empleo .cartel-nivel { margin-bottom: 0; }
+#empleo h2 { font-size: clamp(34px, 4.6vw, 60px); }
+.empleo-pase { margin-top: 18px; padding: 16px 18px; background: #fff; border: 3px solid var(--tinta); border-radius: 12px; box-shadow: 5px 5px 0 var(--tinta); display: grid; gap: 12px; justify-items: start; transform: rotate(-.6deg); }
+.empleo-pase p { margin: 0; }
