@@ -222,7 +222,7 @@
     local.innerHTML = `<span class="kiko-local-boc" aria-hidden="true"></span><span class="kiko-local-marco"><span class="kiko-cara">${`<img src="${esc(K.img)}" alt="">` + K.ojos()}</span></span>`;
     local.addEventListener("click", () => { esconder(); K.abrir(); });
     let tKl, visible = false;
-    const escondites = ".cromo, .producto-slot, .episodio, .entrada, .sede, .panel, .dos img, .cabeza, .exp-panel";
+    const escondites = ".cromo, .producto-slot, .episodio, .entrada, .sede, .panel, .dos img, .cabeza, .exp-panel, h2, .pestana, .alta, .pase, .tablon, .postit-teorias, .filtros, .fichas, .sede img, .redes, .firma";
     function seccionVisible() {
       let mejor = null, area = 0;
       $$("main > section").forEach((s) => {
@@ -265,7 +265,6 @@
       asoma.classList.add("fuera"); if (K.mirar) K.mirar();
       return true;
     }
-    function lado() { if (!K.lado) return false; K.lado(); return true; }
     let quietoK = false;
     [local, asoma, $("#kiko")].forEach((el) => {
       if (!el) return;
@@ -282,11 +281,11 @@
       clearTimeout(tKl);
       if (document.hidden || $("dialog[open]") || document.documentElement.classList.contains("con-intro")) return programar();
       // Un solo Kiko: elige un escondite al azar entre los que se pueden usar ahora mismo
-      const sitios = [calendario, mueble, mueble, lado].sort(() => Math.random() - 0.5);
+      const sitios = [calendario, mueble, mueble, mueble].sort(() => Math.random() - 0.5);
       let salio = null;
       for (const f of sitios) { if (f()) { salio = f; break; } }
       if (!salio) return programar();
-      tKl = setTimeout(recoger, salio === lado ? 5200 : 4800);
+      tKl = setTimeout(recoger, 4800);
     }
     function programar() { clearTimeout(tKl); tKl = setTimeout(asomarse, 5000 + Math.random() * 6000); }
     addEventListener("scroll", () => { if (visible) { const r = local.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) { esconder(); } } }, { passive: true });
