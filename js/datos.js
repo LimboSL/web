@@ -50,7 +50,7 @@ const PLANTILLA = [
   { nombre: "Manolo", edad: 48, puesto: "Almacén", sede: "paramo", antiguedad: "Lunes 25", frase: "Yo me encargo.", perfil: "El alma de la oficina. Sabe cómo toma el café cada uno y la bolsa de bollos nunca se acaba.", senas: "Un café siempre en la mano", foto: "img/plantilla/manolo.jpg", video: "", grabado: true },
   { nombre: "Eladio", edad: 55, puesto: "Dependiente", sede: "paramo", antiguedad: "Hoy es su primer día (otra vez)", frase: "¿Esto ya lo he dicho?", perfil: "Se presenta cada mañana como si fuera su primer día.", senas: "Mirada perdida y sonrisa amable", foto: "img/plantilla/eladio.jpg", video: "", grabado: true },
   { nombre: "Josemi", edad: 42, puesto: "Dependiente", sede: "paramo", antiguedad: "Lunes 25", frase: "Apúntalo, ya me lo pagas el lunes.", perfil: "Fía a todo el mundo y siempre pide un adelanto de nada.", senas: "Libreta de deudas y boli detrás de la oreja", foto: "img/plantilla/josemi.jpg", video: "", grabado: false },
-  { nombre: "Noelia", edad: 28, puesto: "Dependienta", sede: "paramo", antiguedad: "Lunes 25", frase: "Perdona, ¿te puedo ayudar? Es que me da cosa.", perfil: "La dulce que desarma a los brutos. Habla tan bajito que solo se oye un murmullo.", senas: "Uñas largas de colores y coletas", foto: "img/plantilla/noelia.jpg", video: "", grabado: false },
+  { nombre: "Noelia", edad: 28, puesto: "Dependienta", sede: "paramo", antiguedad: "Lunes 25", frase: "Perdona, ¿te puedo ayudar? Es que me da cosa.", perfil: "La dulce que desarma a los brutos. Habla tan bajito que solo se oye un murmullo.", senas: "Lazo negro, perlas y plataformas", foto: "img/plantilla/noelia.jpg", video: "", grabado: false },
   { nombre: "Kiko", edad: 40, puesto: "Dependiente", sede: "paramo", antiguedad: "Lunes 25", frase: "Jefe, jefe, tengo que contarte algo.", perfil: "Se cree agente secreto y se esconde tras las estanterías para enterarse de todo.", senas: "Mochila infantil llena de monstruitos", foto: "img/plantilla/kiko.jpg", video: "", grabado: false },
   { nombre: "Yolanda", edad: 35, puesto: "Dependienta", sede: "paramo", antiguedad: "Lunes 25", frase: "La tengo más grande que todos estos.", perfil: "La dura en un mundo de hombres. Reta a pulsos a quien se descuide.", senas: "Brazos cruzados y barbilla alzada", foto: "img/plantilla/yolanda.jpg", video: "", grabado: false },
   { nombre: "Jonay", edad: 21, puesto: "Dependiente", sede: "paramo", antiguedad: "Lunes 25", frase: "Tío, me he enamorado.", perfil: "Cada lunes anuncia que esta vez es la definitiva. Actitud de campeón en cualquier situación.", senas: "Pecho fuera y sonrisa de anuncio", foto: "img/plantilla/jonay.jpg", video: "", grabado: false },
@@ -139,3 +139,29 @@ const KIKO = {
     "¿Quién es Miguel?"
   ]
 };
+
+/* BLOG · Diario de producción (va con la suscripción del Boletín).
+   publicada: true = está escrita; false = sale como "En el tintero" (tema anunciado).
+   gratis: true = la puede leer cualquiera; sin gratis = sale con candado "Solo suscriptores".
+   fecha en formato AAAA-MM-DD. cuerpo: un texto por párrafo. */
+const BLOG = [
+  {
+    publicada: true,
+    gratis: true,
+    fecha: "2026-11-28",
+    etiqueta: "Bienvenida",
+    titulo: "Abrimos el tablón",
+    autoria: "Nimbo y Claude",
+    entradilla: "Por qué contamos cómo se hace una serie de animación entre una persona y una inteligencia artificial.",
+    cuerpo: [
+      "Limbo S.L. la hacemos entre dos nubes: Nimbo, la gris, que escribe los guiones y decide cada chiste, y Claude, la blanca, que convierte cada escena en las instrucciones con las que se generan las imágenes y las animaciones, y monta los vídeos.",
+      "En redes solo se ve el resultado: un clip de quince segundos. Detrás hay guiones reescritos, planos que salen con una mano de más, personajes que cambian de cara entre una toma y otra y muchas pruebas que no funcionan.",
+      "Este tablón es para contar todo eso. Los aciertos, los fallos, lo que aprendemos y lo que cuesta. Sin filtros de Instagram.",
+      "Si quieres que escribamos sobre algo en concreto, cuéntanoslo desde Atención al Cliente."
+    ]
+  },
+  { publicada: false, etiqueta: "Personajes", titulo: "Así eran antes", entradilla: "Las primeras versiones del equipo, antes de pasar por Recursos Humanos." },
+  { publicada: false, etiqueta: "Guion", titulo: "Reescribir un lunes", entradilla: "Por qué estamos rehaciendo los primeros capítulos para que enganchen más." },
+  { publicada: false, etiqueta: "Producción", titulo: "Lo que cuesta un clip", entradilla: "Lo que vale de verdad hacer animación con inteligencia artificial, cuenta por cuenta." },
+  { publicada: false, etiqueta: "Redes", titulo: "Subidones, bajones y algún baneo", entradilla: "Lo que nadie cuenta de publicar una serie en TikTok e Instagram." }
+];

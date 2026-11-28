@@ -91,8 +91,7 @@
 
   /* Plantilla */
   const iniciales = (n) => n.replace(/^(Doña|Don) /, "").split(" ").map((p) => p[0]).join("").slice(0, 2);
-  function pintarPlantilla(filtro) {
-    $("#fichas").innerHTML = PLANTILLA.filter((p) => p.sede === filtro).map((p) => {
+  function fichaHTML(p) {
       const villa = p.sede === "villa", remoto = p.sede === "remoto";
       const foto = p.foto
         ? `<img src="${esc(p.foto)}" alt="Ficha de ${esc(p.nombre)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'iniciales',textContent:'${esc(iniciales(p.nombre))}'}))">`
@@ -115,7 +114,35 @@
         <p class="perfil">${esc(p.perfil)}</p>
         <p class="video">${video}</p>
       </article>`;
-    }).join("") + (filtro === "villa" ? FICHA_MIGUEL : "");
+    }
+  /* El equipo en carrusel de cromos: se desliza de lado y cada cromo abre su ficha completa */
+  const fotoCromo = (p) => p.foto
+    ? `<img src="${esc(p.foto)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'iniciales',textContent:'${esc(iniciales(p.nombre))}'}))">`
+    : `<span class="iniciales" aria-hidden="true">${esc(iniciales(p.nombre))}</span>`;
+  let visibles = [];
+  function pintarPlantilla(filtro) {
+    visibles = PLANTILLA.filter((p) => p.sede === filtro);
+    const cromos = visibles.map((p, i) => `<li class="cromo">
+        <button type="button" data-cromo="${i}" aria-label="Ver la ficha de ${esc(p.nombre)}">
+          <span class="cromo-foto">${fotoCromo(p)}</span>
+          <span class="cromo-num">Nº ${String(i + 1).padStart(2, "0")}</span>
+          <span class="cromo-nombre">${esc(p.nombre)}</span>
+          <span class="cromo-puesto">${esc(p.puesto)}</span>
+          <span class="cromo-frase">«${esc(p.frase)}»</span>
+          <span class="cromo-ver">Ver ficha</span>
+        </button></li>`).join("");
+    const miguel = filtro === "villa" ? `<li class="cromo cromo-miguel"><button type="button" data-cromo="miguel" aria-label="Ver la ficha de Miguel">
+          <span class="cromo-foto"><span class="silueta" aria-hidden="true">?</span></span>
+          <span class="cromo-num">Nº ${T(2)}</span>
+          <span class="cromo-nombre">Miguel</span>
+          <span class="cromo-puesto">${T(9)}</span>
+          <span class="cromo-frase">«${T(14)}»</span>
+          <span class="cromo-ver">Ver ficha</span>
+        </button></li>` : "";
+    $("#fichas").innerHTML = cromos + miguel;
+    $("#fichas").scrollTo({ left: 0 });
+    $("#cuenta-cromos").textContent = visibles.length + (miguel ? 1 : 0) + " fichas · desliza para ver más";
+    actualizarFlechas();
   }
   const T = (n) => `<span class="tachon" style="width:${n}ch" aria-label="tachado"></span>`;
   const FICHA_MIGUEL = `<article class="ficha ficha-miguel">
@@ -137,6 +164,26 @@
     document.querySelectorAll(".filtros button").forEach((x) => x.setAttribute("aria-pressed", x === b));
     pintarPlantilla(b.dataset.f);
   }));
+  const pista = $("#fichas"), dlgF = $("#dlg-ficha");
+  function actualizarFlechas() {
+    const fin = pista.scrollWidth - pista.clientWidth - 4;
+    $("#cromo-ant").disabled = pista.scrollLeft <= 4;
+    $("#cromo-sig").disabled = pista.scrollLeft >= fin;
+  }
+  const pasar = (dir) => pista.scrollBy({ left: dir * Math.max(240, pista.clientWidth * 0.8), behavior: "smooth" });
+  $("#cromo-ant").addEventListener("click", () => pasar(-1));
+  $("#cromo-sig").addEventListener("click", () => pasar(1));
+  pista.addEventListener("scroll", () => requestAnimationFrame(actualizarFlechas), { passive: true });
+  pista.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); pasar(1); } if (e.key === "ArrowLeft") { e.preventDefault(); pasar(-1); } });
+  addEventListener("resize", actualizarFlechas);
+  pista.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cromo]"); if (!b) return;
+    const i = b.dataset.cromo;
+    $("#ficha-completa").innerHTML = i === "miguel" ? FICHA_MIGUEL : fichaHTML(visibles[+i]);
+    if (dlgF.showModal) dlgF.showModal(); else dlgF.setAttribute("open", "");
+  });
+  $("#ficha-cerrar").addEventListener("click", () => { dlgF.close ? dlgF.close() : dlgF.removeAttribute("open"); });
+  dlgF.addEventListener("click", (e) => { if (e.target === dlgF) dlgF.close(); });
   pintarPlantilla("paramo");
 
   $("#total-plantilla").textContent = PLANTILLA.length;
@@ -158,7 +205,7 @@
         </div>
       </div>
     </article>`).join("");
-  $("#suministros").innerHTML = SUMINISTROS.map((s) => `<tr>
+  if ($("#suministros")) $("#suministros").innerHTML = SUMINISTROS.map((s) => `<tr>
       <td>${esc(s.ref)}</td><td><strong>${esc(s.nombre)}</strong><br><small>${esc(s.nota)}</small></td>
       <td><button type="button" data-quiero="${esc(s.nombre)}">¡Lo quiero!</button></td></tr>`).join("");
 
@@ -214,9 +261,79 @@
     </article>`;
   }).join("");
 
+  /* Diario de producción (blog) */
+  const dlgB = $("#dlg-blog");
+  const fechaBonita = (f) => new Date(f + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+  $("#entradas").innerHTML = BLOG.map((b, i) => {
+    const cerrada = b.publicada && !b.gratis;
+    return `<article class="entrada${b.publicada ? "" : " pronto-entrada"}${cerrada ? " cerrada" : ""}">
+      <span class="entrada-tag">${esc(b.etiqueta)}${b.gratis ? " · Gratis" : ""}</span>
+      <h3>${esc(b.titulo)}</h3>
+      <p class="entrada-fecha">${b.publicada ? esc(fechaBonita(b.fecha)) + " · " + esc(b.autoria) : "Próximamente"}</p>
+      <p>${esc(b.entradilla)}</p>
+      ${!b.publicada ? `<span class="sello">En el tintero</span>`
+        : cerrada ? `<a class="btn hueco" href="#pase">🔒 Solo suscriptores</a>`
+        : `<button class="btn" type="button" data-entrada="${i}">Leer entrada</button>`}
+    </article>`;
+  }).join("");
+  $("#entradas").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-entrada]"); if (!b) return;
+    const en = BLOG[+b.dataset.entrada];
+    $("#blog-tag").textContent = en.etiqueta;
+    $("#blog-tit").textContent = en.titulo;
+    $("#blog-meta").textContent = fechaBonita(en.fecha) + " · " + en.autoria;
+    $("#blog-cuerpo").innerHTML = en.cuerpo.map((p) => `<p>${esc(p)}</p>`).join("");
+    if (dlgB.showModal) dlgB.showModal(); else dlgB.setAttribute("open", "");
+  });
+  $("#blog-cerrar").addEventListener("click", () => { dlgB.close ? dlgB.close() : dlgB.removeAttribute("open"); });
+  dlgB.addEventListener("click", (e) => { if (e.target === dlgB) dlgB.close(); });
+
   /* Kiko espía */
   const kiko = $("#kiko"), boc = $("#kiko-boc"), cuerpo = $("#kiko-cuerpo");
-  if (CONFIG.kikoImg) cuerpo.innerHTML = `<img src="${esc(CONFIG.kikoImg)}" alt="">`;
+  /* Ojos de Kiko que siguen al cursor (o al dedo).
+     Se pintan encima del PNG, en las coordenadas de la imagen (325 x 450). */
+  const OJOS = [{ cx: 135.6, cy: 175.6, ix: 140.7, iy: 179 }, { cx: 195.6, cy: 174.4, ix: 191.2, iy: 177 }];
+  let nOjos = 0;
+  function svgOjos() {
+    const k = "o" + (++nOjos);
+    return `<svg class="ojos" viewBox="0 0 325 450" aria-hidden="true"><defs>
+      <radialGradient id="${k}b" cx="50%" cy="58%" r="60%"><stop offset="0" stop-color="#fbf9f4"/><stop offset=".7" stop-color="#efe9e0"/><stop offset="1" stop-color="#c9bfb2"/></radialGradient>
+      <linearGradient id="${k}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a33" stop-opacity=".55"/><stop offset=".35" stop-color="#6b4a33" stop-opacity="0"/></linearGradient>
+      <radialGradient id="${k}i"><stop offset=".35" stop-color="#3a220d"/><stop offset=".75" stop-color="#8b5a22"/><stop offset="1" stop-color="#4a2c10"/></radialGradient>
+      ${OJOS.map((o, i) => `<clipPath id="${k}c${i}"><ellipse cx="${o.cx}" cy="${o.cy}" rx="17.6" ry="15.4"/></clipPath>`).join("")}
+    </defs>${OJOS.map((o, i) => `<g clip-path="url(#${k}c${i})"><ellipse cx="${o.cx}" cy="${o.cy}" rx="18" ry="16" fill="url(#${k}b)"/>
+      <g class="iris" data-x="${o.ix}" data-y="${o.iy}" transform="translate(${o.ix} ${o.iy})"><circle r="8.4" fill="url(#${k}i)"/><circle r="4" fill="#100a06"/><circle cx="-2.4" cy="-2.8" r="1.7" fill="#fff"/></g>
+      <ellipse cx="${o.cx}" cy="${o.cy}" rx="18" ry="16" fill="url(#${k}l)"/></g>`).join("")}</svg>`;
+  }
+  const kikoImg = CONFIG.kikoImg || "img/kiko-espia.png";
+  cuerpo.innerHTML = `<img src="${esc(kikoImg)}" alt="">` + svgOjos();
+  document.querySelectorAll("[data-ojos]").forEach((el) => { el.innerHTML = `<img src="${esc(kikoImg)}" alt="">` + svgOjos(); });
+  let mx = innerWidth / 2, my = innerHeight / 2, ultimo = 0, pendiente = false;
+  function mirar() {
+    pendiente = false;
+    document.querySelectorAll("svg.ojos .iris").forEach((g) => {
+      const svg = g.ownerSVGElement, r = svg.getBoundingClientRect();
+      if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+      const esc_ = r.width / 325, bx = +g.dataset.x, by = +g.dataset.y;
+      const espejo = svg.closest(".izq") ? -1 : 1;
+      const cx = r.left + (espejo > 0 ? bx : 325 - bx) * esc_, cy = r.top + by * esc_;
+      let dx = (mx - cx) * espejo, dy = my - cy;
+      const d = Math.hypot(dx, dy) || 1, f = Math.min(1, d / 260);
+      g.setAttribute("transform", `translate(${(bx - 5 + (dx / d) * 9 * f).toFixed(2)} ${(by - 3 + (dy / d) * 5 * f).toFixed(2)})`);
+    });
+  }
+  const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(mirar); } };
+  const seguir = (x, y) => { mx = x; my = y; ultimo = Date.now(); pedir(); };
+  addEventListener("pointermove", (e) => seguir(e.clientX, e.clientY), { passive: true });
+  addEventListener("pointerdown", (e) => seguir(e.clientX, e.clientY), { passive: true });
+  addEventListener("scroll", pedir, { passive: true });
+  addEventListener("resize", pedir);
+  // Sin ratón (móvil): de vez en cuando echa un vistazo a otro sitio
+  setInterval(() => {
+    if (Date.now() - ultimo < 4000) return;
+    mx = Math.random() * innerWidth; my = Math.random() * innerHeight; pedir();
+  }, 2200);
+  pedir();
   const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let tKiko, quieto = false, nInf = 0;
   function asomar() {
@@ -226,20 +343,25 @@
     kiko.style.top = (22 + Math.random() * 56) + "%";
     requestAnimationFrame(() => kiko.classList.add("fuera"));
     if (Math.random() < 0.7) {
-      setTimeout(() => { boc.textContent = KIKO.frases[Math.floor(Math.random() * KIKO.frases.length)]; boc.classList.add("ver"); }, 600);
+      setTimeout(() => { const pista = window.LIMBO_PISTA && Math.random() < 0.5 ? window.LIMBO_PISTA() : null; boc.textContent = pista || KIKO.frases[Math.floor(Math.random() * KIKO.frases.length)]; boc.classList.add("ver"); }, 600);
       setTimeout(() => boc.classList.remove("ver"), 3200);
     }
     tKiko = setTimeout(() => { if (!quieto) kiko.classList.remove("fuera"); programar(); }, 4200);
   }
-  function programar() { clearTimeout(tKiko); tKiko = setTimeout(asomar, 7000 + Math.random() * 9000); }
+  // Si hay un director de escena (arcade.js), él decide dónde sale Kiko: nunca dos a la vez
+  function programar() { clearTimeout(tKiko); if (window.LIMBO_KIKO_CTRL) return; tKiko = setTimeout(asomar, 7000 + Math.random() * 9000); }
   kiko.addEventListener("mouseenter", () => { quieto = true; });
   kiko.addEventListener("mouseleave", () => { quieto = false; setTimeout(() => { if (!quieto) kiko.classList.remove("fuera"); }, 900); programar(); });
   const dlgK = $("#dlg-kiko");
   function siguienteDato() { $("#kiko-dato").textContent = KIKO.informe[nInf % KIKO.informe.length]; $("#kiko-num").textContent = "Informe nº " + String(++nInf).padStart(3, "0"); }
-  kiko.addEventListener("click", () => { siguienteDato(); kiko.classList.remove("fuera"); boc.classList.remove("ver"); if (dlgK.showModal) dlgK.showModal(); else dlgK.setAttribute("open", ""); });
+  function abrirInforme() { siguienteDato(); kiko.classList.remove("fuera"); boc.classList.remove("ver"); if (dlgK.showModal) dlgK.showModal(); else dlgK.setAttribute("open", ""); }
+  kiko.addEventListener("click", abrirInforme);
+  const asoma = $("#kiko-asoma");
+  if (asoma) asoma.addEventListener("click", abrirInforme);
+  window.LIMBO_KIKO = { ojos: svgOjos, img: kikoImg, abrir: abrirInforme, mirar: pedir, lado: () => { quieto = false; asomar(); }, ladoFuera: () => kiko.classList.contains("fuera") };
   $("#kiko-otra").addEventListener("click", siguienteDato);
   $("#kiko-cerrar").addEventListener("click", () => { dlgK.close ? dlgK.close() : dlgK.removeAttribute("open"); quieto = false; programar(); });
-  setTimeout(asomar, reducido ? 6000 : 3500);
+  setTimeout(() => { if (!window.LIMBO_KIKO_CTRL) asomar(); }, reducido ? 6000 : 3500);
 
   /* Año del pie */
   $("#anio").textContent = new Date().getFullYear();

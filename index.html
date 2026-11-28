@@ -29,7 +29,7 @@
       <a href="#plantilla">El equipo</a>
       <a href="#tienda">Tienda</a>
       <a href="#visitanos">Visítanos</a>
-      <a href="#boletin">Boletín</a>
+      <a href="#boletin">Boletín y Diario</a>
       <a href="#colaboraciones">Colaboraciones</a>
       <a href="#direccion">Dirección</a>
       <a href="#contacto">Atención al Cliente</a>
@@ -44,11 +44,18 @@
 
 <main>
   <section class="portada" id="inicio">
+    <div class="cielo" aria-hidden="true">
+      <span class="sol"></span>
+    </div>
     <div class="wrap">
-      <div>
+      <div class="portada-txt">
+        <div class="nube-propia" aria-hidden="true">
+          <svg viewBox="0 0 320 130"><path d="M62 112c-30 0-50-18-50-42 0-22 18-39 41-40C62 12 84 2 106 6c14-15 40-14 54 2 12-7 30-6 41 4 30-6 56 12 58 37 25 3 45 20 45 40 0 15-12 23-31 23Z" fill="#7d8799"/><path d="M62 112c-30 0-50-18-50-42 0-6 1-12 4-17 6 18 26 30 52 30 20 0 34-6 43-16 12 12 34 18 56 12 18 12 46 13 66 1 16 8 38 10 55 4 6 4 10 10 10 17 0 15-12 23-31 23Z" fill="#5f6879"/></svg>
+          <span class="lluvia"></span>
+        </div>
         <span class="etiqueta">Expediente nº 25 · Suministros para oficina</span>
-        <h1>Suministros<br><span>Limbo S.L.</span></h1>
-        <p class="lema">Hoy es lunes. Y mañana, también.</p>
+        <h1><span class="h1-pre">Suministros</span> <span class="h1-marca">LIMB<span class="halo">O</span> S.L.</span></h1>
+        <p class="lema"><span>Hoy es lunes.</span> <span>Y mañana, también.</span></p>
         <p class="bajada">Una comedia de animación sobre una oficina de la que nadie se va. Capítulos enteros en YouTube y clips cada semana en TikTok e Instagram.</p>
         <div class="sellos-portada">
           <span class="sello-edad"><b>+14</b> Serie para mayores de 14 años</span>
@@ -61,6 +68,9 @@
       </div>
       <div class="calendario">
         <div class="taco">
+          <button class="kiko-asoma" id="kiko-asoma" type="button" aria-label="Kiko te vigila. Pulsa para leer su informe secreto">
+            <span class="kiko-cara" data-ojos></span>
+          </button>
           <div class="anillas"></div>
           <div class="hoja-fondo" aria-hidden="true"><div class="dia">LUNES</div><div class="num">25</div><div class="mes">Suministros Limbo S.L.</div></div>
           <div class="hoja" id="hoja"><div class="dia">LUNES</div><div class="num">25</div><div class="mes">Suministros Limbo S.L.</div></div>
@@ -69,9 +79,10 @@
         <p class="contador" id="contador" aria-live="polite">A ver si mañana es otro día.</p>
       </div>
     </div>
+    <svg class="mar" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0V60H0Z" fill="#17b3ad"/><path d="M0 42c120-18 240-18 360 0s240 18 360 0 240-18 360 0 240 18 360 0V60H0Z" fill="#0f8f8a"/></svg>
   </section>
 
-  <div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+  <div class="cinta-marco" aria-hidden="true"><div class="cinta"><div id="cinta"></div></div></div>
 
   <section class="seccion oscura" id="capitulos">
     <div class="wrap">
@@ -96,11 +107,18 @@
         <button type="button" data-f="villa" aria-pressed="false">Sucursal · Villacándida</button>
         <button type="button" data-f="remoto" aria-pressed="false">Teletrabajo · Desde el más acá</button>
       </div>
-      <div class="fichas" id="fichas"></div>
+      <div class="carrusel">
+        <ul class="fichas cromos" id="fichas" tabindex="0" aria-label="Fichas del equipo. Usa las flechas para pasar"></ul>
+        <div class="carrusel-ctrl">
+          <p class="cuenta-cromos" id="cuenta-cromos"></p>
+          <button class="flecha" id="cromo-ant" type="button" aria-label="Fichas anteriores">←</button>
+          <button class="flecha" id="cromo-sig" type="button" aria-label="Fichas siguientes">→</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="seccion folio" id="visitanos">
+  <section class="seccion playa" id="visitanos">
     <div class="wrap">
       <span class="pestana">Nuestras instalaciones</span>
       <div class="cabeza">
@@ -111,19 +129,19 @@
     </div>
   </section>
 
-  <section class="seccion" id="empleo">
+  <section class="seccion folio" id="empleo">
     <div class="wrap dos">
       <img src="img/ficha-empleado.jpg" alt="Ficha de empleado de Suministros Limbo S.L. en blanco, con sello de la empresa" loading="lazy">
       <div class="texto">
-        <span class="pestana" style="justify-self:start">Bolsa de empleo</span>
-        <h2 style="font-size:clamp(34px,7vw,56px)">Hazte empleado de Limbo S.L.</h2>
+        <span class="pestana">Bolsa de empleo</span>
+        <h2 class="sin-punto">Hazte empleado de Limbo S.L.</h2>
         <p>Cada mes, alguien de nuestra comunidad entra en el equipo: lo convertimos en personaje y sale en un clip de la serie. Puede que hasta tenga su propio spin-off.</p>
         <p>Escríbenos desde <a href="#contacto" data-motivo="Quiero salir en la serie">Atención al Cliente</a> y cuéntanos quién eres. Para salir en la serie tienes que ser mayor de edad. Nunca publicamos nada tuyo sin tu permiso por escrito.</p>
       </div>
     </div>
   </section>
 
-  <section class="seccion folio" id="tienda">
+  <section class="seccion" id="tienda">
     <div class="wrap">
       <span class="pestana">Departamento de Suministros</span>
       <div class="cabeza">
@@ -131,47 +149,45 @@
         <p>Material de oficina oficial de Suministros Limbo S.L. Si algo te gusta, pulsa «¡Lo quiero!» y escríbenos: los artículos que más se pidan son los que fabricaremos.</p>
       </div>
       <div class="productos" id="productos"></div>
-
-      <div class="catalogo-broma">
-        <h3>Catálogo de suministros</h3>
-        <p>Artículos de la empresa todavía sin fabricar. Si quieres alguno, dilo y lo ponemos en la línea de producción.</p>
-        <div class="albaran">
-          <table>
-            <thead><tr><th>Ref.</th><th>Artículo</th><th><span class="sr">Pedir</span></th></tr></thead>
-            <tbody id="suministros"></tbody>
-          </table>
-        </div>
-      </div>
-      <p class="aviso-tienda">Por ahora no se vende nada: «¡Lo quiero!» no cobra ni reserva, solo nos dice qué te gustaría tener. Los precios son orientativos.</p>
     </div>
   </section>
 
   <section class="seccion boletin" id="boletin">
     <div class="wrap">
-      <div class="texto">
-        <span class="pestana" style="justify-self:start">Comunicación interna</span>
-        <h2 style="font-size:clamp(34px,7vw,56px)">El Boletín Interno</h2>
-        <p>La circular de la empresa, directa a tu correo. Solo te escribimos cuando hay algo:</p>
-        <ul>
-          <li>Capítulos y clips nuevos.</li>
-          <li>Personajes nuevos aprobados por Dirección.</li>
-          <li>Contenido extra y cosas que no salen en redes.</li>
-          <li>Novedades de la tienda.</li>
-        </ul>
-        <p class="baja">Te puedes dar de baja cuando quieras con el enlace que va al final de cada boletín, o escribiendo «BAJA» a <a href="mailto:info@limbosl.com?subject=BAJA">info@limbosl.com</a>.</p>
+      <span class="pestana">Comunicación interna · Solo para suscriptores</span>
+      <div class="cabeza">
+        <h2>El Boletín y el Diario</h2>
+        <p>Lo que pasa dentro de la oficina y lo que pasa dentro de la serie, en un solo pase. El Boletín Interno llega a tu correo y el Diario de producción se queda en este tablón, con todo lo que no contamos en redes.</p>
       </div>
-      <div class="panel boletin-alta">
-        <p><strong>Apúntate en un minuto.</strong> Pulsa el botón, escribe tu nombre y te abrimos un correo ya preparado. Cuando nos llegue, te mandamos la confirmación.</p>
-        <a class="btn tinta" href="#contacto" data-motivo="Alta en el Boletín Interno" data-boletin>Quiero el Boletín</a>
+      <div class="suscripcion">
+        <div class="pase" id="pase">
+          <div class="pase-cinta">PASE DE EMPLEADO · ACCESO TOTAL</div>
+          <div class="pase-cuerpo">
+            <p class="pase-nombre">Suscriptor/a de Limbo S.L.</p>
+            <ul class="pase-lista">
+              <li><b>El Boletín Interno</b> en tu correo: capítulos y clips nuevos, personajes aprobados por Dirección y novedades de la tienda.</li>
+              <li><b>El Diario de producción</b> completo: cómo se hace la serie, lo que sale bien, lo que sale fatal y lo que cuesta.</li>
+              <li><b>Contenido extra</b> que no sale en redes.</li>
+            </ul>
+            <p class="pase-precio">Precio: <b>muy pronto</b></p>
+            <a class="btn" href="#contacto" data-motivo="Quiero suscribirme al Boletín y al Diario" data-boletin>Avisadme cuando abra</a>
+            <p class="pase-nota">La suscripción todavía no está abierta. Déjanos tu nombre y te avisamos el primer día. No cobramos nada hasta entonces.</p>
+          </div>
+        </div>
+        <div class="tablon">
+          <p class="tablon-tit">Tablón del Diario</p>
+          <div class="entradas" id="entradas"></div>
+        </div>
       </div>
+      <p class="baja">Cuando estés suscrito, podrás darte de baja cuando quieras desde el enlace del final de cada boletín o escribiendo «BAJA» a <a href="mailto:info@limbosl.com?subject=BAJA">info@limbosl.com</a>.</p>
     </div>
   </section>
 
-  <section class="seccion oscura" id="colaboraciones">
+  <section class="seccion rojo" id="colaboraciones">
     <div class="wrap">
       <div class="texto">
-        <span class="pestana" style="justify-self:start">Relaciones externas</span>
-        <h2 style="font-size:clamp(34px,7vw,56px)">Colaboraciones y propuestas</h2>
+        <span class="pestana">Relaciones externas</span>
+        <h2>Colaboraciones y propuestas</h2>
         <p>¿Tienes una marca, un medio, un proyecto o una voz que encaje en Limbo S.L.? ¿Quieres salir en la serie? Cuéntanoslo y lo estudiamos en la próxima reunión del lunes 25.</p>
         <p class="firma">Correo directo: <a href="mailto:info@limbosl.com?subject=Colaboraci%C3%B3n%20o%20propuesta">info@limbosl.com</a></p>
         <p><a class="btn" href="#contacto" data-motivo="Colaboración o propuesta">Cuéntanos tu propuesta</a></p>
@@ -183,8 +199,8 @@
     <div class="wrap dos">
       <img src="img/direccion.jpg" alt="La creadora de la serie, con una nube gris de lluvia tapándole la cara, señala los storyboards mientras Claude, una nube blanca con acreditación de empleado, toma notas" loading="lazy">
       <div class="texto">
-        <span class="pestana" style="justify-self:start">Dirección</span>
-        <h2 style="font-size:clamp(34px,7vw,56px)">Quién está detrás</h2>
+        <span class="pestana">Dirección</span>
+        <h2>Quién está detrás</h2>
         <p>Detrás de Limbo S.L. hay un equipo de dos.</p>
         <p><strong>Nimbo</strong>, la nube gris, escribe los guiones. Cada personaje, cada chiste y cada lunes 25 salen de su cabeza. Nadie le ha visto la cara: siempre lleva su nube encima.</p>
         <p><strong>Claude</strong>, la nube blanca, le ayuda a darles vida: convierte cada escena en los prompts con los que se generan las imágenes y las animaciones. Es una inteligencia artificial de Anthropic, y lo decimos con orgullo: esta serie la hacemos los dos.</p>
@@ -196,8 +212,8 @@
   <section class="seccion" id="contacto">
     <div class="wrap dos">
       <div class="texto">
-        <span class="pestana" style="justify-self:start">Atención al Cliente</span>
-        <h2 style="font-size:clamp(34px,7vw,56px)">Su llamada es importante para nosotros</h2>
+        <span class="pestana">Atención al Cliente</span>
+        <h2>Su llamada es importante para nosotros</h2>
         <p>Escríbenos y te respondemos antes del próximo lunes 25.</p>
         <p class="postit-teorias" id="teorias"><strong>¿Quién es Miguel?</strong> Si tienes una teoría, cuéntanosla aquí. Las mejores podrían salir en el Boletín o en un clip.</p>
         <p class="firma"><a href="mailto:info@limbosl.com">info@limbosl.com</a></p>
@@ -211,7 +227,7 @@
           <label for="a-nombre">Nombre<input id="a-nombre" name="nombre" autocomplete="name" required></label>
           <label for="a-motivo">Motivo<input id="a-motivo" name="motivo" placeholder="Ej.: una duda o tu teoría sobre Miguel"></label>
           <label for="a-mensaje">Mensaje<textarea id="a-mensaje" name="mensaje" required></textarea></label>
-          <label class="check" for="a-boletin"><input id="a-boletin" name="boletin" type="checkbox"> <span>Opcional: apuntadme también al Boletín Interno. Sé que puedo darme de baja cuando quiera.</span></label>
+          <label class="check" for="a-boletin"><input id="a-boletin" name="boletin" type="checkbox"> <span>Opcional: avisadme cuando abra la suscripción al Boletín y al Diario.</span></label>
           <label class="check" for="a-publicar"><input id="a-publicar" name="publicar" type="checkbox"> <span>Opcional, si es una teoría sobre Miguel: podéis leerla en el Boletín o en un clip, citando solo mi nombre de pila.</span></label>
           <label class="check" for="a-privacidad"><input id="a-privacidad" type="checkbox" required> <span>He leído la <a href="privacidad.html">política de privacidad</a>.</span></label>
           <label class="check" for="a-edad"><input id="a-edad" type="checkbox" required> <span>Tengo 14 años o más.</span></label>
@@ -248,14 +264,31 @@
 <dialog id="dlg-kiko" aria-labelledby="kiko-tit">
   <div class="panel informe">
     <button class="cerrar" id="kiko-cerrar" type="button">Cerrar</button>
-    <span class="sello" style="justify-self:start">Confidencial</span>
+    <span class="sello">Confidencial</span>
     <h3 id="kiko-tit">Informe secreto de Kiko</h3>
-    <p class="etiqueta" id="kiko-num" style="justify-self:start">Informe nº 001</p>
+    <p class="etiqueta" id="kiko-num">Informe nº 001</p>
     <p id="kiko-dato" class="kiko-dato"></p>
     <button class="btn tinta" id="kiko-otra" type="button">Tengo otra, jefe</button>
   </div>
 </dialog>
 
+
+<dialog id="dlg-ficha" aria-label="Ficha del empleado">
+  <div class="panel ficha-dlg">
+    <button class="cerrar" id="ficha-cerrar" type="button">Cerrar</button>
+    <div id="ficha-completa"></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-blog" aria-labelledby="blog-tit">
+  <div class="panel lector">
+    <button class="cerrar" id="blog-cerrar" type="button">Cerrar</button>
+    <span class="entrada-tag" id="blog-tag"></span>
+    <h3 id="blog-tit"></h3>
+    <p class="entrada-fecha" id="blog-meta"></p>
+    <div class="lector-cuerpo" id="blog-cuerpo"></div>
+  </div>
+</dialog>
 
 <footer class="pie">
   <div class="wrap">
@@ -271,9 +304,10 @@
         <li><a href="#plantilla">El equipo</a></li>
         <li><a href="#tienda">Tienda</a></li>
         <li><a href="#visitanos">Visítanos</a></li>
-        <li><a href="#boletin">Boletín Interno</a></li>
+        <li><a href="#boletin">Boletín y Diario de producción</a></li>
         <li><a href="#colaboraciones">Colaboraciones</a></li>
         <li><a href="#contacto">Atención al Cliente</a></li>
+        <li><a href="#inicio" data-volver-fichar>Volver a fichar ⏏</a></li>
       </ul>
     </div>
     <div>
@@ -291,5 +325,7 @@
 
 <script src="js/datos.js"></script>
 <script src="js/main.js"></script>
+<script src="js/juego.js"></script>
+<script src="js/arcade.js"></script>
 </body>
 </html>
