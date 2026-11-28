@@ -33,7 +33,7 @@
     "Ya está Venancio rezándole al calendario...",
     "Por tu impaciencia, Karim ha cogido la caja de herramientas.",
     "Yolanda le está dando patadas. Hazme el favor y vuelve otro día.",
-    "Noelia dice que sus encantos no funcionan con el calendario.",
+    "Noelia dice que arreglar el calendario es muy de chandaleras.",
     "Gianni le ha ofrecido una copa, pero nada.",
     "Chema está hablando con él en este momento, a ver si atiende a razones.",
     "El calendario acaba de hacer llorar a Ramiro...",
