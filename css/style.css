@@ -788,7 +788,8 @@ h2.vivo.explota .letra { animation: explota .9s cubic-bezier(.3,1.5,.5,1) both; 
 @keyframes espiral { 30% { transform: rotate(-14deg) scale(.88); } 60% { transform: translateY(16px) rotate(10deg) scale(.8); opacity: .5; } 100% { transform: none; opacity: 1; } }
 .exp-bandeja { position: relative; margin: 16px -16px 0; height: 104px; background: var(--tinta); border-top: 3px solid var(--tinta); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
 .exp-bandeja::before { content: ""; position: absolute; left: 18%; right: 18%; top: 14px; bottom: 0; background: #0f1527; border-radius: 16px 16px 0 0; box-shadow: inset 0 8px 14px rgba(0,0,0,.6); }
-.exp-bandeja > span { position: absolute; top: 6px; left: 50%; translate: -50% 0; font: 700 11px var(--body); letter-spacing: .14em; color: var(--fluor); z-index: 1; }
+.exp-bandeja > span { position: absolute; top: calc(14px + (100% - 14px) / 2); left: 50%; translate: -50% -50%; font: 700 11px var(--body); letter-spacing: .14em; text-indent: .14em; color: var(--fluor); opacity: .8; z-index: 1; white-space: nowrap; }
+.exp-caido { z-index: 2; }
 .exp-caido { position: relative; width: 78px; height: 78px; margin-bottom: 8px; }
 .exp-caido img { width: 100%; height: 100%; object-fit: cover; border: 3px solid #fff; border-radius: 12px; transform: rotate(-8deg); box-shadow: 0 6px 12px rgba(0,0,0,.5); }
 .exp-caido.cae { animation: cae .8s cubic-bezier(.4,0,.5,1.6) both; }
