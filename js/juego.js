@@ -15,15 +15,15 @@
 
   /* ---------- Niveles ---------- */
   const NIVELES = [
-    ["inicio", "La calle"], ["capitulos", "Sala de vigilancia"], ["plantilla", "Administración"], ["visitanos", "Las sedes"],
-    ["tienda", "El almacén"], ["boletin", "Recursos Inhumanos"], ["colaboraciones", "Relaciones externas"],
-    ["direccion", "El despacho"], ["contacto", "La salida"]
+    ["inicio", "La calle"], ["capitulos", "Sala de descanso"], ["plantilla", "Administración"], ["visitanos", "Villacándida"],
+    ["tienda", "El mostrador"], ["boletin", "Recursos Inhumanos"], ["colaboraciones", "Sala de juntas"],
+    ["direccion", "El despacho"], ["contacto", "El más acá"]
   ].map(([id, nombre], i) => ({ id, nombre, n: i + 1, el: document.getElementById(id) })).filter((v) => v.el);
   const dos = (n) => String(n).padStart(2, "0");
 
   NIVELES.forEach((v) => {
     v.el.dataset.nivel = v.n;
-    if (v.id === "inicio") return;
+    if (v.id === "inicio" || true) return; // el rótulo de cada nivel ahora está en su pasillo (recorrido.js)
     const wrap = v.el.querySelector(".wrap");
     const c = document.createElement("p");
     c.className = "cartel-nivel";
@@ -32,7 +32,7 @@
   });
 
   /* ---------- Capas de fondo con profundidad ---------- */
-  const CAPAS = { capitulos: "img/sedes/paramo-mostrador.jpg", plantilla: "img/sedes/paramo-administracion.jpg", contacto: "img/oficina.jpg" };
+  const CAPAS = {}; // las salas del recorrido sustituyen a las capas de fondo
   Object.entries(CAPAS).forEach(([id, img]) => {
     const s = document.getElementById(id); if (!s) return;
     const marco = document.createElement("div");
@@ -73,7 +73,7 @@
       reloj.textContent = "14:00"; reloj.classList.add("dos");
       if (!encarnaDicho) {
         encarnaDicho = true;
-        aviso(`<img src="img/plantilla/encarna.jpg" alt=""><span><b>Encarna:</b> «Son las dos.» <small>Y se ha ido. Mañana es lunes 25 otra vez.</small></span>`, "encarna", 5200);
+        aviso(`<img src="img/plantilla/encarna.webp" alt=""><span><b>Encarna:</b> «Son las dos.» <small>Y se ha ido. Mañana es lunes 25 otra vez.</small></span>`, "encarna", 5200);
       }
     } else {
       const min = Math.floor(p * 359);
@@ -219,38 +219,73 @@
   function intro(forzar) {
     // Sale en cada visita. Solo se la salta un enlace directo a una sección (limbosl.com/#tienda).
     if (!forzar && location.hash && document.querySelector(location.hash)) return;
+    if (!forzar && sesion.get("limbo-fichado")) return; // una vez por visita: no obligamos a fichar cada vez
     if (document.querySelector(".fichar")) return;
     if (forzar) { document.querySelectorAll("dialog[open]").forEach((d) => d.close && d.close()); setTimeout(() => scrollTo({ top: 0, behavior: "instant" }), 450); }
     const o = document.createElement("div");
     o.className = "fichar"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Bienvenida");
-    o.innerHTML = `<div class="fichar-luz" aria-hidden="true"></div>
+    o.innerHTML = `<div class="fichar-fondo" aria-hidden="true"><img src="img/sedes/paramo-exterior.webp" alt="" fetchpriority="high"></div>
+      <div class="fichar-lluvia" aria-hidden="true"></div>
+      <div class="fichar-rayo" aria-hidden="true"></div>
+      <div class="fichar-dentro" aria-hidden="true"><img src="img/sedes/paramo-mostrador.webp" alt=""><p class="fichar-hora"><b>08:00</b><span id="fichar-frase"></span></p></div>
       <div class="fichar-caja">
-        <p class="fichar-neon" aria-hidden="true">LIMB<span>O</span> S.L.</p>
-        <p class="fichar-sub">Suministros · Hoy es lunes 25</p>
+        <p class="fichar-sub">Suministros Limbo S.L. · Lunes 25 · 07:59</p>
+        <p class="fichar-aviso">Llegas un minuto antes. Encima de la oficina, como siempre, llueve.</p>
         <div class="fichar-maquina" aria-hidden="true">
-          <div class="fichar-pantalla" id="fichar-pantalla">--:--</div>
+          <div class="fichar-pantalla" id="fichar-pantalla">07:59</div>
           <div class="fichar-ranura"></div>
           <div class="fichar-tarjeta" id="fichar-tarjeta"><b>EMPLEADO EN PRÁCTICAS</b><span>Suministros Limbo S.L.</span><i id="fichar-sello"></i></div>
         </div>
-        <button class="btn fichar-btn" type="button" id="fichar-btn">Pulsa para fichar</button>
+        <button class="btn fichar-btn" type="button" id="fichar-btn">Fichar y entrar</button>
+        <p class="fichar-pista">o desliza hacia arriba</p>
         <button class="fichar-saltar" type="button" id="fichar-saltar">Saltar y ver la web</button>
         <p class="fichar-nota">Serie de animación para mayores de 14 años · 0 cookies</p>
       </div>`;
     document.body.append(o);
     document.documentElement.classList.add("con-intro");
+    // El zoom entra por la persiana del local: calcula dónde cae en pantalla según el recorte de la foto
+    function apuntarPuerta() {
+      const W = innerWidth, H = innerHeight, k = Math.max(W / 900, H / 900);
+      const x = (W - 900 * k) / 2 + 441 * k, y = (H - 900 * k) / 2 + 528 * k;
+      o.style.setProperty("--px", (x / W * 100).toFixed(1) + "%");
+      o.style.setProperty("--py", (y / H * 100).toFixed(1) + "%");
+    }
+    apuntarPuerta(); addEventListener("resize", apuntarPuerta);
+    let acabado = false;
     const fin = () => {
+      if (acabado) return; acabado = true;
+      removeEventListener("resize", apuntarPuerta);
       o.classList.add("fuera");
       document.documentElement.classList.remove("con-intro");
-      setTimeout(() => { o.remove(); alScroll(); aviso(`<span class="logro-tit">Nivel 01 · La calle</span><b>Objetivo:</b> encuentra las 5 cosas que no cuadran.<small>Pulsa PISTAS abajo para ver cómo vas.</small>`, "logro", 5200); }, reducido ? 0 : 650);
+      setTimeout(() => { o.remove(); alScroll(); aviso(`<span class="logro-tit">Nivel 01 · La calle</span><b>Objetivo:</b> encuentra las 5 cosas que no cuadran.<small>Pulsa PISTAS abajo para ver cómo vas.</small>`, "logro", 5200); }, reducido ? 0 : 700);
     };
-    $("#fichar-btn", o).addEventListener("click", () => {
+    const FRASES_ENTRADA = ["Lunes 25. Otra vez.", "Buenos días. Es lunes.", "Encarna ya mira el reloj."];
+    let entrando = false;
+    function entrar() {
+      if (entrando || acabado) return; entrando = true;
+      sesion.set("limbo-fichado", "1");
       $("#fichar-btn", o).disabled = true;
       o.classList.add("fichando");
       $("#fichar-pantalla", o).textContent = "08:00";
-      setTimeout(() => { $("#fichar-sello", o).textContent = "LUNES 25 · 08:00 · ENTRADA"; o.classList.add("sellado"); }, reducido ? 0 : 700);
-      setTimeout(fin, reducido ? 300 : 1900);
-    });
-    $("#fichar-saltar", o).addEventListener("click", fin);
+      if (reducido) { $("#fichar-sello", o).textContent = "LUNES 25 · 08:00 · ENTRADA"; setTimeout(fin, 250); return; }
+      setTimeout(() => { $("#fichar-sello", o).textContent = "LUNES 25 · 08:00 · ENTRADA"; o.classList.add("sellado"); }, 300);
+      setTimeout(() => o.classList.add("cruzando"), 650);    // rayo y zoom hacia la persiana
+      setTimeout(() => {                                     // dentro: los fluorescentes parpadean
+        o.classList.add("dentro");
+        const frase = FRASES_ENTRADA[Math.floor(Math.random() * FRASES_ENTRADA.length)], el = $("#fichar-frase", o);
+        let i = 0; const t = setInterval(() => { el.textContent = frase.slice(0, ++i); if (i >= frase.length) clearInterval(t); }, 30);
+      }, 1350);
+      setTimeout(fin, 2500);
+    }
+    // Se entra con el botón, tocando la foto o deslizando / con la rueda: lo que le salga natural a cada uno
+    $("#fichar-btn", o).addEventListener("click", entrar);
+    o.addEventListener("click", (e) => { if (!e.target.closest("button, a")) entrar(); });
+    o.addEventListener("wheel", (e) => { if (e.deltaY > 8) entrar(); }, { passive: true });
+    let y0 = null;
+    o.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; }, { passive: true });
+    o.addEventListener("touchmove", (e) => { if (y0 !== null && y0 - e.touches[0].clientY > 30) entrar(); }, { passive: true });
+    o.addEventListener("keydown", (e) => { if (["ArrowDown", "PageDown", " "].includes(e.key) && e.target === o) entrar(); });
+    $("#fichar-saltar", o).addEventListener("click", () => { sesion.set("limbo-fichado", "1"); fin(); });
     o.addEventListener("keydown", (e) => { if (e.key === "Escape") fin(); });
     setTimeout(() => $("#fichar-btn", o).focus(), 50);
   }

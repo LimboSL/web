@@ -27,3 +27,5 @@ User-agent: *
 Allow: /
 Disallow: /img/
 Allow: /img/oficina.jpg
+
+Sitemap: https://www.limbosl.com/sitemap.xml

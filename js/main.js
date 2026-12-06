@@ -65,7 +65,7 @@
     const listo = Boolean(e.youtube);
     return `<article class="episodio">
       <div class="pantalla" data-yt="${esc(e.youtube)}">
-        <img src="img/oficina.jpg" alt="" loading="lazy">
+        <img src="img/oficina.webp" alt="" loading="lazy">
         ${listo
           ? `<button type="button" aria-label="Ver el episodio ${e.n}: ${esc(e.titulo)}"><span>▶</span></button>`
           : `<span class="sello">En producción</span>`}
@@ -74,11 +74,11 @@
         <span class="num">Episodio ${String(e.n).padStart(2, "0")} · ${esc(e.duracion)}</span>
         <h3>${esc(e.titulo)}</h3>
         <p class="resumen">${esc(e.resumen || "")}</p>
-        <p class="meta">${listo ? "Ya disponible. Comenta en YouTube y cuéntanos qué te ha parecido." : "Pronto, entero en YouTube. Mientras tanto, clips en TikTok e Instagram."}</p>
+        <p class="meta">${listo ? "Ya disponible. Comenta en YouTube y cuéntanos qué te ha parecido." : "Pronto, entero en YouTube. Suscríbete para verlo el primero."}</p>
         <div class="acciones">
           ${listo
             ? `<a class="btn" href="https://www.youtube.com/watch?v=${esc(e.youtube)}#comments" target="_blank" rel="noopener">Dejar un comentario</a>`
-            : `<a class="btn hueco" href="${esc(CONFIG.tiktok)}" target="_blank" rel="noopener">Ver clips en TikTok</a>`}
+            : `<a class="btn" href="${esc(CONFIG.youtube)}?sub_confirmation=1" target="_blank" rel="noopener">Suscribirme en YouTube</a><a class="btn hueco" href="${esc(CONFIG.tiktok)}" target="_blank" rel="noopener">Clips en TikTok</a>`}
         </div>
       </div>
     </article>`;
@@ -191,7 +191,7 @@
   /* Tienda */
   $("#productos").innerHTML = PRODUCTOS.map((p) => `<article class="producto">
       <div class="img">${p.img
-        ? `<img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy" onerror="this.onerror=null;this.src='img/logo-3d.jpg'">`
+        ? `<img src="${esc(p.img)}" alt="${esc(p.nombre)}" loading="lazy" onerror="this.onerror=null;this.src='img/logo-3d.webp'">`
         : `<div class="sin-foto"><span class="sello">Foto en camino</span></div>`}</div>
       <div class="cuerpo">
         <span class="ref">Ref. ${esc(p.ref)}</span>
@@ -305,7 +305,7 @@
       <g class="iris" data-x="${o.ix}" data-y="${o.iy}" transform="translate(${o.ix} ${o.iy})"><circle r="8.4" fill="url(#${k}i)"/><circle r="4" fill="#100a06"/><circle cx="-2.4" cy="-2.8" r="1.7" fill="#fff"/></g>
       <ellipse cx="${o.cx}" cy="${o.cy}" rx="18" ry="16" fill="url(#${k}l)"/></g>`).join("")}</svg>`;
   }
-  const kikoImg = CONFIG.kikoImg || "img/kiko-espia.png";
+  const kikoImg = CONFIG.kikoImg || "img/kiko-espia.webp";
   cuerpo.innerHTML = `<img src="${esc(kikoImg)}" alt="">` + svgOjos();
   document.querySelectorAll("[data-ojos]").forEach((el) => { el.innerHTML = `<img src="${esc(kikoImg)}" alt="">` + svgOjos(); });
   let mx = innerWidth / 2, my = innerHeight / 2, ultimo = 0, pendiente = false;
