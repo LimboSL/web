@@ -16,7 +16,7 @@
   /* ---------- Niveles ---------- */
   const NIVELES = [
     ["inicio", "La calle"], ["capitulos", "Sala de descanso"], ["plantilla", "Administración"], ["visitanos", "Villacándida"],
-    ["tienda", "El mostrador"], ["boletin", "Recursos Inhumanos"], ["colaboraciones", "Sala de juntas"],
+    ["tienda", "Atención al cliente"], ["boletin", "Recursos Inhumanos"], ["colaboraciones", "Sala de juntas"],
     ["direccion", "El despacho"], ["contacto", "El más acá"]
   ].map(([id, nombre], i) => ({ id, nombre, n: i + 1, el: document.getElementById(id) })).filter((v) => v.el);
   const dos = (n) => String(n).padStart(2, "0");

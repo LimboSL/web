@@ -36,7 +36,7 @@
       ["radio", .77, .57, "Merengue. Todo el día. Nadie se queja.", "baile"],
       ["motos", .54, .62, "Nadie ha llegado nunca a Villacándida. Ni en moto.", ""],
       ["luz", .62, .18, "La luz entra como si el local estuviera bendecido. Será casualidad.", "brillo"]] },
-    { antes: "tienda", img: "img/sedes/paramo-mostrador.webp", ancho: 900, alto: 900, nivel: 5, nombre: "El mostrador", frase: "Siete dependientes. Con suerte, le atiende uno.", objetos: [
+    { antes: "tienda", img: "img/sedes/paramo-mostrador.webp", ancho: 900, alto: 900, nivel: 5, nombre: "Atención al cliente", frase: "Siete dependientes. Con suerte, le atiende uno.", objetos: [
       ["reloj", .43, .42, "Este reloj no llega nunca a las dos.", "tictac"],
       ["caja", .10, .78, "Ventas de hoy: un tornillo invisible.", "ring", ["Ver la tienda", ir("#productos")]],
       ["nube", .50, .25, "Sí, también se ve desde aquí.", "lluvia"],
