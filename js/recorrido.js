@@ -235,7 +235,7 @@
       document.dispatchEvent(new CustomEvent("limbo:puntos", { detail: { n: 100, el: b, txt: "OBJETO" } }));
     }
     // Bocadillo de papel junto al objeto
-    bocata.innerHTML = `<p>${texto}</p><small>Objetos ${encontrados.size}/${TOTAL}</small>`;
+    bocata.innerHTML = `<p>${texto}</p>`;
     const r = b.getBoundingClientRect();
     bocata.classList.add("ver");
     const bw = bocata.offsetWidth, bh = bocata.offsetHeight;
