@@ -24,7 +24,7 @@ const CONFIG = {
    Cuando un capítulo esté en YouTube, pon su código en "youtube".
    Ejemplo: para https://www.youtube.com/watch?v=AbC123xyz el código es "AbC123xyz". */
 const EPISODIOS = [
-  { n: 1, titulo: "Lunes 25", duracion: "2 min", youtube: "", resumen: "Un pitido. Un lunes. Una oficina de la que nadie se va. Y Anselmo empieza a sospechar." },
+  { n: 1, titulo: "Lunes 25", duracion: "41 s", youtube: "NoafTBIUPPM", resumen: "Un pitido. Un lunes. Una oficina de la que nadie se va. Y Anselmo empieza a sospechar." },
   { n: 2, titulo: "El perro final", duracion: "2 min", youtube: "", resumen: "Ha entrado un perro. Aquí nunca entra nadie nuevo. Quédate hasta el final." },
   { n: 3, titulo: "El viaje a Villacándida", duracion: "2 min", youtube: "", resumen: "Un pedido, un viaje y una mentira que Jonay se cree enterita." },
   { n: 4, titulo: "El sándwich maldito", duracion: "2 min", youtube: "", resumen: "Hay normas que nunca se rompen. Jonay está a punto de romper una." }

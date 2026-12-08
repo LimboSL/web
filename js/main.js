@@ -74,10 +74,10 @@
         <span class="num">Episodio ${String(e.n).padStart(2, "0")} · ${esc(e.duracion)}</span>
         <h3>${esc(e.titulo)}</h3>
         <p class="resumen">${esc(e.resumen || "")}</p>
-        <p class="meta">${listo ? "Ya disponible. Comenta en YouTube y cuéntanos qué te ha parecido." : "Pronto, entero en YouTube. Suscríbete para verlo el primero."}</p>
+        <p class="meta">${listo ? "Ya disponible. Míralo y cuéntanos en los comentarios qué crees que está pasando." : "Pronto, entero en YouTube. Suscríbete para verlo el primero."}</p>
         <div class="acciones">
           ${listo
-            ? `<a class="btn" href="https://www.youtube.com/watch?v=${esc(e.youtube)}#comments" target="_blank" rel="noopener">Dejar un comentario</a>`
+            ? `<a class="btn" href="https://www.youtube.com/shorts/${esc(e.youtube)}" target="_blank" rel="noopener">Ver en YouTube</a><a class="btn hueco" href="${esc(CONFIG.youtube)}?sub_confirmation=1" target="_blank" rel="noopener">Suscribirme</a>`
             : `<a class="btn" href="${esc(CONFIG.youtube)}?sub_confirmation=1" target="_blank" rel="noopener">Suscribirme en YouTube</a><a class="btn hueco" href="${esc(CONFIG.tiktok)}" target="_blank" rel="noopener">Clips en TikTok</a>`}
         </div>
       </div>
