@@ -38,7 +38,7 @@ const PLANTILLA = [
   { nombre: "Doña Herminia", edad: 81, puesto: "Fundadora", sede: "paramo", antiguedad: "Desde que se fundó. Y no se jubila.", frase: "De aquí me voy con los pies por delante.", perfil: "La abuela que lo montó todo y no piensa jubilarse. Lleva contando tornillos desde 1987.", senas: "Llavero enorme, metro al cuello y libro de cuentas", foto: "img/plantilla/herminia.webp", video: "", grabado: false },
   { nombre: "Don Evaristo", edad: 58, puesto: "Dirección", sede: "paramo", antiguedad: "Lunes 25", frase: "Aquí no se va nadie. Somos una familia.", perfil: "El jefe bueno. Firma todo sin leer, siempre para ayudar a un amigo.", senas: "Estilográfica en la mano y un folleto bajo el brazo", foto: "img/plantilla/evaristo.webp", video: "", grabado: false },
   { nombre: "Cayetano", edad: 24, puesto: "Dirección (hijo del dueño)", sede: "paramo", antiguedad: "Lunes 25, desde las 11", frase: "Perdona, que estoy hasta arriba.", perfil: "Llega a las once de una reunión, se va dos horas a comer y está siempre hasta arriba. Nadie sabe en qué trabaja.", senas: "Gafas de sol en la cabeza y llaves del BMW", foto: "img/plantilla/cayetano.webp", video: "y1ItohNfBhs", grabado: true },
-  { nombre: "Pelucifer", edad: "—", puesto: "Dirección (vive en la cabeza de Cayetano)", sede: "paramo", antiguedad: "Lo que tenga Cayetano", frase: "No tengo un pelo de tonto.", perfil: "El peluquín con vida propia que se cree el verdadero jefe. Todos saben que está vivo y nadie lo comenta.", senas: "Un rizo grande delante y ojos de pillo", foto: "img/plantilla/pelucifer.webp", video: "", grabado: false },
+  { nombre: "Pelucifer", edad: "—", puesto: "Dirección (vive en la cabeza de Cayetano)", sede: "paramo", antiguedad: "Lo que tenga Cayetano", frase: "Aguanta, hermano. De aquí no vende nadie.", perfil: "El peluquín con vida propia que se cree el verdadero jefe. Todos saben que está vivo y nadie lo comenta.", senas: "Un rizo grande delante y ojos de pillo", foto: "img/plantilla/pelucifer.webp", video: "", grabado: false },
   { nombre: "Chema", edad: 45, puesto: "Responsable de la sucursal", sede: "paramo", antiguedad: "Lunes 25", frase: "Dile que papá ya va.", perfil: "Macarra reconvertido en padre abnegado.", senas: "Pendientes, rapado y camiseta de grupo de rock", foto: "img/plantilla/chema.webp", video: "", grabado: false },
   { nombre: "Rafa", edad: 44, puesto: "Comercial", sede: "paramo", antiguedad: "Lunes 25", frase: "Tírate sin miedo. Yo lo hice.", perfil: "Coach de superación que no se aplica nada. Sus charlas terminan con él llorando.", senas: "Micrófono de diadema y gafas de espejo", foto: "img/plantilla/rafa.webp", video: "", grabado: false },
   { nombre: "Ramiro", edad: 52, puesto: "Director de ventas (jefe de Rafa y Encarna)", sede: "paramo", antiguedad: "Lunes 25", frase: "Hoy me como el mundo... El mundo me ha tirado.", perfil: "Entra en cada reunión como en el final de una telenovela. A los cinco minutos se derrumba con dignidad.", senas: "Sombrero vaquero y espuelas que se oyen antes que él", foto: "img/plantilla/ramiro.webp", video: "", grabado: false },
@@ -56,7 +56,7 @@ const PLANTILLA = [
   { nombre: "Jonay", edad: 21, puesto: "Dependiente", sede: "paramo", antiguedad: "Lunes 25", frase: "Hoy ligo. Me he echado el bote entero.", perfil: "Cada lunes anuncia que esta vez es la definitiva. Actitud de campeón en cualquier situación.", senas: "Pecho fuera y sonrisa de anuncio", foto: "img/plantilla/jonay.webp", video: "", grabado: false },
   { nombre: "Dylan", edad: 25, puesto: "Reparto", sede: "paramo", antiguedad: "Lunes 25", frase: "Tranqui, que lo controlo.", perfil: "Calmadísimo hasta que explota. Vive cada día como una tarde de domingo.", senas: "Llave de carretilla colgada del cuello", foto: "img/plantilla/dylan.webp", video: "", grabado: false },
   { nombre: "Dani", edad: 30, puesto: "Reparto", sede: "paramo", antiguedad: "Vuelve en cinco minutos", frase: "Vuelvo en cinco minutos, que voy en moto.", perfil: "El repartidor que siempre vuelve en cinco minutos.", senas: "Casco roto y cigarro apagado", foto: "img/plantilla/dani.webp", video: "", grabado: false },
-  { nombre: "Wilson", edad: 52, puesto: "Reparto", sede: "paramo", antiguedad: "Esperando a que arreglen la furgoneta", frase: "Sí, señor.", perfil: "El conductor educadísimo. Dice que sí a todo, pero nunca hace nada. Si le miras de repente, se queda quieto como un muñeco. Y cada día tiene la nariz un poquito más larga.", senas: "Gorra en la mano al saludar y un termo plateado (dice que es café)", foto: "img/plantilla/wilson.webp", video: "", grabado: false },
+  { nombre: "Wilson", edad: 52, puesto: "Reparto", sede: "paramo", antiguedad: "Esperando a que arreglen la furgoneta", frase: "Sí, señor. Ya vendrán a buscarme.", perfil: "El conductor educadísimo. Dice que sí a todo, pero nunca hace nada. Si le miras de repente, se queda quieto como un muñeco. Y cada día tiene la nariz un poquito más larga.", senas: "Gorra en la mano al saludar y un termo plateado (dice que es café)", foto: "img/plantilla/wilson.webp", video: "", grabado: false },
   { nombre: "Borja", edad: 23, puesto: "Reparto", sede: "paramo", antiguedad: "Lunes 25", frase: "Me he apuntado a astronomía. No lo vi venir.", perfil: "Cada mes empieza un curso nuevo y lo anuncia como su nueva vida.", senas: "Cara de perdido y mochila", foto: "img/plantilla/borja.webp", video: "", grabado: false },
   { nombre: "Marcelo", edad: 50, puesto: "Pintura", sede: "paramo", antiguedad: "Nadie lo sabe", frase: "Lo mío va a petar. Ya veréis.", perfil: "El amigo del jefe al que nadie sabe qué hace. Vive entre humo y disolventes.", senas: "Cejas chamuscadas y un mechero", foto: "img/plantilla/marcelo.webp", video: "", grabado: false },
   // Sucursal · Villacándida
@@ -64,7 +64,7 @@ const PLANTILLA = [
   { nombre: "Karim", edad: 35, puesto: "Dependiente", sede: "villa", antiguedad: "Lunes 25", frase: "Este caso sigue abierto.", perfil: "Expolicía introvertido y preciso. Trata cada tarea como un caso y es el único que termina todo lo que empieza.", senas: "Libreta de policía y gafas amarillas", foto: "img/plantilla/karim.webp", video: "", grabado: false },
   { nombre: "Gianni", edad: 50, puesto: "Repartidor", sede: "villa", antiguedad: "Lunes 25 (y aperitivo)", frase: "Dopo lavoro, aperitivo!", perfil: "Italiano cincuentón que todo lo quiere celebrar. Convoca un aperitivo cada día, a cualquier hora.", senas: "Copa de espumoso permanente", foto: "img/plantilla/gianni.webp", video: "", grabado: false },
   // Teletrabajo · desde el más acá (por videollamada)
-  { nombre: "Don Ignacio", edad: 55, puesto: "Asesor financiero", sede: "remoto", antiguedad: "Conectado desde el más acá", frase: "Dios nos dio números para multiplicarlos.", perfil: "Asesor financiero muy católico y dueño de una discoteca. Reza el rosario mientras cuadra las cuentas.", senas: "Rosario en la mano y luces de neón de fondo", foto: "img/plantilla/ignacio.webp", video: "", grabado: false },
+  { nombre: "Don Ignacio", edad: 55, puesto: "Asesor financiero", sede: "remoto", antiguedad: "Conectado desde el más acá", frase: "Aquí se cierra cuando lo diga Dios.", perfil: "Asesor financiero muy católico y dueño de una discoteca. Reza el rosario mientras cuadra las cuentas.", senas: "Rosario en la mano y luces de neón de fondo", foto: "img/plantilla/ignacio.webp", video: "", grabado: false },
   { nombre: "Ander", edad: 47, puesto: "Teletrabajo", sede: "remoto", antiguedad: "Conectado desde el más acá", frase: "Explícame el chiste.", perfil: "Vasco serio que no pilla las bromas. Mira el reloj y ni parpadea.", senas: "Camisa planchada y reloj de acero", foto: "img/plantilla/ander.webp", video: "", grabado: false },
   { nombre: "Pablo", edad: 42, puesto: "Teletrabajo", sede: "remoto", antiguedad: "Conectado desde el más acá (desde el sofá)", frase: "Tranqui, tío, todo llega.", perfil: "Siempre flotando y siempre medio recostado. No tiene ninguna prisa.", senas: "Chanclas y camiseta vieja", foto: "img/plantilla/pablo.webp", video: "", grabado: false },
   { nombre: "Luis", edad: 36, puesto: "Teletrabajo", sede: "remoto", antiguedad: "Conectado desde el más acá, a la carrera", frase: "Llego tarde. Empezad sin mí.", perfil: "Estresado, siempre sudando y siempre corriendo a otra reunión. La cámara nunca deja de moverse.", senas: "Móvil en una mano y café en la otra", foto: "img/plantilla/luis.webp", video: "", grabado: false }
@@ -99,15 +99,15 @@ const SUMINISTROS = [
 
 const FRASES = [
   "Hoy es lunes. Y mañana, también.",
-  "Son las dos.",
+  "Yo a las dos me voy.",
   "Dopo lavoro, aperitivo!",
   "¿Quién es Miguel?",
-  "Esto con fe se arregla.",
-  "¿Esto ya lo he dicho?",
-  "Aquí somos todos una gran familia.",
-  "Me quedan tres entregas.",
-  "Yo me encargo.",
-  "Prefiero no opinar."
+  "Dios te escucha. Yo no hace falta.",
+  "Juraría que alguien me está esperando.",
+  "Aquí no se va nadie. Somos una familia.",
+  "Vuelvo en cinco minutos, que voy en moto.",
+  "Tengo uno nuevo. Ya verás.",
+  "Este caso sigue abierto."
 ];
 
 /* SEDES (sección Visítanos). fotos: lista de imágenes; video: código de YouTube cuando haya recorrido. */
