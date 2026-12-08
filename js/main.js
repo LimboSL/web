@@ -86,6 +86,7 @@
   // El vídeo solo se carga al pulsar (no instala cookies de YouTube antes)
   document.querySelectorAll(".pantalla button").forEach((b) => b.addEventListener("click", () => {
     const p = b.parentElement, id = p.dataset.yt;
+    p.classList.add("vertical"); // los capítulos son verticales (Shorts)
     p.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1" title="Episodio de Limbo S.L." allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   }));
 

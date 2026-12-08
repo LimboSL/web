@@ -133,6 +133,8 @@ p { margin: 0; }
 .pantalla button { position: absolute; inset: 0; background: transparent; border: 0; cursor: pointer; display: grid; place-items: center; }
 .pantalla button span { width: 72px; height: 72px; border-radius: 50%; background: var(--mostaza); display: grid; place-items: center; color: var(--tinta); font-size: 28px; }
 .pantalla iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pantalla.vertical { aspect-ratio: 9 / 16; width: min(100%, calc(78svh * 9 / 16)); margin-inline: auto; }
+.episodio .pantalla.vertical::after { display: none; }
 .episodio .info { padding: 18px; display: grid; gap: 8px; }
 .episodio .num { font-family: var(--maquina); font-size: 13px; color: var(--mostaza); }
 .episodio h3 { font-size: 26px; }
