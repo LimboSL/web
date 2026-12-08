@@ -948,3 +948,5 @@ h2.vivo.explota .letra { animation: explota .9s cubic-bezier(.3,1.5,.5,1) both; 
 @media (min-width: 700px) { .tablon .entradas { grid-template-columns: repeat(3, 1fr); } }
 /* Kiko ya no vive en el lateral: solo se asoma por la web */
 #kiko { display: none !important; }
+
+.hud-pistas[hidden] { display: none !important; }

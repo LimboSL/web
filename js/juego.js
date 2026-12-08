@@ -48,7 +48,7 @@
   hud.className = "hud"; hud.setAttribute("aria-label", "Marcador");
   hud.innerHTML = `<span class="hud-reloj" id="hud-reloj" aria-label="Hora en la oficina">08:00</span>
     <span class="hud-nivel" id="hud-nivel">NIVEL 01 · La calle</span>
-    <button class="hud-pistas" id="hud-pistas" type="button" aria-label="Ver las pistas encontradas">PISTAS <b id="hud-n">0/5</b></button>
+    <button class="hud-pistas" id="hud-pistas" type="button" hidden aria-hidden="true" tabindex="-1">PISTAS <b id="hud-n">0/5</b></button>
     <button class="hud-fichar" id="hud-fichar" type="button" aria-label="Volver a la pantalla de fichar" title="Volver a fichar">⏏</button>`;
   document.body.append(hud);
   const avisos = document.createElement("div");
@@ -213,7 +213,7 @@
 
   // Kiko da pistas cuando se asoma
   window.LIMBO_AVISO = aviso;
-  window.LIMBO_PISTA = () => { const f = PISTAS.find((p) => !halladas.includes(p.id)); return f ? "Psst… " + f.donde : null; };
+  window.LIMBO_PISTA = () => null;
 
   /* ---------- Pantalla de inicio: pulsa para fichar ---------- */
   function intro(forzar) {
@@ -257,7 +257,7 @@
       removeEventListener("resize", apuntarPuerta);
       o.classList.add("fuera");
       document.documentElement.classList.remove("con-intro");
-      setTimeout(() => { o.remove(); alScroll(); aviso(`<span class="logro-tit">Nivel 01 · La calle</span><b>Objetivo:</b> encuentra las 5 cosas que no cuadran.<small>Pulsa PISTAS abajo para ver cómo vas.</small>`, "logro", 5200); }, reducido ? 0 : 700);
+      setTimeout(() => { o.remove(); alScroll();  }, reducido ? 0 : 700);
     };
     const FRASES_ENTRADA = ["Lunes 25. Otra vez.", "Buenos días. Es lunes.", "Encarna ya mira el reloj."];
     let entrando = false;
@@ -292,8 +292,8 @@
 
   document.getElementById("hud-fichar").addEventListener("click", () => intro(true));
   document.querySelectorAll("[data-volver-fichar]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); intro(true); }));
-  colocarPistas();
-  setTimeout(colocarPistas, 1200); // por si alguna sección se pinta tarde
+  // colocarPistas(); — juego de pistas retirado (8 dic)
+  // setTimeout(colocarPistas, 1200);
   alScroll();
   intro();
 })();
