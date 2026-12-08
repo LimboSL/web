@@ -553,6 +553,8 @@ h2.sin-punto::after { content: none !important; }
 .cromo button:hover .cromo-foto img { transform: scale(1.05); }
 .cromo-foto .iniciales { font: 800 44px var(--display); color: var(--tinta); }
 .cromo-num { position: absolute; top: 18px; left: 18px; font: 700 12px var(--maquina); background: var(--mostaza); padding: 3px 8px; border-radius: 4px; box-shadow: 2px 2px 0 var(--tinta); }
+.cromo-play { position: absolute; top: 18px; right: 18px; font: 700 12px var(--maquina); background: #c4302b; color: #fff; padding: 3px 8px; border-radius: 4px; box-shadow: 2px 2px 0 var(--tinta); }
+.plantilla-yt { margin-top: 14px; }
 .cromo-nombre { font: 800 22px/1.05 var(--display); letter-spacing: -.02em; }
 .cromo-puesto { font: 13px/1.3 var(--maquina); color: var(--gris); }
 .cromo-frase { font: 700 15px/1.3 var(--body); margin-top: 4px; }

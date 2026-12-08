@@ -97,7 +97,7 @@
         ? `<img src="${esc(p.foto)}" alt="Ficha de ${esc(p.nombre)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'iniciales',textContent:'${esc(iniciales(p.nombre))}'}))">`
         : `<span class="iniciales" aria-hidden="true">${esc(iniciales(p.nombre))}</span>`;
       const video = p.video
-        ? `<a href="https://www.youtube.com/watch?v=${esc(p.video)}" target="_blank" rel="noopener">▶ Ver su presentación</a>`
+        ? `<a class="btn" href="https://www.youtube.com/shorts/${esc(p.video)}" target="_blank" rel="noopener">▶ Ver su vídeo</a>`
         : (p.grabado ? "Vídeo de presentación grabado · pronto en YouTube" : "Vídeo de presentación: próximamente");
       return `<article class="ficha">
         <div class="foto">${foto}</div>
@@ -125,11 +125,11 @@
     const cromos = visibles.map((p, i) => `<li class="cromo">
         <button type="button" data-cromo="${i}" aria-label="Ver la ficha de ${esc(p.nombre)}">
           <span class="cromo-foto">${fotoCromo(p)}</span>
-          <span class="cromo-num">Nº ${String(i + 1).padStart(2, "0")}</span>
+          <span class="cromo-num">Nº ${String(i + 1).padStart(2, "0")}</span>${p.video ? '<span class="cromo-play" aria-label="Tiene vídeo">▶ Vídeo</span>' : ""}
           <span class="cromo-nombre">${esc(p.nombre)}</span>
           <span class="cromo-puesto">${esc(p.puesto)}</span>
           <span class="cromo-frase">«${esc(p.frase)}»</span>
-          <span class="cromo-ver">Ver ficha</span>
+          <span class="cromo-ver">${p.video ? "Ver ficha y vídeo" : "Ver ficha"}</span>
         </button></li>`).join("");
     const miguel = filtro === "villa" ? `<li class="cromo cromo-miguel"><button type="button" data-cromo="miguel" aria-label="Ver la ficha de Miguel">
           <span class="cromo-foto"><span class="silueta" aria-hidden="true">?</span></span>
