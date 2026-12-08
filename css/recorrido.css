@@ -57,17 +57,18 @@
 /* ---------- Objetos que se pueden tocar ---------- */
 .rc-obj {
   position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; padding: 0; border: 0; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,255,255,.95) 0 5px, rgba(255,255,255,.25) 6px 13px, transparent 14px);
+  background: radial-gradient(circle, rgba(255,250,235,.55) 0 2px, rgba(255,250,235,.12) 3px 7px, transparent 8px);
   cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s; -webkit-tap-highlight-color: transparent;
 }
-.rc-obj::before { content: ""; position: absolute; inset: 4px; border: 2px solid #fff; border-radius: 50%; animation: rc-latido 1.8s ease-out infinite; }
-.rc-obj::after { content: "✦"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); color: var(--mostaza); font-size: 13px; text-shadow: 0 0 4px rgba(0,0,0,.5); }
-.rc-obj.visto { background: radial-gradient(circle, rgba(226,165,44,.95) 0 5px, rgba(226,165,44,.2) 6px 12px, transparent 13px); }
-.rc-obj.visto::before { animation-duration: 3.6s; border-color: var(--mostaza); }
+.rc-obj::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: rgba(255,250,235,.0); box-shadow: 0 0 0 0 rgba(255,250,235,0); animation: rc-brillo 9s ease-in-out infinite; }
+.rc-obj:nth-of-type(2)::before { animation-delay: 3s; } .rc-obj:nth-of-type(3)::before { animation-delay: 6s; } .rc-obj:nth-of-type(4)::before { animation-delay: 1.5s; } .rc-obj:nth-of-type(5)::before { animation-delay: 4.5s; }
+.rc-obj:hover::before, .rc-obj:focus-visible::before { animation: none; box-shadow: 0 0 14px 6px rgba(255,250,235,.35); }
+.rc-obj.visto { background: radial-gradient(circle, rgba(255,250,235,.25) 0 2px, transparent 3px); }
+.rc-obj.visto::before { animation: none; }
 .rc-sala.activa.quieta .rc-obj { opacity: 1; pointer-events: auto; }
 .rc-obj:focus-visible { outline: 3px solid var(--mostaza); outline-offset: 3px; }
 .rc-obj.suena { animation: rc-suena .12s linear 8; }
-@keyframes rc-latido { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes rc-brillo { 0%, 88%, 100% { box-shadow: 0 0 0 0 rgba(255,250,235,0); } 94% { box-shadow: 0 0 10px 4px rgba(255,250,235,.4); } }
 @keyframes rc-suena { 25% { transform: rotate(-14deg) scale(1.15); } 75% { transform: rotate(14deg) scale(1.15); } }
 
 .rc-ayuda { font: 700 11px var(--maquina); color: var(--papel); text-shadow: 0 1px 3px rgba(0,0,0,.8); letter-spacing: .04em; }
@@ -127,4 +128,6 @@
 .rc-ficha-form label { flex: 1 1 200px; }
 .rc-lienzo { width: 100%; height: auto; border-radius: 8px; box-shadow: 4px 4px 0 var(--tinta); }
 
-@media (prefers-reduced-motion: reduce) { .rc-sala { transition: none; } .rc-datos li { transition: none; } .rc-obj::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .rc-sala { transition: none; } .rc-datos li { transition: none; } .rc-obj::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: rgba(255,250,235,.0); box-shadow: 0 0 0 0 rgba(255,250,235,0); animation: rc-brillo 9s ease-in-out infinite; }
+.rc-obj:nth-of-type(2)::before { animation-delay: 3s; } .rc-obj:nth-of-type(3)::before { animation-delay: 6s; } .rc-obj:nth-of-type(4)::before { animation-delay: 1.5s; } .rc-obj:nth-of-type(5)::before { animation-delay: 4.5s; }
+.rc-obj:hover::before, .rc-obj:focus-visible::before { animation: none; box-shadow: 0 0 14px 6px rgba(255,250,235,.35); }
