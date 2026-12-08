@@ -348,6 +348,7 @@
     }
     tKiko = setTimeout(() => { if (!quieto) kiko.classList.remove("fuera"); programar(); }, 4200);
   }
+  window.LIMBO_KIKO_ASOMA = () => { if (!kiko.classList.contains("fuera")) asomar(); };
   // Si hay un director de escena (arcade.js), él decide dónde sale Kiko: nunca dos a la vez
   function programar() { clearTimeout(tKiko); if (window.LIMBO_KIKO_CTRL) return; tKiko = setTimeout(asomar, 7000 + Math.random() * 9000); }
   kiko.addEventListener("mouseenter", () => { quieto = true; });

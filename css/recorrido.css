@@ -115,6 +115,31 @@
 }
 @keyframes rc-golpe { 0% { transform: translate(-50%, -50%) rotate(-12deg) scale(2.4); opacity: 0; } 18% { transform: translate(-50%, -50%) rotate(-12deg) scale(1); opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
 
+/* Reloj que vuelve atrás */
+.rc-reloj { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: var(--papel); border: 4px solid var(--tinta); box-shadow: 3px 3px 0 rgba(0,0,0,.4); animation: rc-fuera 2.2s ease forwards; }
+.rc-reloj i { position: absolute; left: 50%; bottom: 50%; width: 4px; margin-left: -2px; background: var(--tinta); border-radius: 2px; transform-origin: 50% 100%; }
+.rc-reloj .h { height: 22px; transform: rotate(60deg); animation: rc-hora 2s cubic-bezier(.5,0,.3,1) forwards; }
+.rc-reloj .m { height: 34px; width: 3px; transform: rotate(354deg); animation: rc-min 2s cubic-bezier(.5,0,.3,1) forwards; }
+@keyframes rc-hora { to { transform: rotate(-120deg); } }
+@keyframes rc-min { to { transform: rotate(-2160deg); } }
+/* El bollo de Manolo */
+.rc-bollo { position: absolute; left: -60px; font-size: 40px; animation: rc-rueda 3s cubic-bezier(.3,.1,.5,1) forwards; }
+@keyframes rc-rueda { to { transform: translateX(calc(100vw + 120px)) rotate(1080deg); } }
+/* Apagón */
+.rc-apagon { position: fixed; inset: 0; z-index: 70; pointer-events: none; background: #05070c; animation: rc-luz 2.6s steps(1) forwards; }
+@keyframes rc-luz { 0% { opacity: .9; } 4% { opacity: 0; } 8% { opacity: .95; } 12% { opacity: .2; } 16%, 82% { opacity: .97; } 86% { opacity: .3; } 90% { opacity: .9; } 94%, 100% { opacity: 0; } }
+.rc-silueta { position: absolute; bottom: 12vh; left: -18vh; width: 14vh; height: 46vh; opacity: .55;
+  background: radial-gradient(circle at 50% 9%, #2a3040 0 6vh, transparent 6.1vh), radial-gradient(ellipse 45% 40% at 50% 58%, #2a3040 0 99%, transparent 100%);
+  animation: rc-cruza 2.2s linear .35s forwards; }
+.rc-apagon.izq .rc-silueta { left: auto; right: -18vh; animation-name: rc-cruza-izq; }
+@keyframes rc-cruza { to { transform: translateX(calc(100vw + 36vh)); } }
+@keyframes rc-cruza-izq { to { transform: translateX(calc(-100vw - 36vh)); } }
+/* Nota que aparece en otra visita */
+.rc-nota { position: absolute; z-index: 2; max-width: 120px; padding: 8px 10px; background: #ffe066; color: var(--tinta); font: 700 13px/1.25 var(--maquina);
+  box-shadow: 2px 3px 6px rgba(0,0,0,.35); transform: rotate(-4deg); pointer-events: none; }
+/* Post-its que caen al agitar */
+.rc-postit { width: 34px; height: 34px; box-shadow: 1px 2px 3px rgba(0,0,0,.3); }
+
 /* Ficha de empleado */
 .rc-dlg { width: min(640px, calc(100vw - 24px)); padding: 0; border: 0; background: none; }
 .rc-dlg::backdrop { background: rgba(11,15,28,.7); }
@@ -123,4 +148,4 @@
 .rc-ficha-form label { flex: 1 1 200px; }
 .rc-lienzo { width: 100%; height: auto; border-radius: 8px; box-shadow: 4px 4px 0 var(--tinta); }
 
-@media (prefers-reduced-motion: reduce) { .rc-sala { transition: none; } .rc-datos li { transition: none; } 
+@media (prefers-reduced-motion: reduce) { .rc-apagon, .rc-bollo, .rc-reloj { display: none; } .rc-sala { transition: none; } .rc-datos li { transition: none; } 

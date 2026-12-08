@@ -20,14 +20,14 @@
     { antes: "capitulos", img: "img/salas/descanso.webp", ancho: 1024, alto: 1024, nivel: 2, nombre: "Sala de descanso", frase: "La tele solo pilla un canal. El nuestro.", objetos: [
       ["tele", .14, .45, "Solo pilla un canal: el de Limbo S.L.", "estatica", ["Ver capítulos", ir("#capitulos")]],
       ["maquina", .33, .47, "Café: AGOTADO desde 1987.", "agitar"],
-      ["nevera", .67, .47, "Post-it: «Este yogur caduca el lunes 25». Todos los yogures caducan el lunes 25.", ""],
+      ["nevera", .67, .47, "Abres la nevera… y se va la luz de toda la oficina.", "apagon"],
       ["calendario", .83, .40, "Arrancas la hoja… y debajo sale otra vez lunes 25.", "hoja"],
       ["nube", .93, .30, "Fuera hace sol. Encima de este edificio, no.", "lluvia"],
       ["estufa", .90, .81, "«Se arregla mañana». Mañana es lunes.", "frio"]] },
     { antes: "plantilla", img: "img/sedes/paramo-administracion.webp", ancho: 900, alto: 900, nivel: 3, nombre: "Administración", frase: "Aquí se ficha, se archiva y se espera a las dos.", datos: true, objetos: [
       ["calendario", .50, .51, "Arrancas la hoja… y debajo sale otra vez lunes 25.", "hoja"],
       ["nube", .23, .17, "Llueve solo sobre este edificio. Los turistas le hacen fotos.", "lluvia"],
-      ["telefono", .18, .77, "Ring… Nadie lo coge. Nunca es para nadie.", "ring"],
+      ["telefono", .18, .77, "Lo coges. Alguien respira al otro lado. «¿Miguel?»", "ring"],
       ["ordenador", .20, .62, "Actualizando el sistema. Desde 1994.", "estatica"],
       ["archivador", .83, .56, "Facturas de 1987. Eladio las ordena cada mañana. Por primera vez.", ""]] },
     { antes: "visitanos", img: "img/salas/villa.webp", ancho: 1024, alto: 1024, nivel: 4, nombre: "Villacándida", frase: "Mientras tanto, en la sucursal: aperitivo.", objetos: [
@@ -37,14 +37,14 @@
       ["motos", .54, .62, "Nadie ha llegado nunca a Villacándida. Ni en moto.", ""],
       ["luz", .62, .18, "La luz entra como si el local estuviera bendecido. Será casualidad.", "brillo"]] },
     { antes: "tienda", img: "img/sedes/paramo-mostrador.webp", ancho: 900, alto: 900, nivel: 5, nombre: "Atención al cliente", frase: "Siete dependientes. Con suerte, le atiende uno.", objetos: [
-      ["reloj", .43, .42, "Este reloj no llega nunca a las dos.", "tictac"],
+      ["reloj", .43, .42, "Este reloj no llega nunca a las dos. Cuando lo intenta, vuelve a las ocho.", "atras"],
       ["caja", .10, .78, "Ventas de hoy: un tornillo invisible.", "ring", ["Ver la tienda", ir("#productos")]],
       ["nube", .50, .25, "Sí, también se ve desde aquí.", "lluvia"],
-      ["cafetera", .27, .67, "La cafetera. Manolo ya ha pasado tres veces.", "agitar"]] },
+      ["cafetera", .27, .67, "Manolo ya ha pasado tres veces. Se le ha caído algo.", "bollo"]] },
     { antes: "boletin", img: "img/salas/recursos.webp", ancho: 1024, alto: 1024, nivel: 6, nombre: "Recursos Inhumanos", frase: "Se buscan empleados. Para siempre.", objetos: [
       ["maquina-escribir", .85, .62, "Escribe tu nombre y te damos de alta en la empresa.", "ficha", ["Hacer mi ficha", () => abrirFicha()]],
       ["tablon", .12, .40, "Se busca empleado del mes. Vacante desde el lunes 25.", "", ["Ver la plantilla", ir("#plantilla")]],
-      ["reloj", .665, .38, "Aquí son las doce. En Recursos Inhumanos el tiempo va a su ritmo.", "tictac"],
+      ["reloj", .665, .38, "Aquí son las doce. En Recursos Inhumanos el tiempo va a su ritmo.", "atras"],
       ["planta", .64, .59, "Lleva aquí desde el primer lunes 25. Igual de mustia.", ""],
       ["sellos", .94, .67, "¡Aprobado! (No se sabe el qué.)", "sello"]] },
     { antes: "colaboraciones", img: "img/salas/juntas.webp", ancho: 1024, alto: 1024, nivel: 7, nombre: "Sala de juntas", frase: "Reunión de los lunes. Todos los días.", objetos: [
@@ -287,8 +287,98 @@
       h.style.left = r.left + r.width / 2 - 30 + "px"; h.style.top = r.top + r.height / 2 - 34 + "px";
       fx.append(h); setTimeout(() => h.remove(), 1100);
     },
-    ficha: () => {}
+    ficha: () => {},
+    apagon: () => apagon(),
+    atras: (s, b) => {
+      const r = b.getBoundingClientRect(), c = document.createElement("span");
+      c.className = "rc-reloj"; c.innerHTML = '<i class="h"></i><i class="m"></i>';
+      c.style.left = r.left + r.width / 2 - 45 + "px"; c.style.top = r.top + r.height / 2 - 45 + "px";
+      fx.append(c); setTimeout(() => c.remove(), 2300);
+    },
+    bollo: (s, b) => {
+      const r = b.getBoundingClientRect(), o = document.createElement("span");
+      o.className = "rc-bollo"; o.textContent = "🥐"; o.style.top = Math.min(innerHeight - 70, r.bottom + 10) + "px";
+      fx.append(o); setTimeout(() => o.remove(), 3200);
+    }
   };
+
+  /* ---------- Apagón: la luz se va, alguien cruza, la luz vuelve ---------- */
+  let enApagon = false;
+  function apagon() {
+    if (enApagon || reducido) return;
+    enApagon = true;
+    const n = document.createElement("div"); n.className = "rc-apagon";
+    n.innerHTML = '<span class="rc-silueta"></span>';
+    if (Math.random() < .5) n.classList.add("izq");
+    document.body.append(n);
+    setTimeout(() => { n.remove(); enApagon = false; }, 2600);
+  }
+
+  /* ---------- Si te quedas quieto, pasa algo ---------- */
+  let tQuieto = 0, sustos = 0;
+  function quieto() {
+    clearTimeout(tQuieto);
+    if (sustos >= 3 || reducido) return;
+    tQuieto = setTimeout(() => {
+      if (document.hidden || !activa || !activa.quieta) return quieto();
+      sustos++;
+      apagon();
+      if (!(sustos % 2) && window.LIMBO_KIKO_ASOMA) setTimeout(window.LIMBO_KIKO_ASOMA, 2700); // vuelve la luz… y Kiko te está mirando
+      quieto();
+    }, 20000);
+  }
+  ["scroll", "pointerdown", "keydown", "touchstart"].forEach((ev) => addEventListener(ev, quieto, { passive: true }));
+  quieto();
+
+  /* ---------- Cada visita es otro lunes 25: algo ha cambiado ---------- */
+  const NOTAS = ["¿Has vuelto?", "No fue Manolo.", "Ayer estabas aquí. ¿O era hoy?", "Miguel ha preguntado por ti.", "No mires el calendario.", "Alguien ha movido tu silla.", "Te estábamos esperando."];
+  let visitas = 0;
+  try { visitas = +localStorage.getItem("limbo-visitas") || 0; localStorage.setItem("limbo-visitas", visitas + 1); } catch (e) {}
+  if (visitas > 0) {
+    const s = SALAS[visitas % SALAS.length], n = document.createElement("span");
+    n.className = "rc-nota"; n.textContent = NOTAS[(visitas - 1) % NOTAS.length];
+    n.style.left = (18 + (visitas * 37) % 60) + "%"; n.style.top = (22 + (visitas * 23) % 40) + "%";
+    s.escena.append(n);
+  }
+
+  /* ---------- Agitar el móvil: tiembla la oficina y cae una nota ---------- */
+  const SECRETOS = ["Debajo de los post-its había una nota: «No te fíes del calendario.»", "Se ha caído un post-it: «El 26 existe. Lo he visto.» Firmado: A.", "Entre los papeles: «Si lees esto, ya es lunes otra vez.»", "Un post-it arrugado: «Miguel no se fue. Miguel está…» (no se lee el resto)."];
+  let ultAgite = 0, nSecreto = 0;
+  function agite() {
+    const ahora = Date.now(); if (ahora - ultAgite < 4000) return; ultAgite = ahora;
+    document.body.classList.remove("rc-tirita"); void document.body.offsetWidth; document.body.classList.add("rc-tirita");
+    setTimeout(() => document.body.classList.remove("rc-tirita"), 800);
+    for (let i = 0; i < 10; i++) {
+      const p = document.createElement("span"); p.className = "rc-part rc-postit";
+      p.style.left = (Math.random() * (innerWidth - 50)).toFixed(0) + "px";
+      p.style.animationDelay = (Math.random() * .5).toFixed(2) + "s";
+      p.style.setProperty("--g", (Math.random() * 400 - 200).toFixed(0) + "deg");
+      p.style.background = ["#ffe066", "#ffb3c1", "#a5e8ff"][i % 3];
+      fx.append(p); setTimeout(() => p.remove(), 2800);
+    }
+    setTimeout(() => {
+      bocata.innerHTML = `<p>${SECRETOS[nSecreto++ % SECRETOS.length]}</p>`;
+      bocata.classList.add("ver"); bocata.classList.remove("abajo");
+      const bw = bocata.offsetWidth; bocata.style.transform = `translate3d(${((innerWidth - bw) / 2).toFixed(0)}px, ${(innerHeight * .35).toFixed(0)}px, 0)`;
+      clearTimeout(tBoc); tBoc = setTimeout(ocultar, 5000);
+      document.dispatchEvent(new CustomEvent("limbo:puntos", { detail: { n: 150, el: bocata, txt: "SECRETO" } }));
+    }, 900);
+  }
+  if ("DeviceMotionEvent" in window && matchMedia("(hover: none)").matches && !reducido) {
+    let px = 0, py = 0, pz = 0, golpes = 0, tg = 0;
+    const oir = () => addEventListener("devicemotion", (e) => {
+      const a = e.accelerationIncludingGravity; if (!a) return;
+      const d = Math.abs(a.x - px) + Math.abs(a.y - py) + Math.abs(a.z - pz);
+      px = a.x; py = a.y; pz = a.z;
+      if (d > 28) { golpes++; clearTimeout(tg); tg = setTimeout(() => (golpes = 0), 600); if (golpes >= 3) { golpes = 0; agite(); } }
+    }, { passive: true });
+    if (typeof DeviceMotionEvent.requestPermission === "function") {
+      addEventListener("touchend", function pide() {
+        removeEventListener("touchend", pide);
+        DeviceMotionEvent.requestPermission().then((r) => r === "granted" && oir()).catch(() => {});
+      });
+    } else oir();
+  }
 
   /* ---------- Tu ficha de empleado (se descarga y se comparte) ---------- */
   const DEPARTAMENTOS = ["Recursos Inhumanos", "Atención al Cliente (sin clientes)", "Archivo de facturas de 1987", "Almacén (sin carretilla)", "Aperitivos · Villacándida", "Vigilancia (con Kiko)", "Reuniones de los lunes", "Calefacción (se arregla mañana)", "Contabilidad creativa", "Empleado del mes (vacante)"];
