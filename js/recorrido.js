@@ -105,7 +105,6 @@
           <li><b class="rc-inf">∞</b><span>lunes</span></li>
           <li><b data-reloj>08:00</b><span>la hora</span></li>
         </ul>` : ""}
-        <p class="rc-ayuda"><i>✦</i> Toca los objetos<span class="rc-movil"> · Desliza para mirar</span></p>
       </div>`;
     document.getElementById(s.antes).before(s.pasillo);
   });
