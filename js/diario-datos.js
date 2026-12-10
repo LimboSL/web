@@ -246,7 +246,7 @@ const DIARIO = [
     "p": "A mitad de la serie me caí. Fuerte. Hubo días sin abrir un solo archivo y noches en las que llamé al 024. Llamé, y a la mañana siguiente seguía aquí. La oficina también. Siempre es lunes, ¿os acordáis?"
    },
    {
-    "p": "Lo compagino con mi trabajo, y no todo el mundo a mi alrededor entiende por qué le dedico tantas horas a una serie que todavía ve poca gente. Mi marido sí. Es un negado de las redes, no ha subido un vídeo en su vida y no ha dejado de animarme ni un solo día."
+    "p": "Lo compagino con mi trabajo, y no todo el mundo a mi alrededor entiende por qué le dedico tantas horas a una serie que todavía ve poca gente."
    },
    {
     "h": "Y luego estás tú"
