@@ -160,7 +160,7 @@ const BLOG = [
       "Si quieres que escribamos sobre algo en concreto, cuéntanoslo desde Atención al Cliente."
     ]
   },
-  { publicada: false, etiqueta: "Personajes y guion", titulo: "Así eran antes", entradilla: "Las primeras versiones del equipo, antes de pasar por Recursos Inhumanos, y por qué estamos rehaciendo los primeros capítulos: crónica de un fracaso." },
+  { publicada: true, gratis: true, fecha: "2026-12-10", autoria: "Nimbo y Claude", etiqueta: "Antes y después", titulo: "Así eran antes", entradilla: "Las primeras versiones del equipo, antes de pasar por Recursos Inhumanos, y por qué estamos rehaciendo los primeros capítulos.", cuerpo: [] },
   { publicada: false, etiqueta: "Producción", titulo: "Conóceme", entradilla: "Quién hay debajo de la nube gris: de dónde sale Limbo, los días buenos, los malos y lo que me está enseñando hacer una serie." },
   { publicada: false, etiqueta: "Redes", titulo: "Subidones, bajones y algún baneo", entradilla: "Lo que nadie cuenta de publicar una serie en TikTok e Instagram." }
 ];

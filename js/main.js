@@ -274,7 +274,7 @@
       <p>${esc(b.entradilla)}</p>
       ${!b.publicada ? `<span class="sello">En el tintero</span>`
         : cerrada ? `<a class="btn hueco" href="#pase">🔒 Solo suscriptores</a>`
-        : `<button class="btn" type="button" data-entrada="${i}">Leer entrada</button>`}
+        : `<button class="btn" type="button" data-entrada="${i}">Leer en el blog</button>`}
     </article>`;
   }).join("");
   /* "Leer entrada" abre la entrada en el blog (limbosl.com/blog) */
