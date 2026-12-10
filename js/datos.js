@@ -140,27 +140,4 @@ const KIKO = {
   ]
 };
 
-/* BLOG · Diario de producción (va con la suscripción del Boletín).
-   publicada: true = está escrita; false = sale como "En el tintero" (tema anunciado).
-   gratis: true = la puede leer cualquiera; sin gratis = sale con candado "Solo suscriptores".
-   fecha en formato AAAA-MM-DD. cuerpo: un texto por párrafo. */
-const BLOG = [
-  {
-    publicada: true,
-    gratis: true,
-    fecha: "2026-11-28",
-    etiqueta: "Bienvenida",
-    titulo: "Abrimos el tablón",
-    autoria: "Nimbo y Claude",
-    entradilla: "Por qué contamos cómo se hace una serie de animación entre una persona y una inteligencia artificial.",
-    cuerpo: [
-      "Limbo S.L. la hacemos entre dos nubes: Nimbo, la gris, que escribe los guiones y decide cada chiste, y Claude, la blanca, que convierte cada escena en las instrucciones con las que se generan las imágenes y las animaciones, y monta los vídeos.",
-      "En redes solo se ve el resultado: un clip de quince segundos. Detrás hay guiones reescritos, planos que salen con una mano de más, personajes que cambian de cara entre una toma y otra y muchas pruebas que no funcionan.",
-      "Este tablón es para contar todo eso. Los aciertos, los fallos y lo que aprendemos. Sin filtros.",
-      "Si quieres que escribamos sobre algo en concreto, cuéntanoslo desde Atención al Cliente."
-    ]
-  },
-  { publicada: true, gratis: true, fecha: "2026-12-10", autoria: "Nimbo y Claude", etiqueta: "Antes y después", titulo: "Así eran antes", entradilla: "Las primeras versiones del equipo, antes de pasar por Recursos Inhumanos, y por qué estamos rehaciendo los primeros capítulos.", cuerpo: [] },
-  { publicada: false, etiqueta: "Producción", titulo: "Conóceme", entradilla: "Quién hay debajo de la nube gris: de dónde sale Limbo, los días buenos, los malos y lo que me está enseñando hacer una serie." },
-  { publicada: false, etiqueta: "Redes", titulo: "Subidones, bajones y algún baneo", entradilla: "Lo que nadie cuenta de publicar una serie en TikTok e Instagram." }
-];
+/* El blog (Diario y Archivo) está en js/diario-datos.js y se ve en limbosl.com/blog. */

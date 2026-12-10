@@ -262,29 +262,14 @@
     </article>`;
   }).join("");
 
-  /* Diario de producción (blog) */
-  const dlgB = $("#dlg-blog");
-  const fechaBonita = (f) => new Date(f + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
-  $("#entradas").innerHTML = BLOG.map((b, i) => {
-    const cerrada = b.publicada && !b.gratis;
-    return `<article class="entrada${b.publicada ? "" : " pronto-entrada"}${cerrada ? " cerrada" : ""}">
-      <span class="entrada-tag">${esc(b.etiqueta)}</span>
+  /* El tablón de la portada: resumen corto del blog (datos en diario-datos.js).
+     Cada nota lleva directamente a esa entrada dentro del blog, que muestra todas seguidas. */
+  const ultimas = DIARIO.filter((b) => b.publicada).sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 3);
+  $("#entradas").innerHTML = ultimas.map((b) => `<a class="entrada entrada-enlace" href="blog/#${b.id}" data-entrada="${b.id}">
+      <span class="entrada-tag">${esc(SECCIONES[b.seccion] || "")}</span>
       <h3>${esc(b.titulo)}</h3>
-      <p class="entrada-fecha">${b.publicada ? esc(fechaBonita(b.fecha)) + " · " + esc(b.autoria) : "Próximamente"}</p>
       <p>${esc(b.entradilla)}</p>
-      ${!b.publicada ? `<span class="sello">En el tintero</span>`
-        : cerrada ? `<a class="btn hueco" href="#pase">🔒 Solo suscriptores</a>`
-        : `<button class="btn" type="button" data-entrada="${i}">Leer en el blog</button>`}
-    </article>`;
-  }).join("");
-  /* "Leer entrada" abre la entrada en el blog (limbosl.com/blog) */
-  const slug = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  $("#entradas").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-entrada]"); if (!b) return;
-    location.href = "blog/#" + slug(BLOG[+b.dataset.entrada].titulo);
-  });
-  $("#blog-cerrar").addEventListener("click", () => { dlgB.close ? dlgB.close() : dlgB.removeAttribute("open"); });
-  dlgB.addEventListener("click", (e) => { if (e.target === dlgB) dlgB.close(); });
+    </a>`).join("");
 
   /* Kiko espía */
   const kiko = $("#kiko"), boc = $("#kiko-boc"), cuerpo = $("#kiko-cuerpo");

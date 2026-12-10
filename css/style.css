@@ -957,3 +957,6 @@ h2.vivo.explota .letra { animation: explota .9s cubic-bezier(.3,1.5,.5,1) both; 
 .boletin .tablon-tit { font-size: clamp(28px, 4.4vw, 44px); margin-bottom: 14px; }
 .tablon-mas { text-align: center; }
 .btn-blog { font-size: clamp(17px, 2.2vw, 20px); min-height: 56px; padding: 14px 30px; box-shadow: 4px 4px 0 var(--tinta); }
+.entrada-enlace { text-decoration: none; color: inherit; transition: transform .15s; }
+.entrada-enlace:hover { transform: translateY(-3px) rotate(0deg); }
+.entrada-enlace h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-color: var(--mostaza); }

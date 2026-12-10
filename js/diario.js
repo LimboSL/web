@@ -12,7 +12,7 @@
   function pestana(cual) {
     for (const k in tabs) { tabs[k].setAttribute("aria-selected", k === cual); paneles[k].hidden = k !== cual; }
   }
-  tabs.diario.addEventListener("click", () => { location.hash = ""; pestana("diario"); cierra(); });
+  tabs.diario.addEventListener("click", () => { history.replaceState(null, "", location.pathname); pestana("diario"); });
   tabs.archivo.addEventListener("click", () => { location.hash = "archivo"; });
 
   /* ---------- Diario ---------- */
@@ -22,15 +22,24 @@
   }
   $("#chips").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (!b) return; filtro = b.dataset.s; pintaChips(); pintaDiario(); });
 
-  function tarjeta(d) {
-    const sec = `<span class="entrada-tag">${esc(SECCIONES[d.seccion] || "")}</span>`;
-    if (!d.publicada) return `<article class="nota-corcho tintero">${sec}<h3>${esc(d.titulo)}</h3><p>${esc(d.entradilla)}</p><span class="sello">En el tintero</span></article>`;
-    const img = d.portada ? `<img src="${d.portada}" alt="" loading="lazy">` : "";
-    return `<article class="nota-corcho">${img}${sec}<h3>${esc(d.titulo)}</h3><p class="entrada-fecha">${esc(fecha(d.fecha))} · ${esc(d.autoria)}</p><p>${esc(d.entradilla)}</p><a class="btn" href="#${d.id}">Leer</a></article>`;
+  function entradaEntera(d) {
+    return `<article class="lectura" id="${d.id}">
+      <span class="entrada-tag">${esc(SECCIONES[d.seccion] || "")}</span>
+      <h2 class="tit-entrada">${esc(d.titulo)}</h2>
+      <p class="entrada-fecha">${esc(fecha(d.fecha))} · ${esc(d.autoria)}</p>
+      <p class="entradilla">${esc(d.entradilla)}</p>
+      <div class="cuerpo">${(d.cuerpo || []).map(bloque).join("")}</div>
+      ${herramientas(d)}
+    </article>`;
+  }
+  function tintero(d) {
+    return `<article class="nota-corcho tintero"><span class="entrada-tag">${esc(SECCIONES[d.seccion] || "")}</span><h3>${esc(d.titulo)}</h3><p>${esc(d.entradilla)}</p><span class="sello">En el tintero</span></article>`;
   }
   function pintaDiario() {
     const lista = orden.filter((d) => filtro === "todo" || d.seccion === filtro);
-    $("#lista-diario").innerHTML = lista.map(tarjeta).join("");
+    const hechas = lista.filter((d) => d.publicada && d.cuerpo), pronto = lista.filter((d) => !d.publicada);
+    $("#lista-diario").innerHTML = hechas.map(entradaEntera).join("")
+      + (pronto.length ? `<h2 class="tit-tintero">Próximamente</h2><div class="corcho">${pronto.map(tintero).join("")}</div>` : "");
   }
 
   /* ---------- Archivo ---------- */
@@ -77,30 +86,13 @@
     const hayEnlace = lista.some((h) => h.url);
     return `<aside class="con-que"><p class="con-que-tit">Con qué lo hicimos</p><ul>${lista.map((h) => `<li>${h.url ? `<a href="${h.url}" target="_blank" rel="sponsored noopener">${esc(h.nombre)} ↗</a>` : `<b>${esc(h.nombre)}</b>`}<span>${esc(h.para)}</span></li>`).join("")}</ul>${hayEnlace ? `<p class="aviso-afiliado">Enlaces de afiliado: si te das de alta desde aquí, nos llevamos una pequeña comisión y a ti no te cuesta más. Así el blog sigue siendo gratis y sin anuncios.</p>` : ""}</aside>`;
   }
-  function abre(d) {
-    paneles.diario.hidden = true; paneles.archivo.hidden = true;
-    for (const k in tabs) tabs[k].setAttribute("aria-selected", k === "diario");
-    const l = $("#lectura");
-    l.innerHTML = `<a class="volver-lista" href="#">← Todas las entradas</a>
-      <span class="entrada-tag">${esc(SECCIONES[d.seccion] || "")}</span>
-      <h1>${esc(d.titulo)}</h1>
-      <p class="entrada-fecha">${esc(fecha(d.fecha))} · ${esc(d.autoria)}</p>
-      <p class="entradilla">${esc(d.entradilla)}</p>
-      <div class="cuerpo">${d.cuerpo.map(bloque).join("")}</div>
-      ${herramientas(d)}
-      <a class="volver-lista abajo" href="#">← Todas las entradas</a>`;
-    l.hidden = false;
-    document.title = d.titulo + " · El tablón de Limbo S.L.";
-    window.scrollTo({ top: $(".tablon-cuerpo").offsetTop - 70, behavior: "instant" in window ? "instant" : "auto" });
-  }
-  function cierra() { $("#lectura").hidden = true; document.title = "El tablón · Diario de producción y Archivo de Limbo S.L."; }
-
   function ruta() {
     const h = decodeURIComponent(location.hash.slice(1));
-    if (h === "archivo" || h.startsWith("doc-")) { cierra(); pestana("archivo"); if (h.startsWith("doc-")) document.getElementById(h)?.scrollIntoView(); return; }
-    const d = DIARIO.find((x) => x.id === h && x.publicada && x.cuerpo);
-    if (d) { abre(d); return; }
-    cierra(); pestana("diario");
+    if (h === "archivo" || h.startsWith("doc-")) { pestana("archivo"); if (h.startsWith("doc-")) document.getElementById(h)?.scrollIntoView(); return; }
+    pestana("diario");
+    if (h && filtro !== "todo") { filtro = "todo"; pintaChips(); pintaDiario(); }
+    const el = h && document.getElementById(h);
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
   }
   window.addEventListener("hashchange", ruta);
 
