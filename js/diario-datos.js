@@ -186,7 +186,11 @@ const DIARIO = [
      "nombre": "Yolanda",
      "inspira": "Yolanda Ramos",
      "frase": "Inmaculado estás tú desde que naciste.",
-     "texto": "No necesita levantar la voz: le basta una frase, dicha sin mirarte. El que se cruza con ella sale retratado."
+     "texto": [
+      "No necesita levantar la voz: le basta una frase, dicha sin mirarte. El que se cruza con ella sale retratado. Jonay presume de que tiene una lista. Ella le pregunta si es la de la compra.",
+      "Nunca pide ayuda. Si alguien se acerca a echarle una mano con una caja, se la aparta: «Quita, que yo puedo sola». Puede. Pero hay que preguntarse por qué nadie la ha visto nunca dejarse ayudar.",
+      "Dicen que la broma más cruel que se ha gastado en esta oficina salió de ella. Yolanda jura que no fue idea suya: que alguien se la susurró. Y que en esta oficina no sabe quién susurra."
+     ]
     }
    },
    {
@@ -226,7 +230,12 @@ const DIARIO = [
      "img": "../img/plantilla/herminia.webp",
      "nombre": "Doña Herminia",
      "frase": "De aquí me voy con los pies por delante.",
-     "texto": "La madre del jefe y la abuela de Cayetano. Lo ve todo y lo apunta todo en una libreta que nadie ha conseguido leer."
+     "texto": [
+      "Fundó la empresa. Nadie recuerda cuándo, ni siquiera su hijo, que es el jefe. Ella tampoco lo cuenta.",
+      "Lleva una cinta métrica al cuello, un manojo de llaves antiguas en el cinturón (nadie sabe qué abren) y una libreta abrazada al pecho que no suelta nunca. Lo apunta todo. Nadie ha conseguido leer una sola línea.",
+      "Con la plantilla es de hierro: «En mis tiempos primero trabajabas un año». Con su nieto, de mantequilla: «Dejad al niño, que trabaja demasiado». Cayetano no ha trabajado demasiado en su vida.",
+      "¿Cuántos años tiene? Nadie se atreve a preguntárselo. Y por cómo da dos golpecitos en la libreta cuando dice que de aquí se irá con los pies por delante, mejor no saber qué tiene apuntado."
+     ]
     }
    },
    {
