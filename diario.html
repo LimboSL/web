@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El tablón · Diario de producción y Archivo de Limbo S.L.</title>
+  <meta name="description" content="Cómo se hace Limbo S.L., una serie de animación de misterio hecha entre una persona y una inteligencia artificial: tomas falsas, personajes antes y después, y los papeles internos de Suministros Limbo.">
+  <link rel="canonical" href="https://www.limbosl.com/diario.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="El tablón de Limbo S.L. · Lo que no sale en redes">
+  <meta property="og:description" content="El Diario de producción de la serie y el Archivo de Suministros Limbo. Leed con atención: no todo es burocracia.">
+  <meta property="og:image" content="https://www.limbosl.com/img/oficina.jpg">
+  <meta property="og:url" content="https://www.limbosl.com/diario.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1c2640">
+  <meta name="robots" content="index, follow, noai, noimageai">
+  <meta name="tdm-reservation" content="1">
+  <meta name="rating" content="mature">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c2640'/%3E%3Cellipse cx='32' cy='14' rx='13' ry='4' fill='none' stroke='%23e2a52c' stroke-width='4'/%3E%3Ctext x='32' y='52' font-family='Arial Black,Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23f8f3e6'%3E25%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css?v=20261210d">
+  <link rel="stylesheet" href="css/diario.css?v=20261210d">
+</head>
+<body class="pag-diario">
+
+<header class="cabecera">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Limbo S.L., volver a la portada"><b>LIMB<span class="o">O</span> S.L.</b><small>SUMINISTROS</small></a>
+    <a class="volver-oficina" href="index.html">← Volver a la oficina</a>
+  </div>
+</header>
+
+<main>
+  <section class="tablon-portada">
+    <div class="wrap">
+      <span class="pestana">Recursos Inhumanos · Tablón</span>
+      <h1>El tablón</h1>
+      <p class="bajada">Lo que no sale en redes. A un lado, <b>el Diario</b>: cómo hacemos la serie, con sus aciertos y sus desastres. Al otro, <b>el Archivo</b>: los papeles internos de Suministros Limbo. Leedlos con atención.</p>
+      <div class="cambio" role="tablist" aria-label="Elige qué leer">
+        <button type="button" role="tab" id="tab-diario" aria-controls="panel-diario" aria-selected="true">El Diario</button>
+        <button type="button" role="tab" id="tab-archivo" aria-controls="panel-archivo" aria-selected="false">El Archivo</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tablon-cuerpo">
+    <div class="wrap">
+      <div id="panel-diario" role="tabpanel" aria-labelledby="tab-diario">
+        <p class="panel-intro">Cómo se hace Limbo S.L., contado por Nimbo y Claude. Una entrada nueva cada semana.</p>
+        <div class="chips" id="chips" aria-label="Filtrar por sección"></div>
+        <div class="corcho" id="lista-diario"></div>
+      </div>
+
+      <div id="panel-archivo" role="tabpanel" aria-labelledby="tab-archivo" hidden>
+        <p class="panel-intro">Documentos internos de Suministros Limbo S.L. Uso exclusivo del personal. Si encontráis algo raro, ya sabéis dónde están los comentarios.</p>
+        <div class="archivador" id="lista-archivo"></div>
+      </div>
+
+      <article class="lectura" id="lectura" hidden aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section class="tablon-pase">
+    <div class="wrap">
+      <p class="pase-mini-tit">¿Quieres leerlo todo?</p>
+      <p>Con el pase de empleado te llega el Diario completo al correo, votas antes que nadie y tienes más papeletas para salir en la serie. Todavía no está abierto.</p>
+      <a class="btn" href="index.html#pase">Avisadme cuando abra</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html"><b>LIMB<span class="o">O</span> S.L.</b><small>SUMINISTROS</small></a>
+      <p class="nota">Limbo S.L.™ es una serie de animación para mayores de 14 años. Suministros Limbo S.L. es una empresa ficticia: sus empleados, sus papeles y sus lunes 25 solo existen en la serie.</p>
+      <p class="nota">🍪 Esta web no usa cookies ni te rastrea. Con orgullo.</p>
+    </div>
+    <div>
+      <h4>La empresa</h4>
+      <ul>
+        <li><a href="index.html#capitulos">Capítulos</a></li>
+        <li><a href="index.html#plantilla">El equipo</a></li>
+        <li><a href="index.html#tienda">Tienda</a></li>
+        <li><a href="index.html#boletin">Hazte empleado</a></li>
+        <li><a href="index.html#contacto">Atención al Cliente</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Síguenos</h4>
+      <ul>
+        <li><a href="https://www.tiktok.com/@limbosl" target="_blank" rel="noopener">TikTok · @limbosl</a></li>
+        <li><a href="https://www.instagram.com/limbo.sl/" target="_blank" rel="noopener">Instagram · @limbo.sl</a></li>
+        <li><a href="https://www.youtube.com/@Limbo_SL" target="_blank" rel="noopener">YouTube · @Limbo_SL</a></li>
+        <li><a href="mailto:info@limbosl.com">info@limbosl.com</a></li>
+      </ul>
+    </div>
+    <p class="legal">© 2026 Limbo S.L.™ Todos los derechos reservados. Prohibido su uso para entrenar inteligencia artificial. · <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></p>
+  </div>
+</footer>
+
+<script src="js/diario-datos.js?v=20261210d"></script>
+<script src="js/diario.js?v=20261210d"></script>
+<script data-goatcounter="https://limbosl.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
