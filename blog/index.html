@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://www.limbosl.com/blog/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="El tablón de Limbo S.L. · Lo que no sale en redes">
-  <meta property="og:description" content="El Diario de producción de la serie y el Archivo de Suministros Limbo. Leed con atención: no todo es burocracia.">
+  <meta property="og:description" content="Trucos y prompts para hacer vídeos con IA en español, los desastres de una serie hecha con IA y un archivo con pistas escondidas. Gratis.">
   <meta property="og:image" content="https://www.limbosl.com/img/oficina.jpg">
   <meta property="og:url" content="https://www.limbosl.com/blog/">
   <meta name="twitter:card" content="summary_large_image">
@@ -17,8 +17,8 @@
   <meta name="tdm-reservation" content="1">
   <meta name="rating" content="mature">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c2640'/%3E%3Cellipse cx='32' cy='14' rx='13' ry='4' fill='none' stroke='%23e2a52c' stroke-width='4'/%3E%3Ctext x='32' y='52' font-family='Arial Black,Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23f8f3e6'%3E25%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../css/style.css?v=20261210k">
-  <link rel="stylesheet" href="../css/diario.css?v=20261210k">
+  <link rel="stylesheet" href="../css/style.css?v=20261210o">
+  <link rel="stylesheet" href="../css/diario.css?v=20261210o">
 </head>
 <body class="pag-diario">
 
@@ -29,47 +29,94 @@
   </div>
 </header>
 
+<div class="barra-lectura" id="barra-lectura" aria-hidden="true"></div>
 <main>
   <section class="blog-hero">
-    <div class="wrap">
-      <div class="blog-nube" aria-hidden="true">
-        <svg viewBox="0 0 320 130"><path d="M62 112c-30 0-50-18-50-42 0-22 18-39 41-40C62 12 84 2 106 6c14-15 40-14 54 2 12-7 30-6 41 4 30-6 56 12 58 37 25 3 45 20 45 40 0 15-12 23-31 23Z" fill="#7d8799"/><path d="M62 112c-30 0-50-18-50-42 0-6 1-12 4-17 6 18 26 30 52 30 20 0 34-6 43-16 12 12 34 18 56 12 18 12 46 13 66 1 16 8 38 10 55 4 6 4 10 10 10 17 0 15-12 23-31 23Z" fill="#5f6879"/></svg>
-        <span class="blog-lluvia"></span>
+    <div class="blog-lluvia-fondo" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <p class="blog-antetitulo">Recursos Inhumanos · Tablón de anuncios</p>
+        <h1>El tablón</h1>
+        <p class="blog-bajada">Hacemos una serie de misterio con inteligencia artificial y lo contamos todo: <b>los trucos que puedes copiar</b>, los desastres que te vas a ahorrar y <b>pistas que nadie ha encontrado todavía</b>.</p>
+        <div class="hero-pistas">
+          <button type="button" class="medidor-btn" data-ver-pistas aria-label="Ver mis pistas">
+            <span class="medidor-tit">Tu expediente: <b data-contador>0/10</b> pistas</span>
+            <span class="medidor" id="medidor" aria-hidden="true"></span>
+          </button>
+          <p class="medidor-ayuda">Hay pruebas escondidas en las entradas. Encuéntralas todas y se abre un documento reservado.</p>
+        </div>
       </div>
-      <p class="blog-antetitulo">Recursos Inhumanos · Tablón de anuncios</p>
-      <h1>El tablón</h1>
-      <p class="blog-bajada">Lo que no sale en redes. <b>El Diario</b>: cómo hacemos la serie, con sus aciertos y sus desastres. <b>El Archivo</b>: los papeles internos de Suministros Limbo. Leedlos con atención.</p>
+      <div class="empieza">
+        <p class="empieza-tit">Empieza por aquí</p>
+        <button type="button" class="empieza-nota n1" data-empieza="como"><b>Aprende</b>Trucos y prompts para hacer vídeos con IA en español</button>
+        <button type="button" class="empieza-nota n2" data-empieza="archivo"><b>Juega</b>Abre los expedientes de la empresa. Uno tiene candado</button>
+        <button type="button" class="empieza-nota n3" data-empieza="conoceme"><b>Conóceme</b>Quién hay debajo de la nube gris</button>
+      </div>
+    </div>
+    <div class="wrap">
       <div class="cambio" role="tablist" aria-label="Elige qué leer">
-        <button type="button" role="tab" id="tab-diario" aria-controls="panel-diario" aria-selected="true">El Diario</button>
-        <button type="button" role="tab" id="tab-archivo" aria-controls="panel-archivo" aria-selected="false">El Archivo</button>
+        <button type="button" role="tab" id="tab-diario" aria-controls="panel-diario" aria-selected="true">📌 El Diario</button>
+        <button type="button" role="tab" id="tab-archivo" aria-controls="panel-archivo" aria-selected="false">🗄️ El Archivo</button>
       </div>
     </div>
   </section>
 
-  <section class="blog-cuerpo">
+  <section class="corcho">
     <div class="wrap">
       <div id="panel-diario" role="tabpanel" aria-labelledby="tab-diario">
-        <div class="chips" id="chips" aria-label="Filtrar por sección"></div>
-        <div class="feed" id="lista-diario"></div>
+        <div id="vista-tablon">
+          <div class="chips" id="chips" aria-label="Filtrar por sección"></div>
+          <div id="fijada"></div>
+          <div class="feed" id="lista-diario"></div>
+          <div class="tintero-zona" id="tintero"></div>
+        </div>
+        <div class="lectura" id="lectura" hidden></div>
       </div>
 
       <div id="panel-archivo" role="tabpanel" aria-labelledby="tab-archivo" hidden>
-        <p class="panel-intro">Documentos internos de Suministros Limbo S.L. Uso exclusivo del personal. Si encontráis algo raro, ya sabéis dónde están los comentarios.</p>
-        <div class="corcho-archivo"><div class="archivador" id="lista-archivo"></div></div>
+        <div class="archivo-intro">
+          <p class="archivo-sello">Confidencial</p>
+          <p>Papeles internos de Suministros Limbo S.L. Uso exclusivo del personal. Abrid las carpetas, probad el candado y, si veis algo raro, contadlo en los comentarios.</p>
+        </div>
+        <div class="archivador" id="lista-archivo"></div>
       </div>
     </div>
   </section>
 
+  <button type="button" class="flotante-pistas" id="flotante-pistas" data-ver-pistas aria-label="Ver mis pistas">🔍 <b data-contador>0/10</b></button>
+
   <dialog class="visor" id="visor" aria-label="Foto ampliada">
-    <button class="visor-cerrar" type="button" aria-label="Cerrar">×</button>
+    <button class="visor-cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
     <img id="visor-img" alt="">
     <p id="visor-pie"></p>
+  </dialog>
+
+  <dialog class="dlg dlg-pista" id="dlg-pista" aria-labelledby="pista-obj">
+    <button class="dlg-cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <p class="pista-num" id="pista-num"></p>
+    <h2 id="pista-obj"></h2>
+    <p class="pista-texto" id="pista-txt"></p>
+    <p class="pista-estado" id="pista-estado"></p>
+    <button class="btn" type="button" id="pista-ir" hidden>Abrir el documento reservado</button>
+    <span class="sello pista-sello">Prueba</span>
+  </dialog>
+
+  <dialog class="dlg" id="dlg-pistas" aria-labelledby="tit-pistas">
+    <button class="dlg-cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <h2 id="tit-pistas">Tu expediente</h2>
+    <p>Tus pistas se guardan en este navegador. No se envían a ningún sitio.</p>
+    <ol class="lista-pistas" id="lista-pistas"></ol>
+  </dialog>
+
+  <dialog class="dlg dlg-doc" id="dlg-doc" aria-label="Documento del Archivo">
+    <button class="dlg-cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <div id="doc-contenido"></div>
   </dialog>
 
   <section class="tablon-pase">
     <div class="wrap">
       <p class="pase-mini-tit">Que no se te escape ninguna entrada</p>
-      <p>El blog es gratis y sin anuncios. Apúntate al boletín y te llega cada entrada nueva al correo. Además, tienes más papeletas para salir en la serie.</p>
+      <p>El blog es gratis y sin anuncios. Apúntate al boletín y te llega cada entrada nueva al correo, con la pista de la semana. Además, tienes más papeletas para salir en la serie.</p>
       <a class="btn" href="../index.html#pase">Apuntarme al boletín</a>
     </div>
   </section>
@@ -106,8 +153,8 @@
   </div>
 </footer>
 
-<script src="../js/diario-datos.js?v=20261210k"></script>
-<script src="../js/diario.js?v=20261210k"></script>
+<script src="../js/diario-datos.js?v=20261210o"></script>
+<script src="../js/diario.js?v=20261210o"></script>
 <script data-goatcounter="https://limbosl.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

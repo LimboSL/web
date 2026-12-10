@@ -29,6 +29,7 @@ const AFILIADOS = {
 
 const SECCIONES = {
   bienvenida: "Bienvenida",
+  como: "Cómo lo hicimos",
   antes: "Antes y después",
   toma: "La toma falsa",
   sale: "De dónde sale",
@@ -43,6 +44,7 @@ const ARCHIVO = [
     publicada: true,
     fecha: "lunes 25",
     tipo: "Circular interna nº 25",
+    entradilla: "Siete normas de Remedios. Alguien ha pegado un pósit encima que nadie ha querido quitar.",
     titulo: "Normas de convivencia",
     de: "Remedios · Recursos Inhumanos",
     para: "Toda la plantilla de la sede de El Páramo",
@@ -83,6 +85,7 @@ const ARCHIVO = [
     publicada: true,
     formato: "menu",
     tipo: "Menú de la semana",
+    entradilla: "Cinco días, cinco lunes y el mismo plato. El postre del viernes no tiene explicación.",
     titulo: "Cafetería de Suministros Limbo",
     de: "Manolo · Cafetería",
     dias: [
@@ -98,6 +101,44 @@ const ARCHIVO = [
       "Se ruega a Wilson que deje de decir que el café de la máquina está rico.",
       "Precio del menú: lo de siempre. Nadie recuerda haber pagado nunca."
     ]
+  },
+  {
+    id: "cajon-remedios",
+    publicada: true,
+    formato: "cajon",
+    tipo: "Cajón cerrado con llave",
+    titulo: "El segundo cajón de Remedios",
+    entradilla: "Remedios dice que ahí no hay nada. Tiene un candado de cuatro números.",
+    codigo: "1359",
+    ayuda: "Pista: la hora a la que se paró todo. La encontraréis en alguna entrada del Diario.",
+    ficha: [
+      ["Nombre", "Anselmo"],
+      ["Departamento", "Administración"],
+      ["Fecha de alta", "PENDIENTE"],
+      ["Fecha de baja", "PENDIENTE"],
+      ["Observaciones", "No preguntar."]
+    ],
+    postit: "Este cajón no se abre. Y si se abre, yo no he dicho nada. Que conste. R."
+  },
+  {
+    id: "registro-puerta",
+    publicada: true,
+    formato: "registro",
+    secreto: true,
+    tipo: "Documento reservado",
+    titulo: "Registro de entradas y salidas",
+    entradilla: "Se desbloquea cuando encontréis todas las pistas escondidas en el Diario.",
+    filas: [
+      ["Encarna", "9:00", ""],
+      ["Anselmo", "9:00", ""],
+      ["Inma", "9:00", ""],
+      ["Manolo", "6:30", ""],
+      ["Remedios", "8:55", ""],
+      ["Dylan", "9:14", ""],
+      ["Wilson", "9:00", ""],
+      ["Miguel", "Cuando quiere", "Cuando quiere"]
+    ],
+    nota: "Quien salga, que firme. Todavía no ha firmado nadie. R."
   },
   { id: "acta-reunion", publicada: false, tipo: "Acta", titulo: "Acta de la reunión del lunes 25", entradilla: "Quién vino, quién no, y lo que dijo Don Evaristo antes de firmar sin leer." },
   { id: "objetos-perdidos", publicada: false, tipo: "Inventario", titulo: "Objetos perdidos", entradilla: "Una foto, el collar de un perro y unos tapones para los oídos. Nadie los ha reclamado." }
@@ -131,7 +172,11 @@ const DIARIO = [
    }
   ],
   "fijada": true,
-  "portada": "../img/oficina.webp"
+  "portada": "../img/oficina.webp",
+  "pista": {
+   "objeto": "Una hoja de calendario arrancada",
+   "texto": "Lunes 25. Por detrás, a boli: «Esta ya la arranqué ayer.»"
+  }
  },
  {
   "id": "conoceme",
@@ -141,7 +186,7 @@ const DIARIO = [
   "titulo": "Conóceme: debajo de la nube gris",
   "autoria": "Nimbo",
   "portada": "../img/direccion.webp",
-  "entradilla": "Hago una serie sobre una oficina de la que nadie se atreve a salir. Yo hay días que no puedo salir de casa. Esto es lo que no cuento en los vídeos.",
+  "entradilla": "Hago una serie sobre una oficina de la que nadie se atreve a salir. Yo hay días que no puedo salir de casa. Esto es para quien esté pasando por lo mismo: no estás solo.",
   "cuerpo": [
    {
     "p": "Firmo como Nimbo. No es mi nombre: es la nube gris que llueve siempre sobre El Páramo. La elegí porque durante mucho tiempo he vivido debajo de una."
@@ -198,10 +243,359 @@ const DIARIO = [
     "h": "Si tú también estás debajo de una nube"
    },
    {
-    "p": "Pide ayuda. No hace falta estar al límite para llamar. En España, el 024 atiende gratis, las 24 horas, todos los días. Si vives en otro país, busca la línea de ayuda del tuyo o llama a emergencias. Y habla con tu médico: la depresión y la agorafobia se tratan."
+    "p": "Esta parte es para ti. Para quien lee esto con la persiana bajada, o desde la cama, o sin ganas de nada."
    },
    {
-    "pregunta": "¿Qué os ayuda a vosotros a levantaros los días malos?"
+    "cita": "No estás sola. No estás solo. Lo que te pasa es real, tiene nombre y le pasa a muchísima gente."
+   },
+   {
+    "p": "La depresión no es flojera. La agorafobia no es exagerar. El dolor que no se ve también duele. Y nada de eso dice que valgas menos."
+   },
+   {
+    "h": "Busca tu oficina"
+   },
+   {
+    "p": "A mí me salvó crear una serie. A ti puede ser otra cosa: dibujar, escribir tonterías en una libreta, cuidar una planta, montar puzles, cocinar algo nuevo, aprender un idioma, hacer vídeos aunque no los vea nadie. No tiene que ser grande ni tiene que salir bien. Tiene que ser tuyo y llevarte un rato a otro sitio."
+   },
+   {
+    "p": "Empieza por diez minutos. Si un día no puedes, no pasa nada: mañana sigue siendo lunes, y tu oficina seguirá ahí esperándote."
+   },
+   {
+    "h": "Y pide ayuda"
+   },
+   {
+    "p": "Esto es lo más importante de toda la entrada. A mí me costó muchísimo pedirla, y pedirla fue lo que me sostuvo."
+   },
+   {
+    "pasos": [
+     "Cuéntaselo a una persona de confianza. Una sola basta para empezar.",
+     "Pide cita con tu médico de cabecera. La depresión, la ansiedad y la agorafobia se tratan, y hay salida.",
+     "Si estás en España y lo estás pasando muy mal, llama al 024. Es gratis, atiende las 24 horas, todos los días, y no hace falta estar al límite para llamar.",
+     "Si vives en otro país, busca la línea de ayuda de tu país. Y si tu vida corre peligro, llama a emergencias."
+    ]
+   },
+   {
+    "p": "Si estás leyendo esto en un día malo: gracias por seguir aquí. De verdad."
+   },
+   {
+    "pregunta": "¿Qué es lo que a ti te ayuda a desconectar los días malos? Contadlo: a lo mejor es justo lo que otra persona necesita leer."
+   }
+  ]
+ },
+ {
+  "id": "como-nombres",
+  "publicada": true,
+  "fecha": "2026-12-10",
+  "seccion": "como",
+  "autoria": "Nimbo y Claude",
+  "titulo": "La IA llamó «Encarime» a Encarna: 5 trucos para que diga bien los nombres en español",
+  "portada": "../img/diario/toma-encarime.webp",
+  "portadaPos": "center 25%",
+  "entradilla": "Escribimos «Encarna» y el vídeo dijo «Encarime». Si haces vídeos con IA en español, te va a pasar. Esto es lo que a nosotras nos funciona, con los prompts tal cual.",
+  "herramientas": [
+   "higgsfield"
+  ],
+  "cuerpo": [
+   {
+    "video": {
+     "src": "../video/toma-encarime.mp4",
+     "poster": "../img/diario/toma-encarime.webp",
+     "pie": "La toma que nos enseñó la lección."
+    }
+   },
+   {
+    "p": "No fue mala suerte. Los generadores de vídeo se defienden mucho mejor en inglés que en español, y con los nombres propios se lían: los cambian, se los inventan o se equivocan de personaje al decirlos. Después de muchos créditos tirados, esto es lo que hacemos."
+   },
+   {
+    "h": "1. El prompt en inglés, lo que dicen en español"
+   },
+   {
+    "p": "Describimos la escena en inglés, que es lo que mejor entiende la herramienta, y metemos los diálogos en español entre comillas. Y le decimos de dónde es el acento, porque si no, el español sale neutro o con acento latino."
+   },
+   {
+    "prompt": {
+     "tit": "Plantilla",
+     "texto": "Medium shot, static camera. Clear, natural lip sync: lips and jaw move visibly on every syllable while speaking, mouth closed when silent. Spanish from Spain.\n0-3 s: only the woman speaks, calm, in Spanish: \"Aquí se ficha, se calla y se cobra.\"\n3-5 s: silence, she stays still."
+    }
+   },
+   {
+    "h": "2. No llames a nadie por su nombre en el prompt"
+   },
+   {
+    "p": "Si pones «Encarna dice…», la IA no sabe quién es Encarna y a veces hace hablar al de al lado. Funciona mucho mejor identificar a cada uno por la ropa y por dónde está."
+   },
+   {
+    "prompt": {
+     "tit": "Así lo escribimos de verdad (clip del cajón, episodio 1)",
+     "texto": "Medium shot, static camera, both characters in the center third. Identify them by clothing. 0-1 s: the pale, thin, bald older man with the white short-sleeved shirt and brown tie yanks the stuck second drawer open with a loud metal screech. 1-3 s: behind him, the thin woman with the tall bun, glasses and burgundy top jumps up from her chair and is the only one speaking, panicked, in Spanish: \"¡Ese cajón no!\""
+    }
+   },
+   {
+    "truco": "Fíjate en «is the only one speaking». Sin esa frase, a veces hablan los dos a la vez o se cambian las voces."
+   },
+   {
+    "h": "3. El nombre, nunca al principio de la frase"
+   },
+   {
+    "p": "Si un personaje tiene que decir un nombre, que no sea lo primero que suena. «Mira, Encarna, eso no» sale mucho mejor que «Encarna, mira, eso no». Y si el nombre es difícil, mejor que lo diga otro personaje en un plano donde no se le vea la boca."
+   },
+   {
+    "h": "4. Cuenta las sílabas"
+   },
+   {
+    "p": "Cuando metes demasiada frase en pocos segundos, la IA se come sílabas, y lo primero que se come son los nombres. Nuestra regla: unas 6 sílabas por segundo como mucho. Y no apretar."
+   },
+   {
+    "calc": "silabas"
+   },
+   {
+    "h": "5. Una sola voz a la vez"
+   },
+   {
+    "p": "Cada tramo de tiempo, un solo personaje habla y los demás se callan. Lo ponemos por escrito en cada tramo. Parece una tontería; es la diferencia entre un clip que sirve y uno que va a la papelera."
+   },
+   {
+    "check": {
+     "tit": "Antes de gastar un crédito",
+     "items": [
+      "El prompt está en inglés y los diálogos en español, entre comillas.",
+      "Pone «Spanish from Spain» (o el acento que quieras).",
+      "Cada personaje se identifica por su ropa, no por su nombre.",
+      "En cada tramo habla uno solo.",
+      "Ninguna frase pasa de 6 sílabas por segundo.",
+      "Ningún nombre difícil abre una frase."
+     ]
+    }
+   },
+   {
+    "pregunta": "¿Qué nombre os ha destrozado a vosotros la IA? Contadlo, que nos echamos unas risas."
+   }
+  ],
+  "pista": {
+   "objeto": "Un pósit en la pantalla de Remedios",
+   "texto": "«Si llaman preguntando por alguien, decid que ha salido. No ha salido nunca nadie, pero vosotros decidlo.»"
+  }
+ },
+ {
+  "id": "como-misma-cara",
+  "publicada": true,
+  "fecha": "2026-12-10",
+  "seccion": "como",
+  "autoria": "Nimbo y Claude",
+  "titulo": "La misma cara en 40 vídeos: 6 reglas para que tus personajes de IA no cambien",
+  "portada": "../img/diario/portada-como-caras.webp",
+  "entradilla": "El mayor problema de hacer una serie con IA no es que salga feo. Es que en cada vídeo sale otra persona. Así mantenemos a más de treinta personajes iguales de un clip a otro.",
+  "herramientas": [
+   "higgsfield"
+  ],
+  "cuerpo": [
+   {
+    "p": "Hacer un vídeo bonito con IA es fácil. Hacer cuarenta en los que Encarna sea siempre Encarna, con el mismo peinado, el mismo collar y el bolso en la misma mano, es otra historia."
+   },
+   {
+    "p": "Al principio cada clip nos devolvía una prima lejana del personaje. Estas son las reglas que nos han salvado."
+   },
+   {
+    "img": {
+     "src": "../img/diario/como-fichas.webp",
+     "pie": "Las fichas: una imagen aprobada por personaje, de frente, de cuerpo entero y con fondo neutro."
+    }
+   },
+   {
+    "h": "1. Una ficha por personaje, y no se toca"
+   },
+   {
+    "p": "Antes de animar a nadie hacemos su ficha: una imagen de frente, de cuerpo entero, con fondo liso y la ropa definitiva. Esa imagen va como referencia en todos sus vídeos. Si cambias la ficha, cambias el personaje."
+   },
+   {
+    "h": "2. La imagen inicial manda"
+   },
+   {
+    "p": "La herramienta de vídeo copia muchísimo la primera imagen que le das. Si en esa imagen la mano está rara, la mano saldrá rara durante diez segundos. Por eso revisamos la imagen inicial con lupa antes de gastar un clip largo."
+   },
+   {
+    "h": "3. Repite los objetos tal como deben verse"
+   },
+   {
+    "p": "Las gafas, el móvil, el bolso, el broche. Si no los nombras en el prompt, desaparecen o cambian de sitio. Y si un personaje cuelga el teléfono, en el siguiente clip no puede seguir con el móvil en la oreja."
+   },
+   {
+    "h": "4. Nunca contradigas lo aprobado"
+   },
+   {
+    "p": "Si ya hay un clip bueno, el siguiente prompt lo copia: misma ropa, mismo sitio, misma luz. Un solo detalle distinto y la IA se siente libre de cambiarlo todo."
+   },
+   {
+    "h": "5. Una acción por personaje"
+   },
+   {
+    "p": "Cuantas más cosas hace alguien en un clip, más brazos de goma y dedos de más aparecen. Una acción por personaje y por clip."
+   },
+   {
+    "h": "6. El mismo bloque al principio de cada prompt"
+   },
+   {
+    "p": "Este es el bloque que pegamos delante de cada vídeo de presentación. Así todos tienen la misma luz, el mismo estilo y las mismas normas."
+   },
+   {
+    "prompt": {
+     "tit": "Nuestro bloque común (cópialo y cámbialo a tu serie)",
+     "texto": "Stylized 3D animated feature-film look, soft cinematic lighting, vertical 9:16 composition with the character centered and the whole head and shoulders always inside the frame. The character must match the attached reference image exactly (face, outfit, colors, proportions, props). Clear, natural lip sync: lips and jaw move visibly on every syllable while speaking, mouth closed when silent. Spanish from Spain. No clocks visible in the frame. No subtitles, no on-screen text, no logos, no music. Only this one character in the frame."
+    }
+   },
+   {
+    "truco": "«No clocks visible in the frame»: la IA dibuja fatal los relojes. Las agujas bailan y la hora cambia en mitad del plano. En una serie donde la hora importa, los relojes los ponemos nosotras en el montaje."
+   },
+   {
+    "check": {
+     "tit": "Antes de darle a generar",
+     "items": [
+      "La ficha del personaje va como referencia.",
+      "He mirado la imagen inicial con lupa (manos, caras, objetos).",
+      "Los objetos importantes están nombrados en el prompt, tal como deben verse.",
+      "Nada contradice el último clip aprobado.",
+      "Cada personaje hace una sola cosa."
+     ]
+    }
+   },
+   {
+    "pregunta": "¿Qué se le cambia más a vuestros personajes: la cara, la ropa o las manos?"
+   }
+  ],
+  "pista": {
+   "objeto": "La tarjeta de fichar de Anselmo",
+   "texto": "Entrada: 9:00. Salida: en blanco. Todos los días. Todos los lunes."
+  }
+ },
+ {
+  "id": "como-vertical",
+  "publicada": true,
+  "fecha": "2026-12-10",
+  "seccion": "como",
+  "autoria": "Nimbo y Claude",
+  "titulo": "De horizontal a vertical sin cortar cabezas (con el script gratis)",
+  "portada": "../img/diario/portada-como-vertical.webp",
+  "entradilla": "Pides un vídeo vertical y te llega horizontal. Recortas por el centro y le cortas media cara al personaje. Así lo resolvemos gratis, con un script que puedes copiar.",
+  "cuerpo": [
+   {
+    "p": "Las redes viven en vertical. Pero muchas herramientas de vídeo con IA devuelven el clip en horizontal, en 16:9, aunque les pidas otra cosa."
+   },
+   {
+    "p": "Lo fácil es recortar el centro. Funciona hasta que el personaje se mueve: entonces sale medio ojo, una oreja o una pared vacía. A nosotras nos pasaba en casi todos los planos de dos personajes."
+   },
+   {
+    "img": {
+     "src": "../img/diario/como-vertical.webp",
+     "pie": "A la izquierda, el clip original en horizontal y el trozo que nos quedamos. A la derecha, el resultado en vertical."
+    }
+   },
+   {
+    "h": "La idea: que el recorte siga las caras"
+   },
+   {
+    "pasos": [
+     "Busca las caras en cada fotograma.",
+     "Calcula dónde está el centro de las caras.",
+     "Suaviza ese movimiento, para que la cámara no tiemble como en un terremoto.",
+     "Recorta una ventana vertical que siga ese centro, sin salirse nunca del vídeo.",
+     "Devuélvele el sonido original."
+    ]
+   },
+   {
+    "h": "El script"
+   },
+   {
+    "p": "Funciona con Python y dos cosas gratis: OpenCV (pip install opencv-python) y ffmpeg. Lo hemos probado con nuestros propios clips."
+   },
+   {
+    "codigo": {
+     "tit": "vertical.py · uso: python3 vertical.py entrada.mp4 salida.mp4",
+     "texto": "import sys, subprocess, cv2, numpy as np\n\nentrada, salida = sys.argv[1], sys.argv[2]\ncap = cv2.VideoCapture(entrada)\nfps = cap.get(cv2.CAP_PROP_FPS)\nW, H = int(cap.get(3)), int(cap.get(4))\nancho = int(H * 9 / 16) // 2 * 2          # ancho del recorte vertical\ncaras = cv2.CascadeClassifier(cv2.data.haarcascades + \"haarcascade_frontalface_default.xml\")\n\n# 1. Buscar el centro de las caras en cada fotograma\ncentros, fotos = [], []\nwhile True:\n    ok, f = cap.read()\n    if not ok: break\n    fotos.append(f)\n    g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)\n    d = caras.detectMultiScale(g, 1.1, 5, minSize=(H // 10, H // 10))\n    if len(d):\n        x0 = min(x for x, y, w, h in d); x1 = max(x + w for x, y, w, h in d)\n        centros.append((x0 + x1) / 2)\n    else:\n        centros.append(centros[-1] if centros else W / 2)\n\n# 2. Suavizar el movimiento (media de un segundo) para que la cámara no tiemble\nk = max(1, int(fps))\nsuave = np.convolve(np.pad(centros, k, mode=\"edge\"), np.ones(2 * k + 1) / (2 * k + 1), mode=\"same\")[k:-k]\n\n# 3. Recortar y guardar, y después devolverle el sonido\ntmp = salida + \".sin-audio.mp4\"\nout = cv2.VideoWriter(tmp, cv2.VideoWriter_fourcc(*\"mp4v\"), fps, (ancho, H))\nfor f, c in zip(fotos, suave):\n    x = int(np.clip(c - ancho / 2, 0, W - ancho))\n    out.write(f[:, x:x + ancho])\nout.release()\nsubprocess.run([\"ffmpeg\", \"-y\", \"-v\", \"error\", \"-i\", tmp, \"-i\", entrada, \"-map\", \"0:v\", \"-map\", \"1:a?\",\n                \"-vf\", \"scale=1080:1920\", \"-c:v\", \"libx264\", \"-crf\", \"20\", \"-c:a\", \"aac\", salida], check=True)"
+    }
+   },
+   {
+    "truco": "Si en el plano hay dos personajes muy separados, no caben los dos en vertical. Ahí no hay script que valga: o se rehace el plano con los personajes más juntos, o se monta un corte de uno a otro."
+   },
+   {
+    "h": "Y si no quieres programar"
+   },
+   {
+    "p": "Para un recorte fijo, sin seguimiento, basta una línea de ffmpeg. Cambia el 436 por la posición en píxeles desde la izquierda donde quieres empezar a recortar:"
+   },
+   {
+    "codigo": {
+     "tit": "Recorte fijo",
+     "texto": "ffmpeg -i entrada.mp4 -vf \"crop=ih*9/16:ih:436:0,scale=1080:1920\" -c:a copy salida.mp4"
+    }
+   },
+   {
+    "pregunta": "¿Queréis más scripts como este? Decidnos qué os da más guerra y lo contamos."
+   }
+  ],
+  "pista": {
+   "objeto": "Kiko, asomado al borde del encuadre",
+   "texto": "Estaba fuera del recorte, escuchando. Dice que desde la estantería se oye todo."
+  }
+ },
+ {
+  "id": "hate-en-redes",
+  "publicada": true,
+  "fecha": "2026-12-10",
+  "seccion": "como",
+  "titulo": "Nuestros dos únicos comentarios son de odio (y cómo los contestamos)",
+  "autoria": "Nimbo",
+  "entradilla": "Una serie nueva sueña con su primer comentario. Los nuestros fueron para insultarnos. Los contestamos, pero sin devolver el golpe. Así lo hacemos.",
+  "cuerpo": [
+   {
+    "p": "Tenemos dos comentarios. Los dos son de odio."
+   },
+   {
+    "p": "Duele más de lo que parece. No por lo que dicen, sino porque son los únicos. Cuando nadie más habla, el que insulta parece que habla por todos."
+   },
+   {
+    "h": "Por qué pasa"
+   },
+   {
+    "p": "Hacer una serie con inteligencia artificial tiene un precio: hay gente que la odia antes de verla. Le pasó a Fruit Love Island, una serie hecha con IA que llegó a millones de personas. Su creador contó que recibía tanto odio que pensó en dejarlo."
+   },
+   {
+    "h": "Lo que hacemos (y lo que no)"
+   },
+   {
+    "p": "No borramos por enfado. Un comentario, aunque sea malo, demuestra que el vídeo ha movido algo."
+   },
+   {
+    "p": "Si dentro del insulto hay una crítica de verdad, la escuchamos. Si alguien dice que a un personaje le sale una mano de más, tiene razón, y lo arreglamos."
+   },
+   {
+    "p": "Y contestamos. A los dos. Pero sin devolver el golpe: con educación, sin insultos y sin ponernos a la defensiva. Quien lee los comentarios no es solo quien insulta; es todo el que pasa por allí. Y ese ve cómo respondes."
+   },
+   {
+    "h": "Cómo contestar al odio sin más odio"
+   },
+   {
+    "pasos": [
+     "Espera un rato antes de contestar. Lo que escribes en caliente se queda ahí para siempre.",
+     "Da las gracias por pasarse. Desarma más que cualquier respuesta ingeniosa.",
+     "Si hay una crítica dentro del insulto, quédate con ella y contesta a eso, no al insulto.",
+     "Una sola respuesta, corta. Si vuelve a la carga, ya no sigas: la conversación ya la ha visto todo el mundo.",
+     "Nunca contestes a la persona: contesta al comentario. Ni su foto, ni su perfil, ni su vida."
+    ]
+   },
+   {
+    "p": "Si cruza la línea (amenazas, insultos personales, racismo), se bloquea y se denuncia. Sin pensarlo."
+   },
+   {
+    "p": "Y si nos apetece, contesta un personaje. Encarna lo tiene clarísimo:"
+   },
+   {
+    "cita": "No voy a responder a si creo que ustedes son tontos."
+   },
+   {
+    "p": "Detrás de Limbo hay una persona que escribe cada guion, repite cada plano y cuenta cada vista. La IA es la herramienta. Las ganas son nuestras."
+   },
+   {
+    "pregunta": "¿Cómo lo lleváis vosotros cuando os escriben algo feo?"
    }
   ]
  },
@@ -313,7 +707,11 @@ const DIARIO = [
    {
     "pregunta": "¿Con cuál os quedáis? ¿Y a quién os recuerda de vuestro trabajo?"
    }
-  ]
+  ],
+  "pista": {
+   "objeto": "Una página de la libreta de Doña Herminia",
+   "texto": "Casi todo está tachado. Solo se lee una palabra, subrayada dos veces: «Pendiente.»"
+  }
  },
  {
   "id": "wilson",
@@ -358,7 +756,11 @@ const DIARIO = [
    {
     "pregunta": "¿Qué creéis que hay en el termo?"
    }
-  ]
+  ],
+  "pista": {
+   "objeto": "Una viruta de madera en su silla",
+   "texto": "Es de pino. La silla de Wilson es de plástico."
+  }
  },
  {
   "id": "subidones-bajones-y-algun-baneo",
@@ -414,56 +816,6 @@ const DIARIO = [
   ]
  },
  {
-  "id": "hate-en-redes",
-  "publicada": true,
-  "fecha": "2026-12-10",
-  "seccion": "nimbo",
-  "titulo": "Nuestros dos únicos comentarios son de odio",
-  "autoria": "Nimbo",
-  "entradilla": "Una serie nueva sueña con su primer comentario. Los nuestros fueron para insultarnos. Esto es lo que hemos decidido hacer con ellos.",
-  "cuerpo": [
-   {
-    "p": "Tenemos dos comentarios. Los dos son de odio."
-   },
-   {
-    "p": "Duele más de lo que parece. No por lo que dicen, sino porque son los únicos. Cuando nadie más habla, el que insulta parece que habla por todos."
-   },
-   {
-    "h": "Por qué pasa"
-   },
-   {
-    "p": "Hacer una serie con inteligencia artificial tiene un precio: hay gente que la odia antes de verla. Le pasó a Fruit Love Island, una serie hecha con IA que llegó a millones de personas. Su creador contó que recibía tanto odio que pensó en dejarlo."
-   },
-   {
-    "h": "Lo que hacemos (y lo que no)"
-   },
-   {
-    "p": "No borramos por enfado. Un comentario, aunque sea malo, demuestra que el vídeo ha movido algo."
-   },
-   {
-    "p": "Si dentro del insulto hay una crítica de verdad, la escuchamos. Si alguien dice que a un personaje le sale una mano de más, tiene razón, y lo arreglamos."
-   },
-   {
-    "p": "Si es solo un insulto, no se contesta. El odio vive de la respuesta."
-   },
-   {
-    "p": "Si cruza la línea (amenazas, insultos personales, racismo), se bloquea y se denuncia. Sin pensarlo."
-   },
-   {
-    "p": "Y si nos apetece, contesta un personaje. Encarna lo tiene clarísimo:"
-   },
-   {
-    "cita": "No voy a responder a si creo que ustedes son tontos."
-   },
-   {
-    "p": "Detrás de Limbo hay una persona que escribe cada guion, repite cada plano y cuenta cada vista. La IA es la herramienta. Las ganas son nuestras."
-   },
-   {
-    "pregunta": "¿Cómo lo lleváis vosotros cuando os escriben algo feo?"
-   }
-  ]
- },
- {
   "id": "villancico-de-encarna",
   "publicada": true,
   "fecha": "2026-12-10",
@@ -497,7 +849,11 @@ const DIARIO = [
    {
     "pregunta": "¿Qué villancico le haríais cantar a Encarna?"
    }
-  ]
+  ],
+  "pista": {
+   "objeto": "Una partitura con una nota a lápiz",
+   "texto": "«Ensayo general: el martes.» Nadie en la oficina recuerda ningún martes."
+  }
  },
  {
   "id": "lunes-25-original",
@@ -531,7 +887,11 @@ const DIARIO = [
    {
     "pregunta": "¿Qué detalle raro habéis visto? Contádnoslo en los comentarios de redes."
    }
-  ]
+  ],
+  "pista": {
+   "objeto": "El reloj de la entrada",
+   "texto": "Marca las 13:59. Lleva así desde que alguien recuerda. Apúntate la hora: hay un cajón en el Archivo que la está esperando."
+  }
  },
  {
   "id": "asi-eran-antes",
@@ -624,7 +984,11 @@ const DIARIO = [
    {
     "pregunta": "¿Qué versión de Don Evaristo os quedabais? Contádnoslo en los comentarios de redes."
    }
-  ]
+  ],
+  "pista": {
+   "objeto": "Una foto del instituto, escondida en el cajón de Don Evaristo",
+   "texto": "Hay una cara tachada con rotulador. Don Evaristo dice que no se acuerda de quién era."
+  }
  },
  {
   "id": "toma-encarime",
@@ -666,7 +1030,11 @@ const DIARIO = [
    {
     "pregunta": "¿Cuál es el nombre más raro que os han puesto en el trabajo? Contádnoslo en los comentarios de redes."
    }
-  ]
+  ],
+  "pista": {
+   "objeto": "La placa de la mesa de Encarna",
+   "texto": "Pone «Encarna». Debajo, a boli y con otra letra: «Encarime». Nadie admite haberlo escrito."
+  }
  },
  {
   "id": "aprendiendo-a-animar",
