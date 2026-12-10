@@ -134,6 +134,78 @@ const DIARIO = [
   "portada": "../img/oficina.webp"
  },
  {
+  "id": "conoceme",
+  "publicada": true,
+  "fecha": "2026-12-10",
+  "seccion": "nimbo",
+  "titulo": "Conóceme: debajo de la nube gris",
+  "autoria": "Nimbo",
+  "portada": "../img/direccion.webp",
+  "entradilla": "Hago una serie sobre una oficina de la que nadie se atreve a salir. Yo hay días que no puedo salir de casa. Esto es lo que no cuento en los vídeos.",
+  "cuerpo": [
+   {
+    "p": "Firmo como Nimbo. No es mi nombre: es la nube gris que llueve siempre sobre El Páramo. La elegí porque durante mucho tiempo he vivido debajo de una."
+   },
+   {
+    "h": "Lo que no se ve en los vídeos"
+   },
+   {
+    "p": "Tengo depresión. También agorafobia: hay días en los que salir a la calle es una montaña, y otros en los que no llego ni a la puerta. Y convivo con dolor crónico por una lesión cervical. Ese dolor no se apaga cuando apagas el ordenador. Se queda en el cuello, en la cabeza y en el humor."
+   },
+   {
+    "p": "No lo cuento para dar pena. Lo cuento porque cuando estás ahí dentro crees que eres la única. Y no lo eres."
+   },
+   {
+    "h": "Una oficina de la que nadie sale"
+   },
+   {
+    "p": "Un día me di cuenta de que había escrito mi propia vida. En Limbo S.L. siempre es lunes. Los días se repiten, el sol de fuera nunca entra y nadie se atreve a cruzar la puerta. Pero siempre hay alguien que empieza a sospechar que hay algo más allá."
+   },
+   {
+    "cita": "Yo quiero ser ese alguien."
+   },
+   {
+    "h": "Lo que me ha dado crear"
+   },
+   {
+    "p": "Una razón para levantarme. Cuando no puedo salir, la oficina viene a mí: más de treinta personajes esperándome en el ordenador, que no me piden que esté bien para trabajar con ellos."
+   },
+   {
+    "p": "Rutina, que es lo primero que te quita la depresión. Algo que terminar. Y orgullo, una palabra que hacía mucho que no usaba conmigo."
+   },
+   {
+    "p": "Con el dolor he aprendido a trabajar a ratos, con pausas, sin castigarme por lo que no me da tiempo a hacer. La serie va a mi ritmo. Eso también es cuidarme."
+   },
+   {
+    "h": "Yo también me caigo"
+   },
+   {
+    "p": "Esto no es una historia de superación con final feliz. A mitad de la serie tuve una caída fuerte. Hubo días en los que no abrí ni un archivo. Hubo noches en las que llamé al 024. Llamé, y al día siguiente seguía aquí."
+   },
+   {
+    "p": "Compaginarlo con el trabajo cuesta. Y no todo el mundo a mi alrededor entiende por qué le dedico tantas horas a una serie que todavía no ve casi nadie. Pero caerse forma parte. Lo importante es que, cuando volví, la oficina seguía ahí, esperándome. Siempre es lunes, ¿recordáis?"
+   },
+   {
+    "h": "Gracias"
+   },
+   {
+    "p": "A mi marido, que es un negado de las redes y no ha subido un vídeo en su vida, pero no ha dejado de apoyarme ni un solo día."
+   },
+   {
+    "p": "Y a ti, que estás leyendo esto. Cada vista y cada comentario, incluso los malos, es una persona al otro lado. Para alguien que hay días que no puede salir de casa, eso es muchísimo."
+   },
+   {
+    "h": "Si tú también estás debajo de una nube"
+   },
+   {
+    "p": "Pide ayuda. No hace falta estar al límite para llamar. En España, el 024 atiende gratis, las 24 horas, todos los días. Si vives en otro país, busca la línea de ayuda del tuyo o llama a emergencias. Y habla con tu médico: la depresión y la agorafobia se tratan."
+   },
+   {
+    "pregunta": "¿Qué os ayuda a vosotros a levantaros los días malos?"
+   }
+  ]
+ },
+ {
   "id": "mujeres-de-limbo",
   "publicada": true,
   "fecha": "2026-12-10",
@@ -657,12 +729,5 @@ const DIARIO = [
   "seccion": "votad",
   "titulo": "Lo decidís vosotros",
   "entradilla": "Una votación que cambia algo de verdad en la serie."
- },
- {
-  "id": "conoceme",
-  "publicada": false,
-  "seccion": "nimbo",
-  "titulo": "Conóceme",
-  "entradilla": "Quién hay debajo de la nube gris: de dónde sale Limbo, los días buenos, los malos y lo que me está enseñando hacer una serie."
  }
 ];
