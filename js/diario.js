@@ -49,6 +49,7 @@
     if (b.truco) return `<aside class="truco"><b>El truco</b><p>${esc(b.truco)}</p></aside>`;
     if (b.pregunta) return `<div class="pregunta"><span>Os toca</span><p>${esc(b.pregunta)}</p><small>Contestad en los comentarios del último vídeo en TikTok o Instagram. Leemos todos.</small></div>`;
     if (b.img) return `<figure class="foto-diario"><img src="${b.img.src}" alt="${esc(b.img.pie)}" loading="lazy"><figcaption>${esc(b.img.pie)}</figcaption></figure>`;
+    if (b.firma) return `<p class="firma-nimbo">${esc(b.firma)}</p>`;
     if (b.comparar) return `<div class="comparar"><div class="cmp-mal"><span>✗ Así no</span><p>${esc(b.comparar.mal)}</p></div><div class="cmp-bien"><span>✓ Así sí</span><p>${esc(b.comparar.bien)}</p></div></div>`;
     if (b.pasos) return `<ol class="pasos">${b.pasos.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>`;
     if (b.check) return `<div class="checklist"><p class="checklist-tit">✓ ${esc(b.check.tit)}</p><ul>${b.check.items.map((t) => `<li><label><input type="checkbox"> <span>${esc(t)}</span></label></li>`).join("")}</ul><p class="checklist-pie">Hazle una captura y tenla a mano.</p></div>`;

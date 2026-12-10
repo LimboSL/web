@@ -204,61 +204,64 @@ const DIARIO = [
   "titulo": "Conóceme: debajo de la nube gris",
   "autoria": "Nimbo",
   "portada": "../img/direccion.webp",
-  "entradilla": "Hago una serie sobre una oficina de la que nadie se atreve a salir. Yo hay días que no puedo salir de casa. Esto es para quien esté pasando por lo mismo: no estás solo.",
+  "entradilla": "Hay días que no puedo salir de casa. Esos días escribo una serie sobre una oficina de la que nadie se atreve a salir. Esta es la persona que hay debajo de la nube.",
   "cuerpo": [
    {
-    "p": "Firmo como Nimbo. No es mi nombre: es la nube gris que llueve siempre sobre El Páramo. La elegí porque durante mucho tiempo he vivido debajo de una."
+    "p": "Hola. Soy Nimbo."
    },
    {
-    "h": "Lo que no se ve en los vídeos"
+    "p": "Bueno, no me llamo así. Nimbo es la nube gris que llueve siempre sobre El Páramo, la que me tapa la cara en la foto. La elegí porque yo también he llevado una encima mucho tiempo. Una que no veía nadie más."
    },
    {
-    "p": "Tengo depresión. También agorafobia: hay días en los que salir a la calle es una montaña, y otros en los que no llego ni a la puerta. Y convivo con dolor crónico por una lesión cervical. Ese dolor no se apaga cuando apagas el ordenador. Se queda en el cuello, en la cabeza y en el humor."
+    "h": "La nube"
    },
    {
-    "p": "No lo cuento para dar pena. Lo cuento porque cuando estás ahí dentro crees que eres la única. Y no lo eres."
+    "p": "Hay mañanas que empiezan bien. Y hay otras en las que subir la persiana cuesta como subir una montaña. En las que la puerta de casa parece estar a kilómetros, aunque esté a cuatro pasos. En las que el cuello me duele tanto que no puedo ni girar la cabeza hacia la pantalla."
    },
    {
-    "h": "Una oficina de la que nadie sale"
+    "p": "Los médicos le ponen nombre: depresión, agorafobia y dolor crónico por una lesión cervical. Yo durante mucho tiempo lo llamé «estar cansada». Y me lo callé."
    },
    {
-    "p": "Un día me di cuenta de que había escrito mi propia vida. En Limbo S.L. siempre es lunes. Los días se repiten, el sol de fuera nunca entra y nadie se atreve a cruzar la puerta. Pero siempre hay alguien que empieza a sospechar que hay algo más allá."
+    "h": "Cómo me encontré dentro de la oficina"
    },
    {
-    "cita": "Yo quiero ser ese alguien."
+    "p": "No sé decir el día exacto. Pero una vez miré la oficina que estaba escribiendo y me vi dentro: gente que ficha, se toma el café y repite el mismo lunes una y otra vez, sin atreverse a cruzar la puerta. Me había estado escribiendo a mí misma sin darme cuenta."
    },
    {
-    "h": "Lo que me ha dado crear"
+    "p": "Encarna, Inma, Manolo, Remedios… Cada uno arrastra algo que no se atreve a mirar, y todos tienen un poco de mí. Pero Anselmo, el que empieza a sospechar que hay algo más allá de la puerta, es el que más."
    },
    {
-    "p": "Una razón para levantarme. Cuando no puedo salir, la oficina viene a mí: más de treinta personajes esperándome en el ordenador, que no me piden que esté bien para trabajar con ellos."
+    "h": "Lo que me ha dado"
    },
    {
-    "p": "Rutina, que es lo primero que te quita la depresión. Algo que terminar. Y orgullo, una palabra que hacía mucho que no usaba conmigo."
+    "p": "Cuando no puedo salir, la oficina viene a mí. Me espera en el ordenador con más de treinta personajes que no me piden que esté bien para trabajar con ellos. Hay días que solo consigo escribir una frase de Encarna. Otros, monto un capítulo entero. Los dos cuentan."
    },
    {
-    "p": "Con el dolor he aprendido a trabajar a ratos, con pausas, sin castigarme por lo que no me da tiempo a hacer. La serie va a mi ritmo. Eso también es cuidarme."
+    "p": "Crear me devolvió una rutina, algo que terminar y una palabra que tenía olvidada: orgullo."
    },
    {
-    "h": "Yo también me caigo"
+    "h": "Lo que no sale en los vídeos"
    },
    {
-    "p": "Esto no es una historia de superación con final feliz. A mitad de la serie tuve una caída fuerte. Hubo días en los que no abrí ni un archivo. Hubo noches en las que llamé al 024. Llamé, y al día siguiente seguía aquí."
+    "p": "A mitad de la serie me caí. Fuerte. Hubo días sin abrir un solo archivo y noches en las que llamé al 024. Llamé, y a la mañana siguiente seguía aquí. La oficina también. Siempre es lunes, ¿os acordáis?"
    },
    {
-    "p": "Compaginarlo con el trabajo cuesta. Y no todo el mundo a mi alrededor entiende por qué le dedico tantas horas a una serie que todavía no ve casi nadie. Pero caerse forma parte. Lo importante es que, cuando volví, la oficina seguía ahí, esperándome. Siempre es lunes, ¿recordáis?"
+    "p": "Lo compagino con mi trabajo, y no todo el mundo a mi alrededor entiende por qué le dedico tantas horas a una serie que todavía ve poca gente. Mi marido sí. Es un negado de las redes, no ha subido un vídeo en su vida y no ha dejado de animarme ni un solo día."
    },
    {
-    "h": "Gracias"
+    "h": "Y luego estás tú"
    },
    {
-    "p": "A mi marido, que es un negado de las redes y no ha subido un vídeo en su vida, pero no ha dejado de apoyarme ni un solo día."
+    "p": "Cada vez que alguien ve un capítulo, deja un comentario o comparte un vídeo, al otro lado hay una persona que lo celebra como si fuera un millón. Esa soy yo. Para alguien que hay días que no puede salir de casa, que tú entres en esta oficina es muchísimo."
    },
    {
-    "p": "Y a ti, que estás leyendo esto. Cada vista y cada comentario, incluso los malos, es una persona al otro lado. Para alguien que hay días que no puede salir de casa, eso es muchísimo."
+    "p": "Por eso existe este tablón: para que veáis la serie por dentro, con sus errores, sus pistas y mis días malos. Sin filtros."
    },
    {
-    "h": "Si tú también estás debajo de una nube"
+    "cita": "Si os quedáis, os prometo una cosa: la oficina siempre va a estar abierta."
+   },
+   {
+    "h": "Si tú también llevas una nube encima"
    },
    {
     "p": "Esta parte es para ti. Para quien lee esto con la persiana bajada, o desde la cama, o sin ganas de nada."
@@ -294,6 +297,12 @@ const DIARIO = [
    },
    {
     "p": "Si estás leyendo esto en un día malo: gracias por seguir aquí. De verdad."
+   },
+   {
+    "p": "Un abrazo desde debajo de la nube."
+   },
+   {
+    "firma": "Nimbo"
    },
    {
     "pregunta": "¿Qué es lo que a ti te ayuda a desconectar los días malos? Contadlo: a lo mejor es justo lo que otra persona necesita leer."
