@@ -47,9 +47,9 @@ const ARCHIVO = [
       "Las hojas del calendario no se arrancan. Da igual cuántas arranquéis: sale la misma. Y luego las recojo yo.",
       "Si alguien oye un pitido largo, que no avise a nadie. No es la alarma de incendios. No sabemos qué es.",
       "Se ruega no comentar el tiempo. Sí, fuera hace sol. Sí, aquí dentro llueve. Ya está.",
-      "El paraguas va en el paragüero, no encima de la impresora.",
+      "El paraguas va en el paragüero.",
       "A Miguel no se le pregunta qué lleva en el maletín. Él tampoco os pregunta nada a vosotros.",
-      "La salida es a las 14:00. Coger el bolso a las 13:55 no es salir. Va por ti, Encarna.",
+      "La salida es a las 14:00. Coger el bolso a las 13:55 no es salir.",
       "Fichar es obligatorio. Fichar dos veces el mismo día, por lo visto, también."
     ],
     firma: "Remedios. Cualquier queja, por escrito. No las leo, pero por escrito.",
@@ -111,7 +111,7 @@ const DIARIO = [
     cuerpo: [
       { video: { src: "../video/toma-encarime.mp4", poster: "../img/diario/toma-encarime.webp", pie: "La toma, tal cual salió." } },
       { p: "Encarna tenía que presentarse. Una frase, su nombre y poco más. La inteligencia artificial decidió que se llamaba «Encarime» y, ya puestos, que no hacía falta mover los labios para decirlo." },
-      { p: "No es mala suerte. A la inteligencia artificial con la que animamos los planos se le atragantan los nombres propios: a Inma la llamaba «Ineta». Y cuanto más corto el nombre, peor." },
+      { p: "No es mala suerte. Uno de los grandes retos para la IA son los nombres en español: a Inma la llamaba «Ineta». Y cuanto más corto el nombre, peor." },
       { h: "Lo que cambiamos" },
       { p: "Desde esta toma, en los guiones nadie dice su propio nombre si no hace falta. Os habréis fijado: en Suministros Limbo casi nadie se presenta. Ahora ya sabéis por qué." },
       { p: "La repetimos, claro. La buena salió en redes. Esta se queda aquí." },
