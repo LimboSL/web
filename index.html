@@ -18,7 +18,7 @@
   <meta name="tdm-reservation" content="1">
   <meta name="rating" content="mature">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c2640'/%3E%3Cellipse cx='32' cy='14' rx='13' ry='4' fill='none' stroke='%23e2a52c' stroke-width='4'/%3E%3Ctext x='32' y='52' font-family='Arial Black,Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23f8f3e6'%3E25%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=20261210d">
+  <link rel="stylesheet" href="css/style.css?v=20261208n">
   <link rel="stylesheet" href="css/prepagina.css?v=20261208n">
   <link rel="stylesheet" href="css/recorrido.css?v=20261208n">
   <link rel="preload" as="image" href="img/sedes/paramo-exterior.webp">
@@ -171,7 +171,7 @@
             <p class="pase-nombre">Suscriptor/a de Limbo S.L.</p>
             <ul class="pase-lista">
               <li><b>El Boletín Interno</b> en tu correo: capítulos y clips nuevos, personajes aprobados por Dirección y novedades de la tienda.</li>
-              <li><b>Cada entrada del Diario</b> en tu correo: cómo se hace la serie, lo que sale bien, lo que sale fatal.</li>
+              <li><b>El Diario de producción</b> completo: cómo se hace la serie, lo que sale bien, lo que sale fatal.</li>
               <li><b>Contenido extra</b> que no sale en redes.</li>
               <li><b>Más papeletas</b> para salir en la serie.</li>
             </ul>
@@ -183,7 +183,6 @@
       <div class="tablon">
         <p class="tablon-tit">Tablón del Diario</p>
         <div class="entradas" id="entradas"></div>
-        <p class="tablon-mas"><a class="btn tinta" href="diario.html">Abrir el blog: Diario y Archivo →</a></p>
       </div>
       <p class="baja">Cuando estés suscrito, podrás darte de baja cuando quieras desde el enlace del final de cada boletín o escribiendo «BAJA» a <a href="mailto:info@limbosl.com?subject=BAJA">info@limbosl.com</a>.</p>
     </div>
@@ -287,7 +286,15 @@
   </div>
 </dialog>
 
-
+<dialog id="dlg-blog" aria-labelledby="blog-tit">
+  <div class="panel lector">
+    <button class="cerrar" id="blog-cerrar" type="button">Cerrar</button>
+    <span class="entrada-tag" id="blog-tag"></span>
+    <h3 id="blog-tit"></h3>
+    <p class="entrada-fecha" id="blog-meta"></p>
+    <div class="lector-cuerpo" id="blog-cuerpo"></div>
+  </div>
+</dialog>
 
 <footer class="pie">
   <div class="wrap">
@@ -303,8 +310,7 @@
         <li><a href="#plantilla">El equipo</a></li>
         <li><a href="#tienda">Tienda</a></li>
         <li><a href="#visitanos">Visítanos</a></li>
-        <li><a href="#boletin">Boletín y pase de empleado</a></li>
-        <li><a href="diario.html">El tablón: Diario y Archivo</a></li>
+        <li><a href="#boletin">Boletín y Diario de producción</a></li>
         <li><a href="#colaboraciones">Colaboraciones</a></li>
         <li><a href="#contacto">Atención al Cliente</a></li>
         <li><a href="#inicio" data-volver-fichar>Volver a fichar ⏏</a></li>
@@ -323,9 +329,8 @@
   </div>
 </footer>
 
-<script src="js/datos.js?v=20261210d"></script>
-<script src="js/diario-datos.js?v=20261210d"></script>
-<script src="js/main.js?v=20261210d"></script>
+<script src="js/datos.js?v=20261208n"></script>
+<script src="js/main.js?v=20261208n"></script>
 <script src="js/juego.js?v=20261208n"></script>
 <script src="js/arcade.js?v=20261208n"></script>
 <script src="js/recorrido.js?v=20261208n"></script>
