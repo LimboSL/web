@@ -23,7 +23,7 @@
 
 const AFILIADOS = {
   higgsfield: { nombre: "Higgsfield", url: "", web: "https://higgsfield.ai", para: "Donde generamos todas las imágenes y los vídeos de la serie.", etiqueta: "Imagen y vídeo con IA" },
-  metricool: { nombre: "Metricool", url: "", web: "https://metricool.com/es/", para: "Para ver qué vídeos funcionan y cuáles no: de ahí salen los números del Diario.", etiqueta: "Estadísticas de redes" },
+  metricool: { nombre: "Metricool", url: "https://i.mtr.cool/limbosl", web: "https://metricool.com/es/", para: "Para ver qué vídeos funcionan y cuáles no: de ahí salen los números del Diario.", etiqueta: "Estadísticas de redes" },
   brevo: { nombre: "Brevo", url: "", web: "https://www.brevo.com/es/", para: "Con lo que enviamos el boletín por correo. Tiene plan gratis.", etiqueta: "Boletín por correo" }
 };
 
