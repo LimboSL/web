@@ -22,10 +22,23 @@
    y el aviso de afiliado (es obligatorio indicar que es publicidad). */
 
 const AFILIADOS = {
-  higgsfield: { nombre: "Higgsfield", url: "", para: "Donde generamos todas las imágenes y los vídeos de la serie." },
-  metricool: { nombre: "Metricool", url: "", para: "Para ver qué vídeos funcionan y cuáles no: de ahí salen los números del Diario." },
-  brevo: { nombre: "Brevo", url: "", para: "Con lo que enviamos el boletín por correo." }
+  higgsfield: { nombre: "Higgsfield", url: "", web: "https://higgsfield.ai", para: "Donde generamos todas las imágenes y los vídeos de la serie.", etiqueta: "Imagen y vídeo con IA" },
+  metricool: { nombre: "Metricool", url: "", web: "https://metricool.com/es/", para: "Para ver qué vídeos funcionan y cuáles no: de ahí salen los números del Diario.", etiqueta: "Estadísticas de redes" },
+  brevo: { nombre: "Brevo", url: "", web: "https://www.brevo.com/es/", para: "Con lo que enviamos el boletín por correo. Tiene plan gratis.", etiqueta: "Boletín por correo" }
 };
+
+/* Otras herramientas que usamos, sin comisión (salen porque es verdad). gratis: true = se pueden usar gratis. */
+const GRATIS = {
+  claude: { nombre: "Claude", web: "https://claude.ai", para: "Con quien escribimos guiones, prompts y montamos los vídeos.", etiqueta: "Guion y montaje" },
+  gemini: { gratis: true, nombre: "Gemini", web: "https://gemini.google.com", para: "Para algunas imágenes sueltas, como el christmas y la foto de grupo.", etiqueta: "Imágenes sueltas" },
+  ffmpeg: { gratis: true, nombre: "ffmpeg", web: "https://ffmpeg.org", para: "Para recortar, montar y pasar los vídeos a vertical. Gratis y sin marca de agua.", etiqueta: "Montaje" },
+  opencv: { gratis: true, nombre: "OpenCV", web: "https://opencv.org", para: "Para que el recorte vertical siga las caras.", etiqueta: "Seguir caras" },
+  blender: { gratis: true, nombre: "Blender", web: "https://www.blender.org", para: "Donde intentamos animar a mano. De momento, nos gana.", etiqueta: "Animación 3D" }
+};
+
+/* APOYO: si algún día abrimos Ko-fi (o similar), pega aquí el enlace y aparece el botón de «Invítanos a un café».
+   Vacío = no sale. */
+const APOYO = { kofi: "" };
 
 const SECCIONES = {
   bienvenida: "Bienvenida",
@@ -176,7 +189,12 @@ const DIARIO = [
   "pista": {
    "objeto": "Una hoja de calendario arrancada",
    "texto": "Lunes 25. Por detrás, a boli: «Esta ya la arranqué ayer.»"
-  }
+  },
+  "herramientas": [
+   "higgsfield",
+   "claude",
+   "brevo"
+  ]
  },
  {
   "id": "conoceme",
@@ -293,7 +311,8 @@ const DIARIO = [
   "portadaPos": "center 25%",
   "entradilla": "Escribimos «Encarna» y el vídeo dijo «Encarime». Si haces vídeos con IA en español, te va a pasar. Esto es lo que a nosotras nos funciona, con los prompts tal cual.",
   "herramientas": [
-   "higgsfield"
+   "higgsfield",
+   "claude"
   ],
   "cuerpo": [
    {
@@ -386,7 +405,8 @@ const DIARIO = [
   "portada": "../img/diario/portada-como-caras.webp",
   "entradilla": "El mayor problema de hacer una serie con IA no es que salga feo. Es que en cada vídeo sale otra persona. Así mantenemos a más de treinta personajes iguales de un clip a otro.",
   "herramientas": [
-   "higgsfield"
+   "higgsfield",
+   "gemini"
   ],
   "cuerpo": [
    {
@@ -535,7 +555,11 @@ const DIARIO = [
   "pista": {
    "objeto": "Kiko, asomado al borde del encuadre",
    "texto": "Estaba fuera del recorte, escuchando. Dice que desde la estantería se oye todo."
-  }
+  },
+  "herramientas": [
+   "ffmpeg",
+   "opencv"
+  ]
  },
  {
   "id": "hate-en-redes",
@@ -597,6 +621,9 @@ const DIARIO = [
    {
     "pregunta": "¿Cómo lo lleváis vosotros cuando os escriben algo feo?"
    }
+  ],
+  "herramientas": [
+   "metricool"
   ]
  },
  {
@@ -813,6 +840,9 @@ const DIARIO = [
    {
     "pregunta": "Si algún vídeo nuestro os ha gustado, mandádselo a alguien. Para una serie pequeña, eso lo cambia todo."
    }
+  ],
+  "herramientas": [
+   "metricool"
   ]
  },
  {
@@ -853,7 +883,10 @@ const DIARIO = [
   "pista": {
    "objeto": "Una partitura con una nota a lápiz",
    "texto": "«Ensayo general: el martes.» Nadie en la oficina recuerda ningún martes."
-  }
+  },
+  "herramientas": [
+   "higgsfield"
+  ]
  },
  {
   "id": "lunes-25-original",
@@ -891,7 +924,11 @@ const DIARIO = [
   "pista": {
    "objeto": "El reloj de la entrada",
    "texto": "Marca las 13:59. Lleva así desde que alguien recuerda. Apúntate la hora: hay un cajón en el Archivo que la está esperando."
-  }
+  },
+  "herramientas": [
+   "higgsfield",
+   "ffmpeg"
+  ]
  },
  {
   "id": "asi-eran-antes",
@@ -1082,6 +1119,10 @@ const DIARIO = [
    {
     "pregunta": "¿Sabéis animar en 3D? Os leemos en Atención al Cliente."
    }
+  ],
+  "herramientas": [
+   "blender",
+   "higgsfield"
   ]
  },
  {

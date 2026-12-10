@@ -65,12 +65,27 @@
     if (b.datos) return `<div class="datos-reales"><table><tbody>${b.datos.map((f) => `<tr><th scope="row">${esc(f[0])}</th><td class="num">${esc(f[1])}</td><td>${esc(f[2] || "")}</td></tr>`).join("")}</tbody></table><p class="fuente">${esc(b.fuente || "")}</p></div>`;
     return "";
   }
+  const herr = (k) => (AFILIADOS[k] ? { ...AFILIADOS[k], afi: true } : GRATIS[k] ? { ...GRATIS[k], afi: false } : null);
+  const enlace = (h) => h.afi && h.url ? `<a href="${h.url}" target="_blank" rel="sponsored noopener">${esc(h.nombre)} ↗</a>`
+    : h.web ? `<a href="${h.web}" target="_blank" rel="noopener">${esc(h.nombre)} ↗</a>` : `<b>${esc(h.nombre)}</b>`;
+  const AVISO = "Los enlaces marcados como «Afiliado» nos dan una pequeña comisión si te das de alta desde ellos, sin que a ti te cueste más. Así el blog sigue siendo gratis y sin anuncios. Solo ponemos herramientas que usamos de verdad.";
   function herramientas(d) {
-    const lista = (d.herramientas || []).map((k) => AFILIADOS[k]).filter(Boolean);
+    const lista = (d.herramientas || []).map(herr).filter(Boolean);
     if (!lista.length) return "";
-    const hayEnlace = lista.some((h) => h.url);
-    return `<aside class="con-que"><p class="con-que-tit">Con qué lo hicimos</p><ul>${lista.map((h) => `<li>${h.url ? `<a href="${h.url}" target="_blank" rel="sponsored noopener">${esc(h.nombre)} ↗</a>` : `<b>${esc(h.nombre)}</b>`}<span>${esc(h.para)}</span></li>`).join("")}</ul>${hayEnlace ? `<p class="aviso-afiliado">Enlaces de afiliado: si te das de alta desde aquí, nos llevamos una pequeña comisión y a ti no te cuesta más. Así el blog sigue siendo gratis y sin anuncios.</p>` : ""}</aside>`;
+    const hayAfi = lista.some((h) => h.afi && h.url);
+    return `<aside class="con-que"><p class="con-que-tit">🧰 Con qué lo hicimos</p><ul>${lista.map((h) => `<li><span class="con-que-nom">${enlace(h)}${h.afi && h.url ? `<i class="marca-afi">Afiliado</i>` : h.gratis ? `<i class="marca-gratis">Gratis</i>` : ""}</span><span>${esc(h.para)}</span></li>`).join("")}</ul>${hayAfi ? `<p class="aviso-afiliado">${AVISO}</p>` : ""}</aside>`;
   }
+  function caja() {
+    const todas = [...Object.keys(AFILIADOS), ...Object.keys(GRATIS)].map(herr);
+    const hayAfi = todas.some((h) => h.afi && h.url);
+    return `<section class="caja" aria-labelledby="caja-tit">
+      <div class="caja-cab"><h2 id="caja-tit">🧰 La caja de herramientas</h2><p>Todo lo que usamos para hacer Limbo S.L. Sin trampa: si no lo usamos, no sale aquí.</p></div>
+      <div class="caja-fila">${todas.map((h) => `<div class="herr${h.afi ? " es-afi" : ""}"><span class="herr-etq">${esc(h.etiqueta)}</span><b>${esc(h.nombre)}</b><p>${esc(h.para)}</p><span class="herr-pie">${h.afi && h.url ? `<a class="btn-herr" href="${h.url}" target="_blank" rel="sponsored noopener">Probarlo ↗</a><i class="marca-afi">Afiliado</i>` : `<a class="btn-herr" href="${h.web}" target="_blank" rel="noopener">Ver ↗</a>${h.gratis ? `<i class="marca-gratis">Gratis</i>` : ""}`}</span></div>`).join("")}</div>
+      ${hayAfi ? `<p class="aviso-afiliado">${AVISO}</p>` : ""}
+      ${cafe()}
+    </section>`;
+  }
+  const cafe = () => APOYO.kofi ? `<a class="btn-cafe" href="${APOYO.kofi}" target="_blank" rel="noopener">☕ Invita a Nimbo a un café</a>` : "";
   function pista(d) {
     if (!d.pista) return "";
     const ya = encontradas.has(d.id);
@@ -85,7 +100,7 @@
       + `<div class="fin-entrada">
           <button type="button" class="btn-compartir" data-compartir="${d.id}">Compartir esta entrada</button>
           <a class="fin-boletin" href="../index.html#pase"><b>¿Te ha servido?</b> Apúntate al boletín y te llega la siguiente al correo. Gratis.</a>
-        </div>
+        </div>${cafe()}
         <button type="button" class="siguiente" data-ir="${sig.id}"><span>Lo siguiente en el tablón →</span><b>${esc(sig.titulo)}</b><small>${esc(sig.entradilla)}</small></button>`;
   }
 
@@ -121,7 +136,7 @@
     const lista = orden.filter((d) => filtro === "todo" || d.seccion === filtro);
     const hechas = lista.filter((d) => d.publicada && d.cuerpo), pronto = lista.filter((d) => !d.publicada);
     const fij = hechas.filter((d) => d.fijada), resto = hechas.filter((d) => !d.fijada);
-    $("#fijada").innerHTML = fij.map(post).join("");
+    $("#fijada").innerHTML = fij.map(post).join("") + (filtro === "todo" || filtro === "como" ? caja() : "");
     $("#lista-diario").innerHTML = resto.map(post).join("");
     $("#tintero").innerHTML = pronto.length ? `<h2 class="tit-tintero">Próximamente en el tablón</h2><div class="tintero-fila">${pronto.map(tintero).join("")}</div>` : "";
   }
