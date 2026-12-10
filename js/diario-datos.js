@@ -19,7 +19,7 @@
    y el aviso de afiliado (es obligatorio indicar que es publicidad). */
 
 const AFILIADOS = {
-  higgsfield: { nombre: "Higgsfield", url: "", para: "Donde generamos todas las imágenes y los vídeos de la serie (GPT Image y Seedance)." },
+  higgsfield: { nombre: "Higgsfield", url: "", para: "Donde generamos todas las imágenes y los vídeos de la serie." },
   metricool: { nombre: "Metricool", url: "", para: "Para ver qué vídeos funcionan y cuáles no: de ahí salen los números del Diario." },
   brevo: { nombre: "Brevo", url: "", para: "Con lo que enviamos el boletín por correo." }
 };
@@ -110,7 +110,7 @@ const DIARIO = [
     cuerpo: [
       { video: { src: "../video/toma-encarime.mp4", poster: "../img/diario/toma-encarime.webp", pie: "La toma, tal cual salió." } },
       { p: "Encarna tenía que presentarse. Una frase, su nombre y poco más. La inteligencia artificial decidió que se llamaba «Encarime» y, ya puestos, que no hacía falta mover los labios para decirlo." },
-      { p: "No es mala suerte. A Seedance, el programa con el que animamos los planos, se le atragantan los nombres propios: a Inma la llamaba «Ineta». Y cuanto más corto el nombre, peor." },
+      { p: "No es mala suerte. A la inteligencia artificial con la que animamos los planos se le atragantan los nombres propios: a Inma la llamaba «Ineta». Y cuanto más corto el nombre, peor." },
       { h: "Lo que cambiamos" },
       { p: "Desde esta toma, en los guiones nadie dice su propio nombre si no hace falta. Os habréis fijado: en Suministros Limbo casi nadie se presenta. Ahora ya sabéis por qué." },
       { p: "La repetimos, claro. La buena salió en redes. Esta se queda aquí." },
