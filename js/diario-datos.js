@@ -16,7 +16,6 @@ const SECCIONES = {
   bienvenida: "Bienvenida",
   antes: "Antes y después",
   toma: "La toma falsa",
-  cuesta: "Cuánto cuesta",
   votad: "Lo decidís vosotros",
   teorias: "Teorías de la semana",
   nimbo: "Diario de Nimbo"
@@ -112,7 +111,6 @@ const DIARIO = [
       { pregunta: "¿Sobre qué queréis que escribamos? Contádnoslo desde Atención al Cliente." }
     ]
   },
-  { id: "cuanto-cuesta-un-clip", publicada: false, seccion: "cuesta", titulo: "Cuánto cuesta un clip de 15 segundos", entradilla: "Créditos, intentos y horas reales. Spoiler: más de lo que parece." },
   { id: "teorias", publicada: false, seccion: "teorias", titulo: "Vuestras teorías", entradilla: "Las mejores teorías que dejáis en los comentarios. No vamos a confirmar ninguna. Ni a desmentirla." },
   { id: "lo-decidis-vosotros", publicada: false, seccion: "votad", titulo: "Lo decidís vosotros", entradilla: "Una votación que cambia algo de verdad en la serie. Los del pase votáis primero." },
   { id: "conoceme", publicada: false, seccion: "nimbo", titulo: "Conóceme", entradilla: "Quién hay debajo de la nube gris: de dónde sale Limbo, los días buenos, los malos y lo que me está enseñando hacer una serie." },
