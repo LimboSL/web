@@ -186,7 +186,7 @@ const DIARIO = [
      "nombre": "Yolanda",
      "inspira": "Yolanda Ramos",
      "frase": "Inmaculado estás tú desde que naciste.",
-     "texto": "No necesita levantar la voz: le basta una frase y un muslo de pollo. El que se cruza con ella sale retratado."
+     "texto": "No necesita levantar la voz: le basta una frase, dicha sin mirarte. El que se cruza con ella sale retratado."
     }
    },
    {

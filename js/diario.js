@@ -114,6 +114,17 @@
     $("#lista-archivo").innerHTML = ARCHIVO.map((a) => documento(a, true)).join("");
   }
 
+  /* ---------- Visor: al pulsar una foto del texto, se amplía ---------- */
+  const visor = $("#visor");
+  document.addEventListener("click", (e) => {
+    const img = e.target.closest(".cuerpo img");
+    if (!img) return;
+    $("#visor-img").src = img.src; $("#visor-img").alt = img.alt;
+    $("#visor-pie").textContent = img.closest("figure")?.querySelector("figcaption")?.textContent || img.alt || "";
+    visor.showModal ? visor.showModal() : visor.setAttribute("open", "");
+  });
+  visor.addEventListener("click", () => visor.close ? visor.close() : visor.removeAttribute("open"));
+
   /* ---------- Direcciones: #entrada, #archivo, #doc-... ---------- */
   function ruta() {
     const h = decodeURIComponent(location.hash.slice(1));
