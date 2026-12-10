@@ -105,6 +105,7 @@ const DIARIO = [
     titulo: "Encarna se olvida de su nombre",
     autoria: "Nimbo y Claude",
     portada: "../img/diario/toma-encarime.webp",
+    portadaPos: "center 42%",
     entradilla: "Se presenta como «Encarime». Y, ya puestos, no mueve los labios. Qué le pedimos, qué salió y qué cambiamos desde entonces.",
     herramientas: ["higgsfield"],
     cuerpo: [

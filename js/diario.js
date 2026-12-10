@@ -22,16 +22,27 @@
   }
   $("#chips").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (!b) return; filtro = b.dataset.s; pintaChips(); pintaDiario(); });
 
+  /* Cada entrada sale breve (portada + entradilla) y se despliega con "Leer más" sin cambiar de página */
   function entradaEntera(d) {
+    const portada = d.portada ? `<img class="portada-entrada" src="${d.portada}" alt="" loading="lazy"${d.portadaPos ? ` style="object-position:${d.portadaPos}"` : ""}>` : "";
     return `<article class="lectura" id="${d.id}">
       <span class="entrada-tag">${esc(SECCIONES[d.seccion] || "")}</span>
       <h2 class="tit-entrada">${esc(d.titulo)}</h2>
       <p class="entrada-fecha">${esc(fecha(d.fecha))} · ${esc(d.autoria)}</p>
+      ${portada}
       <p class="entradilla">${esc(d.entradilla)}</p>
-      <div class="cuerpo">${(d.cuerpo || []).map(bloque).join("")}</div>
-      ${herramientas(d)}
+      <div class="cuerpo" id="cuerpo-${d.id}" hidden>${(d.cuerpo || []).map(bloque).join("")}${herramientas(d)}</div>
+      <button class="btn leer-mas" type="button" aria-expanded="false" aria-controls="cuerpo-${d.id}" data-abrir="${d.id}">Leer más ↓</button>
     </article>`;
   }
+  function despliega(id, abrir) {
+    const c = document.getElementById("cuerpo-" + id), b = document.querySelector(`[data-abrir="${id}"]`);
+    if (!c || !b) return;
+    const abierto = abrir ?? c.hidden;
+    c.hidden = !abierto; b.setAttribute("aria-expanded", abierto); b.textContent = abierto ? "Leer menos ↑" : "Leer más ↓";
+    if (!abierto) document.getElementById(id).scrollIntoView({ block: "start" });
+  }
+  $("#lista-diario").addEventListener("click", (e) => { const b = e.target.closest("[data-abrir]"); if (b) despliega(b.dataset.abrir); });
   function tintero(d) {
     return `<article class="nota-corcho tintero"><span class="entrada-tag">${esc(SECCIONES[d.seccion] || "")}</span><h3>${esc(d.titulo)}</h3><p>${esc(d.entradilla)}</p><span class="sello">En el tintero</span></article>`;
   }
@@ -92,7 +103,7 @@
     pestana("diario");
     if (h && filtro !== "todo") { filtro = "todo"; pintaChips(); pintaDiario(); }
     const el = h && document.getElementById(h);
-    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
+    if (el) { despliega(h, true); requestAnimationFrame(() => el.scrollIntoView({ block: "start" })); }
   }
   window.addEventListener("hashchange", ruta);
 
