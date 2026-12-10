@@ -55,6 +55,19 @@
 
   /* ---------- Archivo ---------- */
   function documento(a, entero) {
+    if (a.publicada && a.formato === "nota") return `<article class="nota-secreta" id="doc-${a.id}">
+      <span class="memo-tipo">${esc(a.tipo)}</span>
+      <p class="nota-donde">${esc(a.encontrada)}</p>
+      <div class="nota-papel">${a.texto.map((t) => `<p>${esc(t)}</p>`).join("")}<p class="nota-firma">${esc(a.firma)}</p></div>
+      <p class="nota-obs">${esc(a.observaciones)}</p>
+    </article>`;
+    if (a.publicada && a.formato === "menu") return `<article class="menu-pizarra" id="doc-${a.id}">
+      <span class="memo-tipo">${esc(a.tipo)}</span>
+      <p class="menu-casa">${esc(a.titulo)}</p>
+      <ul class="menu-dias">${a.dias.map(([d, pl, po]) => `<li><b>${esc(d)}</b><span>${esc(pl)}</span><i>Postre: ${esc(po)}</i></li>`).join("")}</ul>
+      <ul class="menu-notas">${a.notas.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
+      <p class="menu-firma">${esc(a.de)}</p>
+    </article>`;
     if (!a.publicada) return `<article class="carpeta tintero"><span class="etiqueta-doc">${esc(a.tipo)}</span><h3>${esc(a.titulo)}</h3><p>${esc(a.entradilla)}</p><span class="sello">En trámite</span></article>`;
     return `<article class="memo${entero ? " entero" : ""}" id="doc-${a.id}">
       <div class="memo-cab">
@@ -81,6 +94,7 @@
   function bloque(b) {
     if (b.p) return `<p>${esc(b.p)}</p>`;
     if (b.h) return `<h2>${esc(b.h)}</h2>`;
+    if (b.cita) return `<blockquote class="cita">«${esc(b.cita)}»</blockquote>`;
     if (b.pregunta) return `<p class="pregunta">${esc(b.pregunta)}</p>`;
     if (b.par) {
       const fig = (x, cls, rot) => `<figure class="${cls}"><img src="${x.img}" alt="${esc(x.pie)}" loading="lazy"><figcaption><b>${rot}</b>${esc(x.pie)}</figcaption></figure>`;

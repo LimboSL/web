@@ -36,8 +36,8 @@
 @media (min-width: 900px) { .corcho .nota-corcho:first-child { grid-column: span 2; } .corcho .nota-corcho:first-child h3 { font-size: clamp(30px, 3.4vw, 42px); } }
 
 /* Archivo */
-.archivador { display: grid; gap: 30px; }
-@media (min-width: 900px) { .archivador { grid-template-columns: 1.5fr 1fr; align-items: start; } .archivador .memo { grid-row: span 3; } }
+.archivador > * { break-inside: avoid; margin-bottom: 30px; }
+@media (min-width: 900px) { .archivador { columns: 2; column-gap: 34px; } }
 .memo { position: relative; background: #fffdf6; padding: clamp(22px, 4vw, 40px); box-shadow: 5px 7px 0 rgba(28,38,64,.4); border-top: 10px solid var(--tinta); transform: rotate(-.4deg); font-family: var(--maquina); font-size: 16px; line-height: 1.6; }
 .memo-cab { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--tinta); padding-bottom: 10px; margin-bottom: 14px; }
 .memo-tipo { font: 800 clamp(18px, 2.6vw, 24px) var(--display); }
@@ -51,7 +51,7 @@
 .memo-sello { position: absolute; right: clamp(14px, 3vw, 30px); bottom: clamp(18px, 3vw, 30px); transform: rotate(-9deg); font-size: 12px; }
 .postit { position: absolute; top: -18px; right: -6px; width: 150px; background: #fbe68a; padding: 16px 12px 12px; font: 700 15px/1.3 var(--maquina); transform: rotate(5deg); box-shadow: 3px 4px 0 rgba(28,38,64,.3); }
 @media (max-width: 560px) { .memo { font-size: 15px; } .postit { position: relative; top: auto; right: auto; margin: 18px 0 0 auto; } .memo-firma { margin-right: 0; } .memo-sello { position: static; display: inline-block; margin-top: 14px; } }
-.carpeta { position: relative; display: grid; gap: 8px; background: var(--carpeta); padding: 34px 20px 22px; border-radius: 0 10px 10px 10px; box-shadow: 4px 6px 0 rgba(28,38,64,.35); margin-top: 18px; }
+.carpeta { position: relative; display: grid; margin-top: 18px; gap: 8px; background: var(--carpeta); padding: 34px 20px 22px; border-radius: 0 10px 10px 10px; box-shadow: 4px 6px 0 rgba(28,38,64,.35); margin-top: 18px; }
 .carpeta::before { content: ""; position: absolute; top: -18px; left: 0; width: 42%; height: 20px; background: var(--carpeta); border-radius: 10px 10px 0 0; }
 .carpeta h3 { font-size: 22px; }
 .carpeta .sello { justify-self: start; font-size: 13px; margin-top: 6px; }
@@ -111,3 +111,18 @@
 .portada-entrada { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: center top; border: 3px solid var(--tinta); }
 .lectura .leer-mas { justify-self: start; }
 .lectura .cuerpo[hidden] { display: none !important; }
+.cita { margin: 0; padding: 14px 18px; border-left: 6px solid var(--neon); background: #fff; font: 700 clamp(18px, 2.4vw, 21px)/1.4 var(--body); }
+.nota-secreta { position: relative; display: grid; gap: 12px; background: #ffd3d7; padding: clamp(20px, 4vw, 32px); box-shadow: 5px 7px 0 rgba(28,38,64,.4); transform: rotate(.6deg); }
+.nota-donde { font: 14px var(--maquina); color: var(--gris); }
+.nota-papel { background: #fffdf6; padding: 20px 22px; transform: rotate(-1.4deg); box-shadow: 2px 3px 0 rgba(28,38,64,.25); display: grid; gap: 10px; font: italic 600 18px/1.55 Georgia, "Times New Roman", serif; background-image: repeating-linear-gradient(transparent 0 27px, rgba(28,38,64,.12) 27px 28px); }
+.nota-firma { text-align: right; }
+.nota-obs { font: 14px var(--maquina); border-top: 1px dashed var(--gris); padding-top: 10px; }
+.menu-pizarra { display: grid; gap: 12px; background: #2f3b33; color: #f3efe4; padding: clamp(20px, 4vw, 32px); border: 10px solid #8a6a45; border-radius: 8px; box-shadow: 5px 7px 0 rgba(28,38,64,.45); transform: rotate(-.5deg); }
+.menu-pizarra .memo-tipo { color: #fbe68a; }
+.menu-casa { font: 14px var(--maquina); color: #cfd8cc; letter-spacing: .06em; }
+.menu-dias { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.menu-dias li { display: grid; gap: 2px; border-bottom: 1px dashed rgba(243,239,228,.3); padding-bottom: 8px; }
+.menu-dias b { font: 800 18px var(--display); color: #fbe68a; }
+.menu-dias i { font-size: 15px; color: #cfd8cc; }
+.menu-notas { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: 15px; }
+.menu-firma { font: italic 600 16px Georgia, serif; text-align: right; }
