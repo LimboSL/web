@@ -269,6 +269,12 @@
       <span class="entrada-tag">${esc(SECCIONES[b.seccion] || "")}</span>
       <h3>${esc(b.titulo)}</h3>
       <p>${esc(b.entradilla)}</p>
+    </a>`).join("")
+    /* Cuarto pósit: el último papel del Archivo */
+    + ARCHIVO.filter((d) => d.publicada).slice(0, 1).map((d) => `<a class="entrada entrada-enlace" href="blog/#archivo" data-entrada="${d.id}">
+      <span class="entrada-tag">Del Archivo</span>
+      <h3>${esc(d.tipo)}: ${esc(d.titulo.toLowerCase())}</h3>
+      <p>Remedios ha colgado normas nuevas en el tablón. Léelas con atención.</p>
     </a>`).join("");
 
   /* Kiko espía */
