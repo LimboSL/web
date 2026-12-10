@@ -144,7 +144,7 @@ const DIARIO = [
   "entradilla": "Una contesta como Rajoy, otra se cree Carmen Lomana y otra no deja títere con cabeza. Estas son las mujeres de la oficina y de dónde salen.",
   "cuerpo": [
    {
-    "p": "En Suministros Limbo mandan ellas. Aunque ninguna lo diga en voz alta."
+    "p": "En Suministros Limbo mandan ellas. Aunque ninguna lo diga en voz alta. Aquí tenéis a cada una: de dónde sale, cómo era en las primeras pruebas y cómo es ahora."
    },
    {
     "ficha": {
@@ -152,7 +152,13 @@ const DIARIO = [
      "nombre": "Encarna",
      "inspira": "La manera de hablar de Mariano Rajoy",
      "frase": "Yo no digo lo que pienso. Porque si digo lo que pienso... pienso que lo he dicho. Y no lo digo.",
-     "texto": "Nunca responde a lo que le preguntan y tiene el bolso en el regazo desde las nueve. Se va a las dos en punto. El problema es que aquí nunca dan las dos."
+     "texto": "Nunca responde a lo que le preguntan y tiene el bolso en el regazo desde las nueve. Se va a las dos en punto. El problema es que aquí nunca dan las dos.",
+     "antes": [
+      {
+       "img": "../img/diario/encarna-antes.webp",
+       "pie": "Primera prueba"
+      }
+     ]
     }
    },
    {
@@ -161,7 +167,17 @@ const DIARIO = [
      "nombre": "Noelia",
      "inspira": "Metrika y Carmen Lomana",
      "frase": "¿Cómo voy a bajar yo la basura?",
-     "texto": "Muñeca de porcelana por fuera, alta sociedad por dentro. Llama «la boutique» a la ferretería. De la primera Noelia solo queda una cosa, y no es el peinado."
+     "texto": "Muñeca de porcelana por fuera, alta sociedad por dentro. Llama «la boutique» a la ferretería. De la primera Noelia solo queda una cosa, y no es el peinado.",
+     "antes": [
+      {
+       "img": "../img/diario/noelia-antes-1.webp",
+       "pie": "Prueba uno: la dulce"
+      },
+      {
+       "img": "../img/diario/noelia-antes-2.webp",
+       "pie": "Prueba dos: la gótica"
+      }
+     ]
     }
    },
    {
@@ -178,7 +194,17 @@ const DIARIO = [
      "img": "../img/plantilla/inma.webp",
      "nombre": "Inma",
      "frase": "El día que me toque, ni preaviso.",
-     "texto": "Vino del campo, estudió a base de esfuerzo y lleva una caña de azúcar en la solapa para que nadie lo olvide. Siempre dice que se va a ir. Nunca se va."
+     "texto": "Vino del campo, estudió a base de esfuerzo y lleva una caña de azúcar en la solapa para que nadie lo olvide. Empezó con sombrero; se lo quitamos y el broche dice más de ella que cualquier frase. Siempre dice que se va a ir. Nunca se va.",
+     "antes": [
+      {
+       "img": "../img/diario/inma-antes-1.webp",
+       "pie": "Prueba uno, con sombrero"
+      },
+      {
+       "img": "../img/diario/inma-antes-2.webp",
+       "pie": "Prueba dos"
+      }
+     ]
     }
    },
    {
@@ -186,7 +212,13 @@ const DIARIO = [
      "img": "../img/plantilla/remedios.webp",
      "nombre": "Remedios",
      "frase": "¿Estáis hablando de mí?",
-     "texto": "La más guapa de la oficina y la más amargada. Le tiembla un ojo cuando algo se le escapa. Y desde que llegó el nuevo del almacén, se arregla un poco más. Dice que es casualidad."
+     "texto": "La más guapa de la oficina y la más amargada. Le tiembla un ojo cuando algo se le escapa. Y desde que llegó el nuevo del almacén, se arregla un poco más. Dice que es casualidad.",
+     "antes": [
+      {
+       "img": "../img/diario/remedios-antes.webp",
+       "pie": "Primera prueba"
+      }
+     ]
     }
    },
    {
@@ -433,7 +465,7 @@ const DIARIO = [
    "higgsfield",
    "metricool"
   ],
-  "entradilla": "Las primeras versiones del equipo, antes de pasar por Recursos Inhumanos, y por qué estamos rehaciendo los primeros capítulos.",
+  "entradilla": "Las primeras versiones de Don Evaristo y Cayetano, y por qué estamos rehaciendo los primeros capítulos.",
   "cuerpo": [
    {
     "p": "Ningún personaje de Limbo salió bien a la primera. Cada uno lo describimos con palabras, la inteligencia artificial nos devuelve una imagen y casi nunca es la que teníamos en la cabeza. Repetimos, cambiamos una cosa, volvemos a repetir. Estas son algunas de las que se quedaron por el camino."
@@ -459,54 +491,6 @@ const DIARIO = [
     "p": "Le hemos quitado unos cuantos años de encima. Dentro de la oficina nadie lo ha comentado. Ahí nadie comenta nada."
    },
    {
-    "h": "Inma"
-   },
-   {
-    "par": {
-     "antes": [
-      {
-       "img": "../img/diario/inma-antes-1.webp",
-       "pie": "Prueba uno"
-      },
-      {
-       "img": "../img/diario/inma-antes-2.webp",
-       "pie": "Prueba dos"
-      }
-     ],
-     "ahora": {
-      "img": "../img/plantilla/inma.webp",
-      "pie": "La de ahora"
-     }
-    }
-   },
-   {
-    "p": "Inma empezó con sombrero. Se lo quitamos y le pusimos en la solapa una caña de azúcar pequeñita: viene del campo, estudió a base de esfuerzo y no deja que nadie lo olvide. Ese broche dice más de ella que cualquier frase."
-   },
-   {
-    "h": "Noelia"
-   },
-   {
-    "par": {
-     "antes": [
-      {
-       "img": "../img/diario/noelia-antes-1.webp",
-       "pie": "Prueba uno"
-      },
-      {
-       "img": "../img/diario/noelia-antes-2.webp",
-       "pie": "Prueba dos"
-      }
-     ],
-     "ahora": {
-      "img": "../img/plantilla/noelia.webp",
-      "pie": "La de ahora"
-     }
-    }
-   },
-   {
-    "p": "Es la que más ha cambiado. Primero fue una chica dulce que hablaba bajito. Luego, gótica. Ninguna de las dos tenía chispa. La de ahora es una muñeca pija que llama «la boutique» a la ferretería. De la Noelia de antes solo hemos guardado una cosa, y esa no la vamos a contar todavía."
-   },
-   {
     "h": "Cayetano y su peluquín"
    },
    {
@@ -525,6 +509,9 @@ const DIARIO = [
    },
    {
     "p": "Cayetano llegó sin peluquín. Cuando decidimos que el tupé tendría cara y opiniones propias, empezó lo difícil: la IA se empeñaba en dibujar una cabeza aparte en vez de un pelo con ojos. Hicimos pruebas de expresión hasta dar con él. Todas salían igual de sospechosas."
+   },
+   {
+    "p": "Las mujeres de la oficina tienen su propia entrada, con sus antes y después: «Las mujeres de Limbo»."
    },
    {
     "h": "Y por qué rehacemos los primeros capítulos"
@@ -554,7 +541,7 @@ const DIARIO = [
     "p": "Llamadlo crónica de un fracaso, si queréis. Nosotros lo llamamos el primer lunes."
    },
    {
-    "pregunta": "¿Qué versión de Noelia os quedabais? Contádnoslo en Atención al Cliente o en los comentarios de redes."
+    "pregunta": "¿Qué versión de Don Evaristo os quedabais? Contádnoslo en los comentarios de redes."
    }
   ]
  },

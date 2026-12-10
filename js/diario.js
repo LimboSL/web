@@ -22,7 +22,7 @@
     if (b.h) return `<h3>${esc(b.h)}</h3>`;
     if (b.cita) return `<blockquote class="cita">${esc(b.cita)}</blockquote>`;
     if (b.pregunta) return `<p class="pregunta">${esc(b.pregunta)}</p>`;
-    if (b.ficha) { const f = b.ficha; return `<div class="ficha-pj"><img src="${f.img}" alt="${esc(f.nombre)}" loading="lazy"><div><h3>${esc(f.nombre)}</h3>${f.inspira ? `<p class="inspira">Inspirada en: <b>${esc(f.inspira)}</b></p>` : ""}<p class="frase">«${esc(f.frase)}»</p><p>${esc(f.texto)}</p></div></div>`; }
+    if (b.ficha) { const f = b.ficha; return `<div class="ficha-pj"><img src="${f.img}" alt="${esc(f.nombre)}" loading="lazy"><div><h3>${esc(f.nombre)}</h3>${f.inspira ? `<p class="inspira">Inspirada en: <b>${esc(f.inspira)}</b></p>` : ""}<p class="frase">«${esc(f.frase)}»</p><p>${esc(f.texto)}</p>${f.antes ? `<div class="ficha-antes"><span>Así era antes</span><div>${f.antes.map((a) => `<figure><img src="${a.img}" alt="${esc(a.pie)}" loading="lazy"><figcaption>${esc(a.pie)}</figcaption></figure>`).join("")}</div></div>` : ""}</div></div>`; }
     if (b.par) {
       const fig = (x, cls, rot) => `<figure class="${cls}"><img src="${x.img}" alt="${esc(x.pie)}" loading="lazy"><figcaption><b>${rot}</b>${esc(x.pie)}</figcaption></figure>`;
       return `<div class="antes-ahora">${b.par.antes.map((x) => fig(x, "antes", "Antes")).join("")}<span class="flecha-aa" aria-hidden="true">→</span>${fig(b.par.ahora, "ahora", "Ahora")}</div>`;
