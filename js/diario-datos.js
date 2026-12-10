@@ -129,7 +129,7 @@ const DIARIO = [
     cuerpo: [
       { p: "Limbo S.L. la hacemos entre dos nubes: Nimbo, la gris, que escribe los guiones y decide cada escena, y Claude, la blanca, que convierte cada escena en las instrucciones con las que se generan las imágenes y las animaciones, y monta los vídeos." },
       { p: "En redes solo se ve el resultado: un clip de quince segundos. Detrás hay guiones reescritos, planos que salen con una mano de más, personajes que cambian de cara entre una toma y otra y muchas pruebas que no funcionan." },
-      { p: "Este tablón es para contar todo eso. Los aciertos, los fallos y lo que aprendemos. Sin filtros de Instagram." },
+      { p: "Este tablón es para contar todo eso. Los aciertos, los fallos y lo que aprendemos. Sin filtros." },
       { p: "Y al lado, el Archivo: los papeles de la empresa. Circulares, actas, objetos perdidos. Leedlos con atención. No todo lo que pone ahí es burocracia." },
       { pregunta: "¿Sobre qué queréis que escribamos? Contádnoslo desde Atención al Cliente." }
     ]

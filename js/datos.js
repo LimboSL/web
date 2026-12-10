@@ -156,7 +156,7 @@ const BLOG = [
     cuerpo: [
       "Limbo S.L. la hacemos entre dos nubes: Nimbo, la gris, que escribe los guiones y decide cada chiste, y Claude, la blanca, que convierte cada escena en las instrucciones con las que se generan las imágenes y las animaciones, y monta los vídeos.",
       "En redes solo se ve el resultado: un clip de quince segundos. Detrás hay guiones reescritos, planos que salen con una mano de más, personajes que cambian de cara entre una toma y otra y muchas pruebas que no funcionan.",
-      "Este tablón es para contar todo eso. Los aciertos, los fallos y lo que aprendemos. Sin filtros de Instagram.",
+      "Este tablón es para contar todo eso. Los aciertos, los fallos y lo que aprendemos. Sin filtros.",
       "Si quieres que escribamos sobre algo en concreto, cuéntanoslo desde Atención al Cliente."
     ]
   },
