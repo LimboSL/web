@@ -26,7 +26,6 @@
     const sec = `<span class="entrada-tag">${esc(SECCIONES[d.seccion] || "")}</span>`;
     if (!d.publicada) return `<article class="nota-corcho tintero">${sec}<h3>${esc(d.titulo)}</h3><p>${esc(d.entradilla)}</p><span class="sello">En el tintero</span></article>`;
     const img = d.portada ? `<img src="${d.portada}" alt="" loading="lazy">` : "";
-    if (!d.gratis) return `<article class="nota-corcho cerrada">${img}${sec}<h3>${esc(d.titulo)}</h3><p class="entrada-fecha">${esc(fecha(d.fecha))}</p><p>${esc(d.entradilla)}</p><a class="btn hueco" href="index.html#pase">🔒 Con el pase de empleado</a></article>`;
     return `<article class="nota-corcho">${img}${sec}<h3>${esc(d.titulo)}</h3><p class="entrada-fecha">${esc(fecha(d.fecha))} · ${esc(d.autoria)}</p><p>${esc(d.entradilla)}</p><a class="btn" href="#${d.id}">Leer</a></article>`;
   }
   function pintaDiario() {
@@ -67,8 +66,16 @@
       const fig = (x, cls, rot) => `<figure class="${cls}"><img src="${x.img}" alt="${esc(x.pie)}" loading="lazy"><figcaption><b>${rot}</b>${esc(x.pie)}</figcaption></figure>`;
       return `<div class="antes-ahora">${b.par.antes.map((x) => fig(x, "antes", "Antes")).join("")}<span class="flecha-aa" aria-hidden="true">→</span>${fig(b.par.ahora, "ahora", "Ahora")}</div>`;
     }
+    if (b.video) return `<figure class="video-diario"><video src="${b.video.src}" poster="${b.video.poster}" controls playsinline preload="none" controlslist="nodownload"></video><figcaption>${esc(b.video.pie || "")}</figcaption></figure>`;
     if (b.datos) return `<div class="datos-reales"><table><tbody>${b.datos.map((f) => `<tr><th scope="row">${esc(f[0])}</th><td class="num">${esc(f[1])}</td><td>${esc(f[2] || "")}</td></tr>`).join("")}</tbody></table><p class="fuente">${esc(b.fuente || "")}</p></div>`;
     return "";
+  }
+  /* "Con qué lo hicimos": enlaces de afiliado (solo los que tienen url) */
+  function herramientas(d) {
+    const lista = (d.herramientas || []).map((k) => AFILIADOS[k]).filter(Boolean);
+    if (!lista.length) return "";
+    const hayEnlace = lista.some((h) => h.url);
+    return `<aside class="con-que"><p class="con-que-tit">Con qué lo hicimos</p><ul>${lista.map((h) => `<li>${h.url ? `<a href="${h.url}" target="_blank" rel="sponsored noopener">${esc(h.nombre)} ↗</a>` : `<b>${esc(h.nombre)}</b>`}<span>${esc(h.para)}</span></li>`).join("")}</ul>${hayEnlace ? `<p class="aviso-afiliado">Enlaces de afiliado: si te das de alta desde aquí, nos llevamos una pequeña comisión y a ti no te cuesta más. Así el blog sigue siendo gratis y sin anuncios.</p>` : ""}</aside>`;
   }
   function abre(d) {
     paneles.diario.hidden = true; paneles.archivo.hidden = true;
@@ -80,6 +87,7 @@
       <p class="entrada-fecha">${esc(fecha(d.fecha))} · ${esc(d.autoria)}</p>
       <p class="entradilla">${esc(d.entradilla)}</p>
       <div class="cuerpo">${d.cuerpo.map(bloque).join("")}</div>
+      ${herramientas(d)}
       <a class="volver-lista abajo" href="#">← Todas las entradas</a>`;
     l.hidden = false;
     document.title = d.titulo + " · El tablón de Limbo S.L.";
@@ -90,7 +98,7 @@
   function ruta() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (h === "archivo" || h.startsWith("doc-")) { cierra(); pestana("archivo"); if (h.startsWith("doc-")) document.getElementById(h)?.scrollIntoView(); return; }
-    const d = DIARIO.find((x) => x.id === h && x.publicada && x.gratis && x.cuerpo);
+    const d = DIARIO.find((x) => x.id === h && x.publicada && x.cuerpo);
     if (d) { abre(d); return; }
     cierra(); pestana("diario");
   }

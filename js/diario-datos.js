@@ -6,11 +6,23 @@
    Campos de cada entrada:
      id: va en la dirección (diario.html#id). Sin espacios ni tildes.
      publicada: true = escrita; false = sale "En el tintero" con su entradilla.
-     gratis: true = la lee cualquiera; si no, sale con candado "Con el pase de empleado".
+     El blog es gratis: todas las entradas publicadas se leen sin pase.
+     herramientas: claves de AFILIADOS que salen al final de la entrada ("Con qué lo hicimos").
      fecha: AAAA-MM-DD.  seccion: una de SECCIONES.  cuerpo: lista de bloques:
        {p: "párrafo"}  {h: "subtítulo"}  {pregunta: "pregunta final para comentar"}
        {par: {antes: [{img, pie}], ahora: {img, pie}}}  (antes y después)
-       {datos: [[nombre, valor, nota]], fuente: "..."}  (tabla corta de números reales) */
+       {datos: [[nombre, valor, nota]], fuente: "..."}  (tabla corta de números reales)
+       {video: {src, poster, pie}}
+
+   AFILIADOS: herramientas que usamos de verdad. Si "url" está vacío, sale el nombre sin enlace.
+   Cuando tengas tu enlace de afiliado, pégalo en "url". Los enlaces llevan rel="sponsored"
+   y el aviso de afiliado (es obligatorio indicar que es publicidad). */
+
+const AFILIADOS = {
+  higgsfield: { nombre: "Higgsfield", url: "", para: "Donde generamos todas las imágenes y los vídeos de la serie (GPT Image y Seedance)." },
+  metricool: { nombre: "Metricool", url: "", para: "Para ver qué vídeos funcionan y cuáles no: de ahí salen los números del Diario." },
+  brevo: { nombre: "Brevo", url: "", para: "Con lo que enviamos el boletín por correo." }
+};
 
 const SECCIONES = {
   bienvenida: "Bienvenida",
@@ -57,6 +69,7 @@ const DIARIO = [
     titulo: "Así eran antes",
     autoria: "Nimbo y Claude",
     portada: "img/diario/portada-asi-eran-antes.webp",
+    herramientas: ["higgsfield", "metricool"],
     entradilla: "Las primeras versiones del equipo, antes de pasar por Recursos Inhumanos, y por qué estamos rehaciendo los primeros capítulos.",
     cuerpo: [
       { p: "Ningún personaje de Limbo salió bien a la primera. Cada uno lo describimos con palabras, la inteligencia artificial nos devuelve una imagen y casi nunca es la que teníamos en la cabeza. Repetimos, cambiamos una cosa, volvemos a repetir. Estas son algunas de las que se quedaron por el camino." },
@@ -86,13 +99,23 @@ const DIARIO = [
   {
     id: "toma-encarime",
     publicada: true,
-    gratis: false,
+    gratis: true,
     fecha: "2026-12-10",
     seccion: "toma",
     titulo: "Encarna se olvida de su nombre",
     autoria: "Nimbo y Claude",
     portada: "img/diario/toma-encarime.webp",
-    entradilla: "Se presenta como «Encarime». Y, ya puestos, no mueve los labios. Qué le pedimos, qué salió y qué cambiamos desde entonces."
+    entradilla: "Se presenta como «Encarime». Y, ya puestos, no mueve los labios. Qué le pedimos, qué salió y qué cambiamos desde entonces.",
+    herramientas: ["higgsfield"],
+    cuerpo: [
+      { video: { src: "video/toma-encarime.mp4", poster: "img/diario/toma-encarime.webp", pie: "La toma, tal cual salió." } },
+      { p: "Encarna tenía que presentarse. Una frase, su nombre y poco más. La inteligencia artificial decidió que se llamaba «Encarime» y, ya puestos, que no hacía falta mover los labios para decirlo." },
+      { p: "No es mala suerte. A Seedance, el programa con el que animamos los planos, se le atragantan los nombres propios: a Inma la llamaba «Ineta». Y cuanto más corto el nombre, peor." },
+      { h: "Lo que cambiamos" },
+      { p: "Desde esta toma, en los guiones nadie dice su propio nombre si no hace falta. Os habréis fijado: en Suministros Limbo casi nadie se presenta. Ahora ya sabéis por qué." },
+      { p: "La repetimos, claro. La buena salió en redes. Esta se queda aquí." },
+      { pregunta: "¿Cuál es el nombre más raro que os han puesto en el trabajo? Contádnoslo en los comentarios de redes." }
+    ]
   },
   {
     id: "abrimos-el-tablon",

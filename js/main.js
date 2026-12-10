@@ -265,17 +265,14 @@
   /* El tablón: las 3 últimas entradas del Diario (datos en diario-datos.js; páginas en diario.html) */
   const fechaBonita = (f) => new Date(f + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
   const ultimas = [...DIARIO].filter((b) => b.publicada).sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 3);
-  $("#entradas").innerHTML = ultimas.map((b) => {
-    const cerrada = !b.gratis;
-    return `<article class="entrada${cerrada ? " cerrada" : ""}">
+  $("#entradas").innerHTML = ultimas.map((b) => `<article class="entrada">
       <span class="entrada-tag">${esc(SECCIONES[b.seccion] || "")}</span>
       <h3>${esc(b.titulo)}</h3>
       <p class="entrada-fecha">${esc(fechaBonita(b.fecha))} · ${esc(b.autoria)}</p>
       <p>${esc(b.entradilla)}</p>
-      ${cerrada ? `<a class="btn hueco" href="#pase">🔒 Con el pase de empleado</a>`
-        : `<a class="btn" href="diario.html#${b.id}" data-entrada="${b.id}">Leer entrada</a>`}
-    </article>`;
-  }).join("");
+      <a class="btn" href="diario.html#${b.id}" data-entrada="${b.id}">Leer más</a>
+    </article>`
+  ).join("");
 
   /* Kiko espía */
   const kiko = $("#kiko"), boc = $("#kiko-boc"), cuerpo = $("#kiko-cuerpo");
