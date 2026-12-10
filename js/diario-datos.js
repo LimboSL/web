@@ -273,7 +273,7 @@ const DIARIO = [
     ]
   },
   {
-    id: "subidones-y-baneos",
+    id: "subidones-bajones-y-algun-baneo",
     publicada: true,
     fecha: "2026-12-10",
     seccion: "nimbo",

@@ -277,14 +277,11 @@
         : `<button class="btn" type="button" data-entrada="${i}">Leer entrada</button>`}
     </article>`;
   }).join("");
+  /* "Leer entrada" abre esa entrada en el blog (limbosl.com/blog) */
+  const slug = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   $("#entradas").addEventListener("click", (e) => {
     const b = e.target.closest("[data-entrada]"); if (!b) return;
-    const en = BLOG[+b.dataset.entrada];
-    $("#blog-tag").textContent = en.etiqueta;
-    $("#blog-tit").textContent = en.titulo;
-    $("#blog-meta").textContent = fechaBonita(en.fecha) + " · " + en.autoria;
-    $("#blog-cuerpo").innerHTML = en.cuerpo.map((p) => `<p>${esc(p)}</p>`).join("");
-    if (dlgB.showModal) dlgB.showModal(); else dlgB.setAttribute("open", "");
+    location.href = "blog/#" + slug(BLOG[+b.dataset.entrada].titulo);
   });
   $("#blog-cerrar").addEventListener("click", () => { dlgB.close ? dlgB.close() : dlgB.removeAttribute("open"); });
   dlgB.addEventListener("click", (e) => { if (e.target === dlgB) dlgB.close(); });
