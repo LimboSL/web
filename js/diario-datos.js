@@ -76,7 +76,7 @@ const ARCHIVO = [
       "Si lo adivinas, haz como que no."
     ],
     firma: "Alguien que llega antes que tú.",
-    observaciones: "Requisada por Recursos Inhumanos. Letra desconocida. Huele a perfume caro. Que conste que no es mía. Remedios."
+    observaciones: "Requisada por Encarna. Letra desconocida. Huele a perfume caro. Que conste que no es mía. Y si fuera mía, que no lo es, tampoco lo diría. Encarna."
   },
   {
     id: "menu-semanal",
