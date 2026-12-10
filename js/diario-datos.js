@@ -9,7 +9,7 @@
      El blog es gratis: todas las entradas publicadas se leen sin pase.
      herramientas: claves de AFILIADOS que salen al final de la entrada ("Con qué lo hicimos").
      fecha: AAAA-MM-DD.  seccion: una de SECCIONES.  cuerpo: lista de bloques:
-       {p: "párrafo"}  {h: "subtítulo"}  {pregunta: "pregunta final para comentar"}
+       {p: "párrafo"}  {h: "subtítulo"}  {comparar: {mal, bien}}  {pasos: [...]}  {truco}  {check: {tit, items}}  {pregunta: "pregunta final para comentar"}
        {par: {antes: [{img, pie}], ahora: {img, pie}}}  (antes y después)
        {datos: [[nombre, valor, nota]], fuente: "..."}  (tabla corta de números reales)
        {video: {src, poster, pie}}  {cita: "frase de un personaje"}
@@ -309,7 +309,7 @@ const DIARIO = [
   "titulo": "La IA llamó «Encarime» a Encarna: 5 trucos para que diga bien los nombres en español",
   "portada": "../img/diario/toma-encarime.webp",
   "portadaPos": "center 25%",
-  "entradilla": "Escribimos «Encarna» y el vídeo dijo «Encarime». Si haces vídeos con IA en español, te va a pasar. Esto es lo que a nosotras nos funciona, con los prompts tal cual.",
+  "entradilla": "Escribimos «Encarna» y el vídeo dijo «Encarime». Si haces vídeos con IA en español, te va a pasar. Estos son los cinco consejos que nos funcionan, para que los apliques a tus propios vídeos.",
   "herramientas": [
    "higgsfield",
    "claude"
@@ -329,12 +329,12 @@ const DIARIO = [
     "h": "1. El prompt en inglés, lo que dicen en español"
    },
    {
-    "p": "Describimos la escena en inglés, que es lo que mejor entiende la herramienta, y metemos los diálogos en español entre comillas. Y le decimos de dónde es el acento, porque si no, el español sale neutro o con acento latino."
+    "p": "Las herramientas de vídeo entienden mejor las instrucciones en inglés. Así que la descripción va en inglés y solo lo que dice el personaje va en español, entre comillas. Y di siempre de dónde es el acento: si no, el español sale neutro o mezclado."
    },
    {
-    "prompt": {
-     "tit": "Plantilla",
-     "texto": "Medium shot, static camera. Clear, natural lip sync: lips and jaw move visibly on every syllable while speaking, mouth closed when silent. Spanish from Spain.\n0-3 s: only the woman speaks, calm, in Spanish: \"Aquí se ficha, se calla y se cobra.\"\n3-5 s: silence, she stays still."
+    "comparar": {
+     "mal": "Una mujer en una oficina dice: Aquí se ficha, se calla y se cobra.",
+     "bien": "Describe la escena en inglés (plano, cámara, quién habla) y deja solo la frase en español, entre comillas. Añade de dónde es el acento: «Spanish from Spain», «Mexican Spanish»…"
     }
    },
    {
@@ -344,13 +344,13 @@ const DIARIO = [
     "p": "Si pones «Encarna dice…», la IA no sabe quién es Encarna y a veces hace hablar al de al lado. Funciona mucho mejor identificar a cada uno por la ropa y por dónde está."
    },
    {
-    "prompt": {
-     "tit": "Así lo escribimos de verdad (clip del cajón, episodio 1)",
-     "texto": "Medium shot, static camera, both characters in the center third. Identify them by clothing. 0-1 s: the pale, thin, bald older man with the white short-sleeved shirt and brown tie yanks the stuck second drawer open with a loud metal screech. 1-3 s: behind him, the thin woman with the tall bun, glasses and burgundy top jumps up from her chair and is the only one speaking, panicked, in Spanish: \"¡Ese cajón no!\""
+    "comparar": {
+     "mal": "Lucía le dice a Marcos que llega tarde.",
+     "bien": "La mujer del abrigo rojo, a la izquierda, es la única que habla. El hombre de la camisa azul, a la derecha, se queda callado."
     }
    },
    {
-    "truco": "Fíjate en «is the only one speaking». Sin esa frase, a veces hablan los dos a la vez o se cambian las voces."
+    "truco": "Di siempre quién es el único que habla en cada tramo. Si no lo dices, a veces hablan los dos a la vez o se intercambian las voces."
    },
    {
     "h": "3. El nombre, nunca al principio de la frase"
@@ -455,16 +455,19 @@ const DIARIO = [
     "h": "6. El mismo bloque al principio de cada prompt"
    },
    {
-    "p": "Este es el bloque que pegamos delante de cada vídeo de presentación. Así todos tienen la misma luz, el mismo estilo y las mismas normas."
+    "p": "Escribe un párrafo fijo que vaya delante de todos tus prompts, siempre igual. Así todos los vídeos comparten luz, estilo y normas. El nuestro tiene cinco partes, y el tuyo puede tener las mismas:"
    },
    {
-    "prompt": {
-     "tit": "Nuestro bloque común (cópialo y cámbialo a tu serie)",
-     "texto": "Stylized 3D animated feature-film look, soft cinematic lighting, vertical 9:16 composition with the character centered and the whole head and shoulders always inside the frame. The character must match the attached reference image exactly (face, outfit, colors, proportions, props). Clear, natural lip sync: lips and jaw move visibly on every syllable while speaking, mouth closed when silent. Spanish from Spain. No clocks visible in the frame. No subtitles, no on-screen text, no logos, no music. Only this one character in the frame."
-    }
+    "pasos": [
+     "Estilo: cómo se ve todo (3D, dibujo, realista) y qué luz hay.",
+     "Encuadre: en qué formato va (vertical, horizontal) y qué tiene que verse siempre entero, por ejemplo la cabeza.",
+     "Referencia: que el personaje sea idéntico a la imagen que adjuntas (cara, ropa, colores, objetos).",
+     "Voz: que mueva bien la boca y en qué idioma y acento habla.",
+     "Prohibiciones: lo que la IA hace mal y no quieres (textos en pantalla, logos, música, relojes…)."
+    ]
    },
    {
-    "truco": "«No clocks visible in the frame»: la IA dibuja fatal los relojes. Las agujas bailan y la hora cambia en mitad del plano. En una serie donde la hora importa, los relojes los ponemos nosotras en el montaje."
+    "truco": "Apunta en tu bloque fijo lo que la IA te dibuja mal. A nosotras nos destroza los relojes: las agujas bailan y la hora cambia en mitad del plano. Por eso nuestro bloque prohíbe relojes y los ponemos después, en el montaje. Mira tus tomas falsas: ahí está tu lista de prohibiciones."
    },
    {
     "check": {
@@ -495,7 +498,7 @@ const DIARIO = [
   "autoria": "Nimbo y Claude",
   "titulo": "De horizontal a vertical sin cortar cabezas (con el script gratis)",
   "portada": "../img/diario/portada-como-vertical.webp",
-  "entradilla": "Pides un vídeo vertical y te llega horizontal. Recortas por el centro y le cortas media cara al personaje. Así lo resolvemos gratis, con un script que puedes copiar.",
+  "entradilla": "Pides un vídeo vertical y te llega horizontal. Recortas por el centro y le cortas media cara al personaje. Así funciona el recorte que sigue las caras, con un script gratis para que lo adaptes a tus vídeos.",
   "cuerpo": [
    {
     "p": "Las redes viven en vertical. Pero muchas herramientas de vídeo con IA devuelven el clip en horizontal, en 16:9, aunque les pidas otra cosa."
