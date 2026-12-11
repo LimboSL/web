@@ -61,8 +61,16 @@
   });
 
   /* Capítulos */
+  const proximos = EPISODIOS.filter((e) => !e.youtube).length;
   $("#episodios").innerHTML = EPISODIOS.map((e) => {
     const listo = Boolean(e.youtube);
+    if (!listo) return `<article class="episodio proximo">
+      <div class="info">
+        <span class="num">Episodio ${String(e.n).padStart(2, "0")} · Próximamente</span>
+        <h3>${esc(e.titulo)}</h3>
+        <p class="resumen">${esc(e.resumen || "")}</p>
+      </div>
+    </article>`;
     return `<article class="episodio">
       <div class="pantalla" data-yt="${esc(e.youtube)}">
         <img src="img/oficina.webp" alt="" loading="lazy">
@@ -82,7 +90,7 @@
         </div>
       </div>
     </article>`;
-  }).join("");
+  }).join("") + (proximos ? `<p class="episodios-sub">Suscríbete en YouTube para ver cada uno el primero. <a href="${esc(CONFIG.youtube)}?sub_confirmation=1" target="_blank" rel="noopener">Suscribirme</a></p>` : "");
   // El vídeo solo se carga al pulsar (no instala cookies de YouTube antes)
   document.querySelectorAll(".pantalla button").forEach((b) => b.addEventListener("click", () => {
     const p = b.parentElement, id = p.dataset.yt;

@@ -140,6 +140,13 @@ p { margin: 0; }
 .episodio h3 { font-size: 26px; }
 .episodio .meta { font-size: 14px; color: var(--fluor); }
 .episodio .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.episodio.proximo { background: transparent; border: 2px dashed rgba(248,243,230,.25); }
+.episodio.proximo .info { padding: 14px 16px; gap: 4px; }
+.episodio.proximo h3 { font-size: 20px; }
+.episodio.proximo .resumen { font-size: 15px; opacity: .85; }
+@media (min-width: 700px) { .episodios { grid-template-columns: repeat(2, 1fr); } .episodio:not(.proximo) { grid-row: span 3; } }
+.episodios-sub { grid-column: 1 / -1; font-size: 15px; color: var(--fluor); }
+.episodios-sub a { color: var(--mostaza); font-weight: 700; }
 .episodio .acciones .btn { min-height: 42px; padding: 8px 16px; font-size: 14px; }
 .sello {
   font: 700 15px var(--maquina); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sello);
