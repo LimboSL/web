@@ -41,6 +41,14 @@
     return n;
   }
 
+  /* ---------- Dilemas: ¿qué habrías hecho tú? ---------- */
+  function resDilema(x, op) {
+    const elegida = op === "a" ? x.a : x.b, suya = x.eligio === "a" ? x.a : x.b;
+    return op === x.eligio
+      ? `Has elegido «${esc(elegida)}». Alguien de la oficina eligió lo mismo que tú.`
+      : `Has elegido «${esc(elegida)}». Alguien de la oficina eligió lo contrario: «${esc(suya)}».`;
+  }
+
   /* ---------- Bloques del texto ---------- */
   function bloque(b) {
     if (b.p) return `<p>${esc(b.p)}</p>`;
@@ -49,6 +57,13 @@
     if (b.truco) return `<aside class="truco"><b>El truco</b><p>${esc(b.truco)}</p></aside>`;
     if (b.pregunta) return `<div class="pregunta"><span>Os toca</span><p>${esc(b.pregunta)}</p><small>Contestad en los comentarios del último vídeo en TikTok o Instagram. Leemos todos.</small></div>`;
     if (b.img) return `<figure class="foto-diario"><img src="${b.img.src}" alt="${esc(b.img.pie)}" loading="lazy"><figcaption>${esc(b.img.pie)}</figcaption></figure>`;
+    if (b.dilema) {
+      const x = b.dilema, ya = guarda.get("limbo-dilemas", {})[x.id];
+      return `<div class="dilema${ya ? " hecho" : ""}" data-dilema="${x.id}" data-eligio="${x.eligio}">
+        <p class="dilema-txt">${esc(x.texto)}</p>
+        <div class="dilema-ops"><button type="button" data-op="a"${ya === "a" ? ' class="tuya"' : ""}>${esc(x.a)}</button><button type="button" data-op="b"${ya === "b" ? ' class="tuya"' : ""}>${esc(x.b)}</button></div>
+        <p class="dilema-res" aria-live="polite">${ya ? resDilema(x, ya) : ""}</p></div>`;
+    }
     if (b.firma) return `<p class="firma-nimbo">${esc(b.firma)}</p>`;
     if (b.comparar) return `<div class="comparar"><div class="cmp-mal"><span>✗ Así no</span><p>${esc(b.comparar.mal)}</p></div><div class="cmp-bien"><span>✓ Así sí</span><p>${esc(b.comparar.bien)}</p></div></div>`;
     if (b.pasos) return `<ol class="pasos">${b.pasos.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>`;
@@ -203,6 +218,15 @@
       return;
     }
     const p = e.target.closest("[data-pista]"); if (p) return mostrarPista(p.dataset.pista);
+    const op = e.target.closest("[data-op]");
+    if (op) {
+      const caja = op.closest("[data-dilema]"), id = caja.dataset.dilema;
+      const b = DIARIO.flatMap((d) => d.cuerpo || []).find((x) => x.dilema && x.dilema.id === id);
+      const todos = guarda.get("limbo-dilemas", {}); todos[id] = op.dataset.op; guarda.set("limbo-dilemas", todos);
+      caja.classList.add("hecho"); caja.querySelectorAll("[data-op]").forEach((x) => x.classList.toggle("tuya", x === op));
+      caja.querySelector(".dilema-res").innerHTML = resDilema(b.dilema, op.dataset.op);
+      return;
+    }
     const art = e.target.closest(".post");
     if (art && !e.target.closest("a,button")) despliega(art.id);
   });
@@ -263,7 +287,7 @@
       if (!cajonAbierto) return `<article class="cajon"><p class="cajon-tit">${esc(a.titulo)}</p><p>${esc(a.entradilla)}</p>
         <form class="candado" id="candado" autocomplete="off"><div class="ruedas">${[0, 1, 2, 3].map((i) => `<input inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Número ${i + 1}" data-i="${i}">`).join("")}</div><button class="btn" type="submit">Probar</button></form>
         <p class="cajon-ayuda">${esc(a.ayuda)}</p><p class="cajon-error" aria-live="polite"></p></article>`;
-      return `<article class="ficha-personal"><span class="memo-tipo">Ficha de personal · encontrada en el cajón</span><dl>${a.ficha.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd${v === "PENDIENTE" ? ' class="pendiente"' : ""}>${esc(v)}</dd></div>`).join("")}</dl><p class="postit">${esc(a.postit)}</p></article>`;
+      return `<article class="ficha-personal"><span class="memo-tipo">Ficha de personal · encontrada en el cajón</span><dl>${a.ficha.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd${v === "PENDIENTE" ? ' class="pendiente"' : ""}>${esc(v)}</dd></div>`).join("")}</dl>${a.cartas ? `<p class="cartas">✉ ${esc(a.cartas)}</p>` : ""}<p class="postit">${esc(a.postit)}</p></article>`;
     }
     if (a.formato === "registro") {
       if (bloqueado(a)) return `<article class="cajon"><p class="cajon-tit">🔒 ${esc(a.titulo)}</p><p>Documento reservado. Para abrirlo necesitáis las ${conPista.length} pruebas escondidas en el Diario. Lleváis <b>${encontradas.size}</b>.</p><button type="button" class="btn" data-ver-pistas2>Ver mis pistas</button></article>`;

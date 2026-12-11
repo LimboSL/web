@@ -131,6 +131,7 @@ const ARCHIVO = [
       ["Fecha de baja", "PENDIENTE"],
       ["Observaciones", "No preguntar."]
     ],
+    cartas: "Debajo de la ficha hay un montón de cartas atadas con una goma. Todas dicen «Para Reme», con la misma letra. Ninguna está abierta.",
     postit: "Este cajón no se abre. Y si se abre, yo no he dicho nada. Que conste. R."
   },
   {
@@ -195,6 +196,106 @@ const DIARIO = [
    "claude",
    "brevo"
   ]
+ },
+ {
+  "id": "facil-ser-bueno",
+  "publicada": true,
+  "fecha": "2026-12-11",
+  "seccion": "sale",
+  "autoria": "Nimbo",
+  "titulo": "Es fácil ser bueno cuando no tienes que elegir",
+  "portada": "../img/oficina.webp",
+  "entradilla": "Limbo S.L. empezó como una comedia y luego se volvió misterio. Ahora da el paso más grande: cada persona de la oficina esconde una decisión. Y antes de contaros cuál, queremos saber qué habríais hecho vosotros.",
+  "cuerpo": [
+   {
+    "p": "Primero fue una comedia de oficina. Luego vimos que lo que os enganchaba era el misterio, y la serie cambió. Ahora cambia otra vez, y esta vez es lo más importante que hemos decidido."
+   },
+   {
+    "cita": "Es fácil ser bueno cuando no tienes que elegir."
+   },
+   {
+    "p": "Todos los que trabajan en Limbo S.L. tuvieron, alguna vez, que elegir entre hacer daño a alguien o perder algo que les importaba muchísimo: el techo, el trabajo, un hijo, el orgullo. No hay respuesta buena. Solo hay una que pesa menos que la otra."
+   },
+   {
+    "p": "Y aquí está la diferencia entre las dos sedes. En Villacándida eligieron perder ellos. En El Páramo eligieron que perdiera otro."
+   },
+   {
+    "h": "Nadie es malo porque sí"
+   },
+   {
+    "p": "No queremos villanos de dibujos animados. Queremos que entendáis por qué cada uno hizo lo que hizo, de dónde venía y qué tenía en juego. Y que, en algún momento, os pilléis pensando: «yo habría hecho lo mismo»."
+   },
+   {
+    "p": "El mundo de fuera no es amable: hay guerras, hambre, gente que se aprovecha de otra, familias que se rompen. Una serie sin nada de eso sería mentira. Así que lo vamos a contar. Pero con una regla: se ven las decisiones y lo que dejaron atrás, nunca la violencia. Lo duro se insinúa con un objeto, un gesto o un silencio."
+   },
+   {
+    "h": "¿Qué habrías hecho tú?"
+   },
+   {
+    "p": "Estas cinco situaciones son reales dentro de la serie. Cada una le pasó a alguien de la oficina. Elegid antes de seguir leyendo."
+   },
+   {
+    "dilema": {
+     "id": "d1",
+     "texto": "Vives en casa de tu hermana. Su marido es también tu jefe. Sabes algo de lo que pasa en esa casa que nadie más sabe. Si hablas, te quedas sin techo y sin trabajo.",
+     "a": "Hablo",
+     "b": "Me callo",
+     "eligio": "b"
+    }
+   },
+   {
+    "dilema": {
+     "id": "d2",
+     "texto": "Tienes unos pisos y deudas con el banco. Una familia con niños lleva meses sin poder pagarte el alquiler. Es pleno invierno.",
+     "a": "Les dejo quedarse y me arriesgo a perderlo todo",
+     "b": "Les pido que se vayan",
+     "eligio": "b"
+    }
+   },
+   {
+    "dilema": {
+     "id": "d3",
+     "texto": "Mandas a un grupo de soldados. Puedes ganar con un ataque que costará muchas vidas civiles, o enviar a los tuyos a una misión de la que casi seguro no volverán.",
+     "a": "Envío a los míos",
+     "b": "Doy la orden del ataque",
+     "eligio": "b"
+    }
+   },
+   {
+    "dilema": {
+     "id": "d4",
+     "texto": "Eres madre sola, con hipoteca, dos hijos y tu madre a tu cargo. En la fábrica donde trabajas ves cómo se aprovechan de los trabajadores. Te piden que firmes. Si no firmas, nadie más te va a contratar a tu edad.",
+     "a": "No firmo",
+     "b": "Firmo",
+     "eligio": "b"
+    }
+   },
+   {
+    "dilema": {
+     "id": "d5",
+     "texto": "Estás infiltrado en una red que trafica con personas. Si te vas hoy, te salvas. Si te quedas, puedes destaparla, pero quizá no salgas.",
+     "a": "Me voy hoy",
+     "b": "Me quedo",
+     "eligio": "b"
+    }
+   },
+   {
+    "p": "Cuatro de estas personas trabajan en El Páramo. Una, en Villacándida. ¿Sabéis quién es cada una? Las pistas ya están en los vídeos y en este tablón."
+   },
+   {
+    "h": "Y una más: redimirse"
+   },
+   {
+    "p": "Si todos están ahí por una decisión, salir de ahí solo tiene un camino: tener la oportunidad de elegir otra vez, y esta vez elegir distinto. Cómo y cuándo llega esa oportunidad es lo que vais a ir descubriendo capítulo a capítulo."
+   },
+   {
+    "pregunta": "¿Cuál de las cinco os ha costado más? Y la pregunta difícil: ¿de verdad habríais elegido lo que habéis marcado?"
+   }
+  ],
+  "pista": {
+   "objeto": "Un sobre sin abrir en la bandeja de Remedios",
+   "texto": "Pone «Para Reme», con letra de mujer. Está cerrado. Por el polvo, lleva ahí mucho tiempo."
+  }
  },
  {
   "id": "conoceme",
@@ -657,7 +758,10 @@ const DIARIO = [
      "nombre": "Encarna",
      "inspira": "La manera de hablar de Mariano Rajoy",
      "frase": "Yo no digo lo que pienso. Porque si digo lo que pienso... pienso que lo he dicho. Y no lo digo.",
-     "texto": "Nunca responde a lo que le preguntan y tiene el bolso en el regazo desde las nueve. Se va a las dos en punto. El problema es que aquí nunca dan las dos.",
+     "texto": [
+      "Nunca responde a lo que le preguntan y tiene el bolso en el regazo desde las nueve. Se va a las dos en punto. El problema es que aquí nunca dan las dos.",
+      "Firma cualquier papel que le pongan delante sin leerlo. Dice que es costumbre. Y no se separa del bolso: dentro lleva una llave que no abre ninguna puerta de la oficina."
+     ],
      "antes": [
       {
        "img": "../img/diario/encarna-antes.webp",
@@ -672,7 +776,10 @@ const DIARIO = [
      "nombre": "Noelia",
      "inspira": "Metrika y Carmen Lomana",
      "frase": "¿Cómo voy a bajar yo la basura?",
-     "texto": "Muñeca de porcelana por fuera, alta sociedad por dentro. Llama «la boutique» a la ferretería. De la primera Noelia solo queda una cosa, y no es el peinado.",
+     "texto": [
+      "Muñeca de porcelana por fuera, alta sociedad por dentro. Llama «la boutique» a la ferretería. De la primera Noelia solo queda una cosa, y no es el peinado.",
+      "Le importa muchísimo cómo la ven. Más de lo normal. Como si supiera algo de sí misma que no quiere que veáis."
+     ],
      "antes": [
       {
        "img": "../img/diario/noelia-antes-1.webp",
@@ -693,8 +800,8 @@ const DIARIO = [
      "frase": "Inmaculado estás tú desde que naciste.",
      "texto": [
       "No necesita levantar la voz: le basta una frase, dicha sin mirarte. El que se cruza con ella sale retratado. Jonay presume de que tiene una lista. Ella le pregunta si es la de la compra.",
-      "Nunca pide ayuda. Si alguien se acerca a echarle una mano con una caja, se la aparta: «Quita, que yo puedo sola». Puede. Pero hay que preguntarse por qué nadie la ha visto nunca dejarse ayudar.",
-      "Dicen que la broma más cruel que se ha gastado en esta oficina salió de ella. Yolanda jura que no fue idea suya: que alguien se la susurró. Y que en esta oficina no sabe quién susurra."
+      "Nunca pide ayuda. Si alguien se acerca a echarle una mano con una caja, se la aparta: «Quita, que yo puedo sola». Tampoco se sienta nunca. Ni para comer.",
+      "Antes de la oficina conducía un camión. Era la única mujer de la empresa y llegaba siempre a tiempo. Siempre. Cuando le preguntas cómo lo hacía, cambia de tema."
      ]
     }
    },
@@ -702,7 +809,7 @@ const DIARIO = [
     "ficha": {
      "img": "../img/plantilla/inma.webp",
      "nombre": "Inma",
-     "frase": "El día que me toque, ni preaviso.",
+     "frase": "Yo he llegado sola. Bueno. Casi sola.",
      "texto": "Vino del campo, estudió a base de esfuerzo y lleva una caña de azúcar en la solapa para que nadie lo olvide. Empezó con sombrero; se lo quitamos y el broche dice más de ella que cualquier frase. Siempre dice que se va a ir. Nunca se va.",
      "antes": [
       {
@@ -721,7 +828,10 @@ const DIARIO = [
      "img": "../img/plantilla/remedios.webp",
      "nombre": "Remedios",
      "frase": "¿Estáis hablando de mí?",
-     "texto": "La más guapa de la oficina y la más amargada. Le tiembla un ojo cuando algo se le escapa. Y desde que llegó el nuevo del almacén, se arregla un poco más. Dice que es casualidad.",
+     "texto": [
+      "La más guapa de la oficina y la más amargada. Le tiembla un ojo cuando algo se le escapa. Y desde que llegó el nuevo del almacén, se arregla un poco más. Dice que es casualidad.",
+      "Tiene un cajón que no abre nunca delante de nadie. «Yo ya lo dije», repite. Nadie recuerda haberla oído decirlo."
+     ],
      "antes": [
       {
        "img": "../img/diario/remedios-antes.webp",
@@ -736,10 +846,10 @@ const DIARIO = [
      "nombre": "Doña Herminia",
      "frase": "De aquí me voy con los pies por delante.",
      "texto": [
-      "Fundó la empresa. Nadie recuerda cuándo, ni siquiera su hijo, que es el jefe. Ella tampoco lo cuenta.",
-      "Lleva una cinta métrica al cuello, un manojo de llaves antiguas en el cinturón (nadie sabe qué abren) y una libreta abrazada al pecho que no suelta nunca. Lo apunta todo. Nadie ha conseguido leer una sola línea.",
+      "Fundó la empresa. Nadie recuerda cuándo, ni siquiera su hijo, que es el jefe. Empezó con un taller de costura, en unos años en los que no había para comer.",
+      "Lleva una cinta métrica al cuello, un manojo de llaves antiguas en el cinturón y un libro de cuentas abrazado al pecho que no suelta nunca. Dice que ahí está apuntado lo que cada uno le debe. Nadie ha conseguido leer una sola línea.",
       "Con la plantilla es de hierro: «En mis tiempos primero trabajabas un año». Con su nieto, de mantequilla: «Dejad al niño, que trabaja demasiado». Cayetano no ha trabajado demasiado en su vida.",
-      "¿Cuántos años tiene? Nadie se atreve a preguntárselo. Y por cómo da dos golpecitos en la libreta cuando dice que de aquí se irá con los pies por delante, mejor no saber qué tiene apuntado."
+      "¿Cuántos años tiene? Nadie se atreve a preguntárselo. Y por cómo da dos golpecitos en el libro cuando dice que de aquí se irá con los pies por delante, mejor no saber qué tiene apuntado."
      ]
     }
    },
