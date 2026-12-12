@@ -7,9 +7,7 @@
 
   const orden = [...DIARIO].sort((a, b) => (b.fijada ? 1 : 0) - (a.fijada ? 1 : 0));
   const publicadas = orden.filter((d) => d.publicada && d.cuerpo);
-  const conPista = publicadas.filter((d) => d.pista);
   let filtro = "todo";
-  let encontradas = new Set(guarda.get("limbo-pistas", []).filter((id) => conPista.some((d) => d.id === id)));
   let cajonAbierto = guarda.get("limbo-cajon", false);
 
   /* ---------- Utilidades ---------- */
@@ -103,15 +101,8 @@
     </section>`;
   }
   const cafe = () => APOYO.kofi ? `<a class="btn-cafe" href="${APOYO.kofi}" target="_blank" rel="noopener">☕ Invita a Nimbo a un café</a>` : "";
-  function pista(d) {
-    if (!d.pista) return "";
-    const ya = encontradas.has(d.id);
-    return `<button type="button" class="pista-obj${ya ? " ya" : ""}" data-pista="${d.id}" aria-label="Hay algo raro aquí. Examinar.">
-      <span class="pista-lupa" aria-hidden="true">🔍</span><span class="pista-txt">${ya ? "Pista guardada" : "Aquí hay algo raro…"}</span></button>`;
-  }
   function cuerpo(d) {
     const bl = (d.cuerpo || []).map(bloque);
-    if (d.pista) bl.splice(Math.max(1, Math.floor(bl.length * 0.55)), 0, pista(d));
     const i = publicadas.indexOf(d), sig = publicadas[(i + 1) % publicadas.length];
     return bl.join("") + herramientas(d)
       + `<div class="fin-entrada">
@@ -141,7 +132,7 @@
     return `<article class="post s-${d.seccion}${d.fijada ? " fijada" : ""}${img ? "" : " sin-foto"}" id="${d.id}">
       ${img}${guia}
       <div class="post-txt">
-        <p class="post-meta">${d.fijada ? `<span class="fijada-sello">📌 Fijada</span>` : ""}<span class="post-tag">${esc(SECCIONES[d.seccion] || "")}</span><span class="post-fecha">${esc(fecha(d.fecha))} · ${minutos(d)} min</span>${d.pista ? `<span class="post-pista${encontradas.has(d.id) ? " ya" : ""}" title="Esta entrada esconde una pista">🔍</span>` : ""}</p>
+        <p class="post-meta">${d.fijada ? `<span class="fijada-sello">📌 Fijada</span>` : ""}<span class="post-tag">${esc(SECCIONES[d.seccion] || "")}</span><span class="post-fecha">${esc(fecha(d.fecha))} · ${minutos(d)} min</span></p>
         <h2>${esc(d.titulo)}</h2>
         <p class="post-entradilla">${esc(d.entradilla)}</p>
         <button class="leer-mas" type="button" data-abrir="${d.id}">Leer entrada</button>
@@ -177,7 +168,7 @@
     L.innerHTML = `<button type="button" class="volver" data-volver>← Volver al tablón</button>
       <article class="hoja">${img}${d.seccion === "como" ? `<span class="sello-guia">Guía práctica</span>` : ""}
         <div class="hoja-txt">
-          <p class="post-meta"><span class="post-tag">${esc(SECCIONES[d.seccion] || "")}</span><span class="post-fecha">${esc(fecha(d.fecha))} · ${esc(d.autoria || "")} · ${minutos(d)} min de lectura</span>${d.pista ? `<span class="post-pista${encontradas.has(d.id) ? " ya" : ""}" title="Esta entrada esconde una pista">🔍 Esconde una pista</span>` : ""}</p>
+          <p class="post-meta"><span class="post-tag">${esc(SECCIONES[d.seccion] || "")}</span><span class="post-fecha">${esc(fecha(d.fecha))} · ${esc(d.autoria || "")} · ${minutos(d)} min de lectura</span></p>
           <h1>${esc(d.titulo)}</h1>
           <p class="hoja-entradilla">${esc(d.entradilla)}</p>
           <div class="cuerpo">${cuerpo(d)}</div>
@@ -217,7 +208,6 @@
       else copia(url, sh);
       return;
     }
-    const p = e.target.closest("[data-pista]"); if (p) return mostrarPista(p.dataset.pista);
     const op = e.target.closest("[data-op]");
     if (op) {
       const caja = op.closest("[data-dilema]"), id = caja.dataset.dilema;
@@ -231,46 +221,13 @@
     if (art && !e.target.closest("a,button")) despliega(art.id);
   });
 
-  /* ---------- Pistas ---------- */
-  const dlgPista = $("#dlg-pista"), dlgPistas = $("#dlg-pistas");
-  function contador() {
-    const n = encontradas.size, t = conPista.length;
-    document.querySelectorAll("[data-contador]").forEach((el) => (el.textContent = `${n}/${t}`));
-    $("#medidor").innerHTML = conPista.map((d) => `<i class="${encontradas.has(d.id) ? "on" : ""}"></i>`).join("");
-    $("#flotante-pistas").classList.toggle("completo", n === t);
-  }
-  function mostrarPista(id) {
-    const d = DIARIO.find((x) => x.id === id), nueva = !encontradas.has(id);
-    encontradas.add(id); guarda.set("limbo-pistas", [...encontradas]);
-    const num = conPista.findIndex((x) => x.id === id) + 1, n = encontradas.size, t = conPista.length;
-    $("#pista-num").textContent = `Prueba nº ${num}`;
-    $("#pista-obj").textContent = d.pista.objeto;
-    $("#pista-txt").textContent = d.pista.texto;
-    $("#pista-estado").innerHTML = n === t
-      ? `<b>¡Las tienes todas!</b> Se ha abierto un documento reservado en el Archivo.`
-      : `${nueva ? "Guardada en tu expediente." : "Ya la tenías."} Llevas <b>${n} de ${t}</b>. Las demás están escondidas en otras entradas.`;
-    $("#pista-ir").hidden = n !== t;
-    document.querySelectorAll(`[data-pista="${id}"]`).forEach((b) => { b.classList.add("ya"); b.querySelector(".pista-txt").textContent = "Pista guardada"; });
-    document.querySelectorAll(`#${id} .post-pista, #lectura .post-pista`).forEach((x) => x.classList.add("ya"));
-    contador(); pintaArchivo(); abrirDlg(dlgPista);
-  }
-  function listaPistas() {
-    $("#lista-pistas").innerHTML = conPista.map((d, i) => encontradas.has(d.id)
-      ? `<li class="ya"><b>Prueba nº ${i + 1} · ${esc(d.pista.objeto)}</b><span>${esc(d.pista.texto)}</span></li>`
-      : `<li><b>Prueba nº ${i + 1} · ???</b><span>Escondida en «<button type="button" class="link" data-ir-pista="${d.id}">${esc(d.titulo)}</button>»</span></li>`).join("");
-    abrirDlg(dlgPistas);
-  }
-  document.querySelectorAll("[data-ver-pistas]").forEach((b) => b.addEventListener("click", listaPistas));
-  $("#lista-pistas").addEventListener("click", (e) => { const b = e.target.closest("[data-ir-pista]"); if (!b) return; cerrarDlg(dlgPistas); filtro = "todo"; pintaChips(); pintaDiario(); pestana("diario"); despliega(b.dataset.irPista); });
-  $("#pista-ir").addEventListener("click", () => { cerrarDlg(dlgPista); location.hash = "doc-registro-puerta"; });
-
   /* ---------- Archivo (juego) ---------- */
   const dlgDoc = $("#dlg-doc");
-  function bloqueado(a) { return (a.formato === "cajon" && !cajonAbierto) || (a.secreto && encontradas.size < conPista.length); }
+  function bloqueado(a) { return a.formato === "cajon" && !cajonAbierto; }
   function carpeta(a, i) {
     if (!a.publicada) return `<article class="carpeta en-tramite" style="--r:${(i % 3) - 1}deg"><span class="pestanita">${esc(a.tipo)}</span><h3>${esc(a.titulo)}</h3><p>${esc(a.entradilla)}</p><span class="sello">En trámite</span></article>`;
     const cerrado = bloqueado(a);
-    const pie = a.formato === "cajon" ? (cerrado ? "🔒 Candado de 4 números" : "🔓 Abierto") : a.secreto ? (cerrado ? `🔒 ${encontradas.size}/${conPista.length} pistas` : "🔓 Desbloqueado") : "Abrir expediente";
+    const pie = a.formato === "cajon" ? (cerrado ? "🔒 Candado de 4 números" : "🔓 Abierto") : "Abrir expediente";
     return `<button type="button" class="carpeta${cerrado ? " cerrada" : ""}${a.secreto ? " secreta" : ""}" data-doc="${a.id}" style="--r:${(i % 3) - 1}deg">
       <span class="pestanita">${esc(a.tipo)}</span>
       <span class="carpeta-tit">${esc(a.titulo)}</span>
@@ -290,7 +247,6 @@
       return `<article class="ficha-personal"><span class="memo-tipo">Ficha de personal · encontrada en el cajón</span><dl>${a.ficha.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd${v === "PENDIENTE" ? ' class="pendiente"' : ""}>${esc(v)}</dd></div>`).join("")}</dl>${a.cartas ? `<p class="cartas">✉ ${esc(a.cartas)}</p>` : ""}<p class="postit">${esc(a.postit)}</p></article>`;
     }
     if (a.formato === "registro") {
-      if (bloqueado(a)) return `<article class="cajon"><p class="cajon-tit">🔒 ${esc(a.titulo)}</p><p>Documento reservado. Para abrirlo necesitáis las ${conPista.length} pruebas escondidas en el Diario. Lleváis <b>${encontradas.size}</b>.</p><button type="button" class="btn" data-ver-pistas2>Ver mis pistas</button></article>`;
       return `<article class="registro"><span class="memo-tipo">${esc(a.tipo)}</span><p class="registro-tit">${esc(a.titulo)} · Puerta principal · Lunes 25</p><table><thead><tr><th>Nombre</th><th>Entrada</th><th>Salida</th></tr></thead><tbody>${a.filas.map(([n, e, s]) => `<tr><td>${esc(n)}</td><td>${esc(e)}</td><td>${s ? esc(s) : '<span class="vacio">—</span>'}</td></tr>`).join("")}</tbody></table><p class="registro-nota">${esc(a.nota)}</p></article>`;
     }
     return `<article class="memo"><div class="memo-cab"><span class="memo-tipo">${esc(a.tipo)}</span><span class="memo-empresa">SUMINISTROS LIMBO S.L.</span></div>
@@ -312,7 +268,6 @@
         else { form.classList.remove("mal"); void form.offsetWidth; form.classList.add("mal"); $(".cajon-error").textContent = "No se abre. Remedios ha mirado hacia aquí."; ins.forEach((x) => (x.value = "")); ins[0].focus(); }
       });
     }
-    $("[data-ver-pistas2]", dlgDoc)?.addEventListener("click", () => { cerrarDlg(dlgDoc); listaPistas(); });
   }
   $("#lista-archivo").addEventListener("click", (e) => { const b = e.target.closest("[data-doc]"); if (b) abreDoc(b.dataset.doc); });
 
@@ -332,6 +287,7 @@
   function ruta() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (h === "archivo" || h.startsWith("doc-")) { if (!$("#lectura").hidden) volver(); pestana("archivo"); if (h.startsWith("doc-")) { $("#panel-archivo").scrollIntoView(); abreDoc(h.slice(4)); } return; }
+    if (dlgDoc.open) cerrarDlg(dlgDoc);
     pestana("diario");
     if (h && DIARIO.some((d) => d.id === h && d.publicada)) despliega(h);
     else if (!$("#lectura").hidden) volver();
@@ -347,5 +303,5 @@
     pestana("diario"); despliega(v);
   }));
 
-  pintaChips(); pintaDiario(); pintaArchivo(); contador(); ruta();
+  pintaChips(); pintaDiario(); pintaArchivo(); ruta();
 })();

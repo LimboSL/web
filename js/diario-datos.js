@@ -123,7 +123,7 @@ const ARCHIVO = [
     titulo: "El segundo cajón de Remedios",
     entradilla: "Remedios dice que ahí no hay nada. Tiene un candado de cuatro números.",
     codigo: "1359",
-    ayuda: "Pista: la hora a la que se paró todo. La encontraréis en alguna entrada del Diario.",
+    ayuda: "Pista: la hora a la que se paró todo. Sale en los vídeos.",
     ficha: [
       ["Nombre", "Anselmo"],
       ["Departamento", "Administración"],
@@ -138,10 +138,9 @@ const ARCHIVO = [
     id: "registro-puerta",
     publicada: true,
     formato: "registro",
-    secreto: true,
-    tipo: "Documento reservado",
+    tipo: "Libro de registro",
     titulo: "Registro de entradas y salidas",
-    entradilla: "Se desbloquea cuando encontréis todas las pistas escondidas en el Diario.",
+    entradilla: "El libro de la puerta principal. Todo el mundo firma al entrar. Mirad la columna de salida.",
     filas: [
       ["Encarna", "9:00", ""],
       ["Anselmo", "9:00", ""],
@@ -187,10 +186,6 @@ const DIARIO = [
   ],
   "fijada": true,
   "portada": "../img/oficina.webp",
-  "pista": {
-   "objeto": "Una hoja de calendario arrancada",
-   "texto": "Lunes 25. Por detrás, a boli: «Esta ya la arranqué ayer.»"
-  },
   "herramientas": [
    "higgsfield",
    "claude",
@@ -291,11 +286,7 @@ const DIARIO = [
    {
     "pregunta": "¿Cuál de las cinco os ha costado más? Y la pregunta difícil: ¿de verdad habríais elegido lo que habéis marcado?"
    }
-  ],
-  "pista": {
-   "objeto": "Un sobre sin abrir en la bandeja de Remedios",
-   "texto": "Pone «Para Reme», con letra de mujer. Está cerrado. Por el polvo, lleva ahí mucho tiempo."
-  }
+  ]
  },
  {
   "id": "conoceme",
@@ -499,11 +490,7 @@ const DIARIO = [
    {
     "pregunta": "¿Qué nombre os ha destrozado a vosotros la IA? Contadlo, que nos echamos unas risas."
    }
-  ],
-  "pista": {
-   "objeto": "Un pósit en la pantalla de Remedios",
-   "texto": "«Si llaman preguntando por alguien, decid que ha salido. No ha salido nunca nadie, pero vosotros decidlo.»"
-  }
+  ]
  },
  {
   "id": "como-misma-cara",
@@ -594,11 +581,7 @@ const DIARIO = [
    {
     "pregunta": "¿Qué se le cambia más a vuestros personajes: la cara, la ropa o las manos?"
    }
-  ],
-  "pista": {
-   "objeto": "La tarjeta de fichar de Anselmo",
-   "texto": "Entrada: 9:00. Salida: en blanco. Todos los días. Todos los lunes."
-  }
+  ]
  },
  {
   "id": "como-vertical",
@@ -665,10 +648,6 @@ const DIARIO = [
     "pregunta": "¿Queréis más scripts como este? Decidnos qué os da más guerra y lo contamos."
    }
   ],
-  "pista": {
-   "objeto": "Kiko, asomado al borde del encuadre",
-   "texto": "Estaba fuera del recorte, escuchando. Dice que desde la estantería se oye todo."
-  },
   "herramientas": [
    "ffmpeg",
    "opencv"
@@ -856,11 +835,7 @@ const DIARIO = [
    {
     "pregunta": "¿Con cuál os quedáis? ¿Y a quién os recuerda de vuestro trabajo?"
    }
-  ],
-  "pista": {
-   "objeto": "Una página de la libreta de Doña Herminia",
-   "texto": "Casi todo está tachado. Solo se lee una palabra, subrayada dos veces: «Pendiente.»"
-  }
+  ]
  },
  {
   "id": "wilson",
@@ -905,11 +880,7 @@ const DIARIO = [
    {
     "pregunta": "¿Qué creéis que hay en el termo?"
    }
-  ],
-  "pista": {
-   "objeto": "Una viruta de madera en su silla",
-   "texto": "Es de pino. La silla de Wilson es de plástico."
-  }
+  ]
  },
  {
   "id": "subidones-bajones-y-algun-baneo",
@@ -1002,10 +973,6 @@ const DIARIO = [
     "pregunta": "¿Qué villancico le haríais cantar a Encarna?"
    }
   ],
-  "pista": {
-   "objeto": "Una partitura con una nota a lápiz",
-   "texto": "«Ensayo general: el martes.» Nadie en la oficina recuerda ningún martes."
-  },
   "herramientas": [
    "higgsfield"
   ]
@@ -1043,10 +1010,6 @@ const DIARIO = [
     "pregunta": "¿Qué detalle raro habéis visto? Contádnoslo en los comentarios de redes."
    }
   ],
-  "pista": {
-   "objeto": "El reloj de la entrada",
-   "texto": "Marca las 13:59. Lleva así desde que alguien recuerda. Apúntate la hora: hay un cajón en el Archivo que la está esperando."
-  },
   "herramientas": [
    "higgsfield",
    "ffmpeg"
@@ -1143,11 +1106,7 @@ const DIARIO = [
    {
     "pregunta": "¿Qué versión de Don Evaristo os quedabais? Contádnoslo en los comentarios de redes."
    }
-  ],
-  "pista": {
-   "objeto": "Una foto del instituto, escondida en el cajón de Don Evaristo",
-   "texto": "Hay una cara tachada con rotulador. Don Evaristo dice que no se acuerda de quién era."
-  }
+  ]
  },
  {
   "id": "toma-encarime",
@@ -1189,11 +1148,7 @@ const DIARIO = [
    {
     "pregunta": "¿Cuál es el nombre más raro que os han puesto en el trabajo? Contádnoslo en los comentarios de redes."
    }
-  ],
-  "pista": {
-   "objeto": "La placa de la mesa de Encarna",
-   "texto": "Pone «Encarna». Debajo, a boli y con otra letra: «Encarime». Nadie admite haberlo escrito."
-  }
+  ]
  },
  {
   "id": "aprendiendo-a-animar",
