@@ -385,3 +385,4 @@ button.carpeta:hover { transform: rotate(0) translateY(-6px); box-shadow: 8px 14
 .dilema-res { font: 15px var(--maquina); color: var(--mostaza); min-height: 0; }
 .dilema-res:empty { display: none; }
 .cartas { font: italic 16px/1.5 Georgia, serif; margin: 0 0 14px; color: #4a4231; }
+.aviso-dto { display: inline-block; font: 800 13px/1.35 var(--body); color: var(--tinta); background: #ffd84d; padding: 4px 8px; transform: rotate(-1deg); }
