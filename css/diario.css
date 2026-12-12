@@ -36,7 +36,7 @@
 .empieza-nota.n2 { background: #bfe6dc; transform: rotate(1.2deg); }
 .empieza-nota.n3 { background: #ffd3d7; transform: rotate(-.6deg); }
 .empieza-nota:hover { transform: rotate(0) translateY(-3px); }
-@media (min-width: 560px) and (max-width: 899px) { .empieza { grid-template-columns: repeat(3, 1fr); } .empieza-tit { grid-column: 1 / -1; } }
+@media (min-width: 560px) and (max-width: 899px) { .empieza { grid-template-columns: repeat(2, 1fr); } .empieza-tit { grid-column: 1 / -1; } }
 
 .cambio { display: flex; gap: 6px; margin-top: 34px; }
 .cambio button { font: 800 clamp(15px, 2.2vw, 19px) var(--display); padding: 14px 22px 12px; border: 0; border-radius: 14px 14px 0 0; cursor: pointer; background: #3a2a19; color: #d9c4a3; }
