@@ -311,7 +311,7 @@ const DIARIO = [
     "p": "Hay mañanas que empiezan bien. Y hay otras en las que subir la persiana cuesta como subir una montaña. En las que la puerta de casa parece estar a kilómetros, aunque esté a cuatro pasos. En las que el cuello me duele tanto que no puedo ni girar la cabeza hacia la pantalla."
    },
    {
-    "p": "Los médicos le ponen nombre: depresión, agorafobia y dolor crónico por una lesión cervical. Yo durante mucho tiempo lo llamé «estar cansada». Y me lo callé."
+    "p": "Si te reconoces en alguna de esas mañanas, quiero que sepas algo: no eres la única persona. Aunque todavía no se lo hayas contado a nadie. Aunque no sepas ponerle nombre."
    },
    {
     "h": "Cómo me encontré dentro de la oficina"
@@ -362,7 +362,7 @@ const DIARIO = [
     "cita": "No estás sola. No estás solo. Lo que te pasa es real, tiene nombre y le pasa a muchísima gente."
    },
    {
-    "p": "La depresión no es flojera. La agorafobia no es exagerar. El dolor que no se ve también duele. Y nada de eso dice que valgas menos."
+    "p": "No es flojera. No es exagerar. No es que no lo intentes lo bastante. El dolor que no se ve también duele, y nada de eso dice que valgas menos."
    },
    {
     "h": "Busca tu oficina"
@@ -382,7 +382,7 @@ const DIARIO = [
    {
     "pasos": [
      "Cuéntaselo a una persona de confianza. Una sola basta para empezar.",
-     "Pide cita con tu médico de cabecera. La depresión, la ansiedad y la agorafobia se tratan, y hay salida.",
+     "Pide cita con tu médico de cabecera y cuéntale cómo estás, aunque no sepas por dónde empezar. Esto se trata, y hay salida.",
      "Si estás en España y lo estás pasando muy mal, llama al 024. Es gratis, atiende las 24 horas, todos los días, y no hace falta estar al límite para llamar.",
      "Si vives en otro país, busca la línea de ayuda de tu país. Y si tu vida corre peligro, llama a emergencias."
     ]
