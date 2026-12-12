@@ -961,6 +961,16 @@ const DIARIO = [
     "h": "Lo que salió"
    },
    {
+    "p": "Aquí lo tenéis por primera vez, tal cual salió:"
+   },
+   {
+    "video": {
+     "src": "../video/villancico-encarna.mp4",
+     "poster": "../img/diario/villancico-poster.webp",
+     "pie": "Seis segundos de Encarna. Ni villancico ni Encarna."
+    }
+   },
+   {
     "p": "Un clip de 6 segundos en lugar de 10, cortado a mitad del grito. Y la voz era horrible: ni villancico, ni grito, ni Encarna."
    },
    {
