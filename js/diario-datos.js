@@ -22,7 +22,8 @@
    y el aviso de afiliado (es obligatorio indicar que es publicidad). */
 
 const AFILIADOS = {
-  higgsfield: { nombre: "Higgsfield", url: "https://higgsfield.ai?fpr=limbosl", descuento: "Entrando desde aquí tienes hasta un 50 % de descuento durante 3 horas.", web: "https://higgsfield.ai", para: "Donde generamos todas las imágenes y los vídeos de la serie.", etiqueta: "Imagen y vídeo con IA" }
+  higgsfield: { nombre: "Higgsfield", url: "https://higgsfield.ai?fpr=limbosl", descuento: "Entrando desde aquí tienes hasta un 50 % de descuento durante 3 horas.", web: "https://higgsfield.ai", para: "Donde generamos todas las imágenes y los vídeos de la serie.", etiqueta: "Imagen y vídeo con IA" },
+  metricool: { nombre: "Metricool", url: "https://i.mtr.cool/limbosl", web: "https://metricool.com/es/", descuento: "Regístrate desde aquí y usa el código LIMBOSL: 30 días de prueba gratis.", para: "Para ver qué vídeos funcionan y cuáles no: de ahí salen los números del Diario.", etiqueta: "Estadísticas de redes" }
 };
 
 /* Otras herramientas que usamos, sin comisión (salen porque es verdad). gratis: true = se pueden usar gratis. */
@@ -739,6 +740,9 @@ const DIARIO = [
    {
     "pregunta": "¿Cómo lo lleváis vosotros cuando os escriben algo feo?"
    }
+  ],
+  "herramientas": [
+   "metricool"
   ]
  },
  {
@@ -956,6 +960,9 @@ const DIARIO = [
    {
     "pregunta": "Si algún vídeo nuestro os ha gustado, mandádselo a alguien. Para una serie pequeña, eso lo cambia todo."
    }
+  ],
+  "herramientas": [
+   "metricool"
   ]
  },
  {
