@@ -90,7 +90,7 @@
         </div>
       </div>
     </article>`;
-  }).join("") + (proximos ? `<p class="episodios-sub">Suscríbete en YouTube para ver cada uno el primero. <a href="${esc(CONFIG.youtube)}?sub_confirmation=1" target="_blank" rel="noopener">Suscribirme</a></p>` : "");
+  }).join("") + `<p class="episodios-sub">Del 3 al 12, en camino. Suscríbete en YouTube para ver cada uno el primero. <a href="${esc(CONFIG.youtube)}?sub_confirmation=1" target="_blank" rel="noopener">Suscribirme</a></p>`;
   // El vídeo solo se carga al pulsar (no instala cookies de YouTube antes)
   document.querySelectorAll(".pantalla button").forEach((b) => b.addEventListener("click", () => {
     const p = b.parentElement, id = p.dataset.yt;

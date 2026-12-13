@@ -25,16 +25,7 @@ const CONFIG = {
    Ejemplo: para https://www.youtube.com/watch?v=AbC123xyz el código es "AbC123xyz". */
 const EPISODIOS = [
   { n: 1, titulo: "Lunes 25", duracion: "41 s", youtube: "NoafTBIUPPM", resumen: "Un pitido. Un lunes 25. Y Anselmo empieza a sospechar que algo no va bien." },
-  { n: 2, titulo: "El perro final", duracion: "Próximamente", youtube: "", resumen: "La puerta estaba cerrada con llave. Y aun así, el perro está dentro. Y solo mira a Eladio." },
-  { n: 3, titulo: "El viaje a Villacándida", duracion: "Próximamente", youtube: "", resumen: "Hay que llevar un pedido a la sucursal. Nadie ha hecho nunca ese camino a pie. Jonay va solo." },
-  { n: 4, titulo: "El sándwich maldito", duracion: "Próximamente", youtube: "", resumen: "En la nevera de Villacándida solo hay un sándwich. Nadie lo toca desde hace años. Por algo será." },
-  { n: 5, titulo: "La llamada de la suerte", duracion: "Próximamente", youtube: "", resumen: "Suena el teléfono de Administración. Dicen que llaman de arriba." },
-  { n: 6, titulo: "El cliente un millón", duracion: "Próximamente", youtube: "", resumen: "Suena la campanilla de la puerta. No había sonado nunca." },
-  { n: 7, titulo: "Los peces también saben volar", duracion: "Próximamente", youtube: "", resumen: "En Villacándida se corta la música por primera vez. Y alguien tiene que decidir solo." },
-  { n: 8, titulo: "Nací un miércoles", duracion: "Próximamente", youtube: "", resumen: "Una nota en una taquilla. Una letra que no es de quien la firma. Y alguien que lo está mirando todo." },
-  { n: 9, titulo: "La cookie maliciosa", duracion: "Próximamente", youtube: "", resumen: "Alguien ha pulsado «Aceptar todas». Ahora cada pantalla de la oficina sabe algo de alguien." },
-  { n: 10, titulo: "El día N", duracion: "Próximamente", youtube: "", resumen: "Se va la luz. Anselmo graba con el móvil. Y en el pasillo hay una puerta que no estaba en el plano." },
-  { n: 11, titulo: "Mi primer día de trabajo", duracion: "Próximamente", youtube: "", resumen: "Hay alguien nuevo en la oficina. Todos saben su nombre menos él." }
+  { n: 2, titulo: "El perro", duracion: "Próximamente", youtube: "", resumen: "La puerta estaba cerrada con llave. Y aun así, el perro está dentro. Y solo mira a Eladio." }
 ];
 
 /* PLANTILLA
