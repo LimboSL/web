@@ -144,7 +144,7 @@
     const lista = orden.filter((d) => filtro === "todo" || d.seccion === filtro);
     const hechas = lista.filter((d) => d.publicada && d.cuerpo), pronto = lista.filter((d) => !d.publicada);
     const fij = hechas.filter((d) => d.fijada), resto = hechas.filter((d) => !d.fijada);
-    $("#fijada").innerHTML = fij.map(post).join("") + (filtro === "todo" || filtro === "como" ? caja() : "");
+    $("#fijada").innerHTML = fij.map(post).join("");
     $("#lista-diario").innerHTML = resto.map(post).join("");
     $("#tintero").innerHTML = pronto.length ? `<h2 class="tit-tintero">Próximamente en el tablón</h2><div class="tintero-fila">${pronto.map(tintero).join("")}</div>` : "";
   }
@@ -289,7 +289,6 @@
     if (h === "archivo" || h.startsWith("doc-")) { if (!$("#lectura").hidden) volver(); pestana("archivo"); if (h.startsWith("doc-")) { $("#panel-archivo").scrollIntoView(); abreDoc(h.slice(4)); } return; }
     if (dlgDoc.open) cerrarDlg(dlgDoc);
     pestana("diario");
-    if (h === "herramientas") { if (!$("#lectura").hidden) volver(); filtro = "todo"; pintaChips(); pintaDiario(); requestAnimationFrame(() => $("#herramientas")?.scrollIntoView({ block: "start" })); return; }
     if (h && DIARIO.some((d) => d.id === h && d.publicada)) despliega(h);
     else if (!$("#lectura").hidden) volver();
   }

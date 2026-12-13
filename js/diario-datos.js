@@ -22,18 +22,11 @@
    y el aviso de afiliado (es obligatorio indicar que es publicidad). */
 
 const AFILIADOS = {
-  higgsfield: { nombre: "Higgsfield", url: "https://higgsfield.ai?fpr=limbosl", descuento: "Entrando desde aquí tienes hasta un 50 % de descuento durante 3 horas.", web: "https://higgsfield.ai", para: "Donde generamos todas las imágenes y los vídeos de la serie.", etiqueta: "Imagen y vídeo con IA" },
-  metricool: { nombre: "Metricool", url: "https://i.mtr.cool/limbosl", descuento: "Regístrate desde aquí y usa el código LIMBOSL: 30 días de prueba gratis.", web: "https://metricool.com/es/", para: "Para ver qué vídeos funcionan y cuáles no: de ahí salen los números del Diario.", etiqueta: "Estadísticas de redes" }
+  higgsfield: { nombre: "Higgsfield", url: "https://higgsfield.ai?fpr=limbosl", descuento: "Entrando desde aquí tienes hasta un 50 % de descuento durante 3 horas.", web: "https://higgsfield.ai", para: "Donde generamos todas las imágenes y los vídeos de la serie.", etiqueta: "Imagen y vídeo con IA" }
 };
 
 /* Otras herramientas que usamos, sin comisión (salen porque es verdad). gratis: true = se pueden usar gratis. */
-const GRATIS = {
-  claude: { nombre: "Claude", web: "https://claude.ai", para: "Con quien escribimos guiones, prompts y montamos los vídeos.", etiqueta: "Guion y montaje" },
-  gemini: { gratis: true, nombre: "Gemini", web: "https://gemini.google.com", para: "Para algunas imágenes sueltas, como el christmas y la foto de grupo.", etiqueta: "Imágenes sueltas" },
-  ffmpeg: { gratis: true, nombre: "ffmpeg", web: "https://ffmpeg.org", para: "Para recortar, montar y pasar los vídeos a vertical. Gratis y sin marca de agua.", etiqueta: "Montaje" },
-  opencv: { gratis: true, nombre: "OpenCV", web: "https://opencv.org", para: "Para que el recorte vertical siga las caras.", etiqueta: "Seguir caras" },
-  blender: { gratis: true, nombre: "Blender", web: "https://www.blender.org", para: "Donde intentamos animar a mano. De momento, nos gana.", etiqueta: "Animación 3D" }
-};
+const GRATIS = {};
 
 /* APOYO: si algún día abrimos Ko-fi (o similar), pega aquí el enlace y aparece el botón de «Invítanos a un café».
    Vacío = no sale. */
@@ -186,8 +179,7 @@ const DIARIO = [
   "fijada": true,
   "portada": "../img/oficina.webp",
   "herramientas": [
-   "higgsfield",
-   "claude"
+   "higgsfield"
   ]
  },
  {
@@ -410,8 +402,7 @@ const DIARIO = [
   "portadaPos": "center 25%",
   "entradilla": "Escribimos «Encarna» y el vídeo dijo «Encarime». Si haces vídeos con IA en español, te va a pasar. Estos son los cinco consejos que nos funcionan, para que los apliques a tus propios vídeos.",
   "herramientas": [
-   "higgsfield",
-   "claude"
+   "higgsfield"
   ],
   "cuerpo": [
    {
@@ -500,8 +491,7 @@ const DIARIO = [
   "portada": "../img/diario/portada-como-caras.webp",
   "entradilla": "El mayor problema de hacer una serie con IA no es que salga feo. Es que en cada vídeo sale otra persona. Así mantenemos a más de treinta personajes iguales de un clip a otro.",
   "herramientas": [
-   "higgsfield",
-   "gemini"
+   "higgsfield"
   ],
   "cuerpo": [
    {
@@ -645,10 +635,6 @@ const DIARIO = [
    {
     "pregunta": "¿Queréis más scripts como este? Decidnos qué os da más guerra y lo contamos."
    }
-  ],
-  "herramientas": [
-   "ffmpeg",
-   "opencv"
   ]
  },
  {
@@ -711,9 +697,6 @@ const DIARIO = [
    {
     "pregunta": "¿Cómo lo lleváis vosotros cuando os escriben algo feo?"
    }
-  ],
-  "herramientas": [
-   "metricool"
   ]
  },
  {
@@ -931,9 +914,6 @@ const DIARIO = [
    {
     "pregunta": "Si algún vídeo nuestro os ha gustado, mandádselo a alguien. Para una serie pequeña, eso lo cambia todo."
    }
-  ],
-  "herramientas": [
-   "metricool"
   ]
  },
  {
@@ -1019,8 +999,7 @@ const DIARIO = [
    }
   ],
   "herramientas": [
-   "higgsfield",
-   "ffmpeg"
+   "higgsfield"
   ]
  },
  {
@@ -1033,8 +1012,7 @@ const DIARIO = [
   "autoria": "Nimbo y Claude",
   "portada": "../img/diario/portada-asi-eran-antes.webp",
   "herramientas": [
-   "higgsfield",
-   "metricool"
+   "higgsfield"
   ],
   "entradilla": "Las primeras versiones de Don Evaristo y Cayetano, y por qué estamos rehaciendo los primeros capítulos.",
   "cuerpo": [
@@ -1206,7 +1184,6 @@ const DIARIO = [
    }
   ],
   "herramientas": [
-   "blender",
    "higgsfield"
   ]
  },
