@@ -93,7 +93,7 @@
   function caja() {
     const todas = [...Object.keys(AFILIADOS), ...Object.keys(GRATIS)].map(herr);
     const hayAfi = todas.some((h) => h.afi && h.url);
-    return `<section class="caja" aria-labelledby="caja-tit">
+    return `<section class="caja" id="herramientas" aria-labelledby="caja-tit">
       <div class="caja-cab"><h2 id="caja-tit">🧰 La caja de herramientas</h2><p>Todo lo que usamos para hacer Limbo S.L. Sin trampa: si no lo usamos, no sale aquí.</p></div>
       <div class="caja-fila">${todas.map((h) => `<div class="herr${h.afi ? " es-afi" : ""}"><span class="herr-etq">${esc(h.etiqueta)}</span><b>${esc(h.nombre)}</b><p>${esc(h.para)}</p>${h.afi && h.url && h.descuento ? `<p class="aviso-dto">🏷️ ${esc(h.descuento)}</p>` : ""}<span class="herr-pie">${h.afi && h.url ? `<a class="btn-herr" href="${h.url}" target="_blank" rel="sponsored noopener">Probarlo ↗</a><i class="marca-afi">Afiliado</i>` : `<a class="btn-herr" href="${h.web}" target="_blank" rel="noopener">Ver ↗</a>${h.gratis ? `<i class="marca-gratis">Gratis</i>` : ""}`}</span></div>`).join("")}</div>
       ${hayAfi ? `<p class="aviso-afiliado">${AVISO}</p>` : ""}
@@ -289,6 +289,7 @@
     if (h === "archivo" || h.startsWith("doc-")) { if (!$("#lectura").hidden) volver(); pestana("archivo"); if (h.startsWith("doc-")) { $("#panel-archivo").scrollIntoView(); abreDoc(h.slice(4)); } return; }
     if (dlgDoc.open) cerrarDlg(dlgDoc);
     pestana("diario");
+    if (h === "herramientas") { if (!$("#lectura").hidden) volver(); filtro = "todo"; pintaChips(); pintaDiario(); requestAnimationFrame(() => $("#herramientas")?.scrollIntoView({ block: "start" })); return; }
     if (h && DIARIO.some((d) => d.id === h && d.publicada)) despliega(h);
     else if (!$("#lectura").hidden) volver();
   }
