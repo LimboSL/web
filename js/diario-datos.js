@@ -151,6 +151,48 @@ const ARCHIVO = [
 
 const DIARIO = [
  {
+  "id": "estreno-detras-de-camaras",
+  "publicada": true,
+  "gratis": true,
+  "fecha": "2026-12-13",
+  "seccion": "bienvenida",
+  "titulo": "En febrero: así se hace una serie animada con IA desde cero",
+  "autoria": "Nimbo",
+  "entradilla": "Una persona, una serie animada y un reto con fecha. En febrero estrenamos el detrás de cámaras en YouTube.",
+  "cuerpo": [
+   {
+    "p": "Hasta ahora habéis visto el resultado: clips de quince segundos de una oficina donde siempre es lunes 25. En febrero empiezo a enseñar todo lo que hay detrás."
+   },
+   {
+    "h": "El reto"
+   },
+   {
+    "p": "Limbo S.L. la hago yo sola, con inteligencia artificial y un presupuesto fijo al mes. A día de hoy, el canal de YouTube tiene 23 suscriptores. La meta es llegar a 1.000. Lo voy a contar todo por el camino, con los números reales."
+   },
+   {
+    "h": "Qué vais a ver"
+   },
+   {
+    "p": "Cómo se crea una serie animada con IA desde cero: el guion en la pizarra, el mapa de ideas, cómo consigo que los personajes no cambien de cara en cada plano, cuánto cuesta de verdad cada minuto y los errores que me han hecho repetir escenas una y otra vez."
+   },
+   {
+    "p": "Un vídeo cada semana, el mismo día, en YouTube. Y aquí, en el tablón, el resumen de cada uno."
+   },
+   {
+    "cita": "La IA es la herramienta. Las historias, las decisiones y los errores son míos."
+   },
+   {
+    "pregunta": "¿Qué queréis ver primero: cómo nace un personaje, cuánto cuesta un episodio o cómo se escribe una historia que engancha? Contádnoslo en Atención al Cliente."
+   }
+  ],
+  "fijada": true,
+  "portada": "../img/oficina.webp",
+  "herramientas": [
+   "higgsfield",
+   "claude"
+  ]
+ },
+ {
   "id": "abrimos-el-tablon",
   "publicada": true,
   "gratis": true,
@@ -176,7 +218,7 @@ const DIARIO = [
     "pregunta": "¿Sobre qué queréis que escribamos? Contádnoslo desde Atención al Cliente."
    }
   ],
-  "fijada": true,
+  "fijada": false,
   "portada": "../img/oficina.webp",
   "herramientas": [
    "higgsfield"
